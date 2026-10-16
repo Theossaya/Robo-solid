@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ROS build output
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# SolidWorks temp / lock files
+~$*
+*.SLDBAK
+*.swbak
+
+# Large artifacts
+perception/models/*.pt
+perception/models/*_openvino_model/
+perception/datasets/
+results/**/*.mcap
+results/**/*.db3
+
+# Local tools
+tools/vendor/
