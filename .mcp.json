@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "solidworks": {
+      "command": "C:\\Users\\Blue\\Robo-solid\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\Blue\\Robo-solid\\tools\\vendor\\Solidworks-MCP-Server\\server.py"]
+    }
+  }
+}
