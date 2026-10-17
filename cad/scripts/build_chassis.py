@@ -48,6 +48,72 @@ def tub(sw):
     return p
 
 
+def access_opening():
+    return L("access_panel_opening_x_min"), L("access_panel_opening_x_max"), L("access_panel_opening_y")
+
+
+def access_panel_outline():
+    """Panel/doubler outer outline: 20 mm overlap, reduced to 12 mm on the guard-post (+x) side."""
+    x0, x1, oy = access_opening()
+    ov, ovp = L("access_panel_overlap"), L("access_panel_overlap_post_side")
+    return x0 - ov, x1 + ovp, oy / 2 + ov
+
+
+def access_panel_screws():
+    """8 captive M5 on the overlap band centre lines: 3 per long side, 1 per short side."""
+    x0, x1, oy = access_opening()
+    px0, px1, py = access_panel_outline()
+    xa, xb = (px0 + x0) / 2, (x1 + px1) / 2
+    yb = (oy / 2 + py) / 2
+    return [(x, sy * yb) for x in (xa, (x0 + x1) / 2, xb) for sy in (1, -1)] + [(xa, 0.0), (xb, 0.0)]
+
+
+def access_panel(sw):
+    """A1: 3 mm 5052 panel + 1 mm EPDM gasket frame on the lid top; 8x captive M5."""
+    p = Part(sw, "access_panel")
+    x0, x1, oy = access_opening()
+    px0, px1, py = access_panel_outline()
+    lid_top = L("ground_clearance") + L("chassis_height") + L("lid_thickness")
+    gk, t = L("access_panel_gasket"), L("access_panel_thickness")
+    gpl = p.plane("Top Plane", lid_top, "GasketBase")
+    p.sketch_on(gpl)
+    p.rect((px0 + px1) / 2, 0.0, px1 - px0, 2 * py)
+    p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy)
+    p.close_sketch()
+    p.extrude(gk, merge=False)
+    ppl = p.plane("Top Plane", lid_top + gk, "PanelBase")
+    p.block(ppl, (px0 + px1) / 2, 0.0, px1 - px0, 2 * py, t, merge=False)
+    p.sketch_on(p.plane("Top Plane", lid_top + (gk + t) / 2, "ScrewMid"))
+    for x, y in access_panel_screws():
+        p.circle(x, y, L("access_panel_screw_hole") / 2)
+    p.close_sketch()
+    p.cut(gk + t + 0.002, both=True)
+    p.material("5052-H32")
+    return p
+
+
+def lid_doubler(sw):
+    """A1: 3 mm doubler frame under the lid around the opening (restores lid stiffness near the mast)."""
+    p = Part(sw, "lid_doubler")
+    x0, x1, oy = access_opening()
+    px0, px1, py = access_panel_outline()
+    t = L("access_panel_doubler_thickness")
+    deck = L("ground_clearance") + L("chassis_height")
+    pl = p.plane("Top Plane", deck - t, "DoublerBase")
+    p.sketch_on(pl)
+    p.rect((px0 + px1) / 2, 0.0, px1 - px0, 2 * py)
+    p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy)
+    p.close_sketch()
+    p.extrude(t, merge=False)
+    p.sketch_on(p.plane("Top Plane", deck - t / 2, "DoublerMid"))
+    for x, y in access_panel_screws():
+        p.circle(x, y, 0.0021)                  # clinch-nut pilot (modelled as a hole)
+    p.close_sketch()
+    p.cut(t + 0.002, both=True)
+    p.material("5052-H32")
+    return p
+
+
 def hatch_geometry():
     gc, t = L("ground_clearance"), L("chassis_wall_thickness")
     hw = L("battery_envelope_x") + 2 * L("battery_hatch_clearance")
@@ -113,10 +179,15 @@ def lid(sw):
     p.fillet_rect_corners(segs, L("lid_corner_radius"))         # rounded plan corners (handling safety)
     p.close_sketch()
     p.extrude(lt, '"lid_thickness"')
-    # Cable pass-throughs: mast base and LiDAR
+    # Cable pass-through at the mast base; LiDAR via the M12 bulkhead (C) instead of an open cable hole
     p.sketch_on(deck)
     p.circle(L("mast_x"), 0, 0.015)
-    p.circle(0.24, 0, 0.010)
+    p.circle(L("lidar_bulkhead_x"), L("lidar_bulkhead_y"), L("lidar_bulkhead_hole") / 2)
+    # A1: electronics access opening + 8 panel screw holes (clinch nuts in the doubler)
+    x0, x1, oy = access_opening()
+    p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy)
+    for x, y in access_panel_screws():
+        p.circle(x, y, L("access_panel_screw_hole") / 2)
     # M5 clearance holes into the tub wall flange line, 10 around the edge
     hx, hy = cl / 2 - 0.012, cw / 2 - 0.012
     for x in (-hx, -hx / 2, 0, hx / 2, hx):
@@ -165,7 +236,7 @@ def main(only=None):
     sw = connect()
     out = ROOT / "cad" / "exports" / "chassis_report.json"
     report = json.loads(out.read_text()) if out.exists() else {}
-    for build in (tub, lid, tray, battery, electronics, hatch_cover, battery_connector):
+    for build in (tub, lid, tray, battery, electronics, hatch_cover, battery_connector, access_panel, lid_doubler):
         if only and build.__name__ not in only:
             continue
         p = build(sw)

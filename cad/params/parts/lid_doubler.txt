@@ -1,0 +1,3 @@
+"ground_clearance" = 65.000mm
+"chassis_height" = 200.000mm
+"access_panel_doubler_thickness" = 3.000mm

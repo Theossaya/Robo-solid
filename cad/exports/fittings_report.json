@@ -46,5 +46,11 @@
     "driven_dims": 3,
     "globals_linked": 4,
     "notes": []
+  },
+  "lidar_bulkhead": {
+    "mass_kg": 0.08,
+    "driven_dims": 2,
+    "globals_linked": 10,
+    "notes": []
   }
 }

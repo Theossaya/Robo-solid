@@ -5,10 +5,10 @@
 # CAD (mm) and ROS files are GENERATED from this file — never edit those directly.
 # =============================================================================
 meta:
-  version: 1.2.0
+  version: 1.3.0
   stage: 2
   updated: 2026-10-17
-  status: stage1-approved   # baseline approved 2026-10-17 (Option A); v1.1.0 audit fixes approved 2026-10-17 (D-022, D-023); v1.2.0 Stage 3 closure P-001/P-002/X-001 approved 2026-10-17
+  status: stage1-approved   # baseline approved 2026-10-17 (Option A); v1.1.0 audit fixes approved 2026-10-17 (D-022, D-023); v1.2.0 Stage 3 closure P-001/P-002/X-001 approved 2026-10-17; v1.3.0 service access A1/B0/C approved 2026-10-17
 
 # --- Mission requirements ----------------------------------------------------
 requirements:
@@ -186,6 +186,14 @@ packaging:
   pt_cable: {diameter: 0.008, clip_thickness: 0.004, clip_size: 0.012, port_diameter: 0.010, port_length: 0.008}   # P-002 route R2 (Ø10 grommet: 1 mm below the yoke plate)
   battery_connector: {size: [0.030, 0.020, 0.022], z_below_battery_top: 0.016}   # on the hatch-side (+y) face, plug faces the hatch
   battery_hatch_cover: {thickness: 0.002, flange: 0.020, screw_hole: 0.0045, gasket: 0.001}   # 6x M4 captive screws, EPDM gasket
+  # A1: electronics access panel in the lid (between the mast flange and the LiDAR guard post)
+  access_panel: {opening_x_min: -0.040, opening_x_max: 0.160, opening_y: 0.240, overlap: 0.020, overlap_post_side: 0.012,
+                 thickness: 0.003, gasket: 0.001, doubler_width: 0.020, doubler_thickness: 0.003, screw_hole: 0.0055}
+  # C: IP67 M12 8-pin bulkhead for the LiDAR, right-angle plug (top must stay >= 10 mm below the scan plane)
+  lidar_bulkhead: {x: 0.205, y: 0.050, hole: 0.0162, flange_diameter: 0.022, flange_height: 0.004,
+                   body_diameter: 0.016, body_length: 0.025, plug_size: [0.022, 0.022, 0.025]}
+  # B0: shaft retained in the hub by a circlip so it withdraws outward by hand
+  shaft_circlip_groove: {width: 0.0011, depth: 0.0005}
   tilt_yoke: {width: 0.200, thickness: 0.006, arm_height: 0.105, cable_bore: 0.016}   # P-001: 190 -> 200 mm; P-002: bore on tilt axis, left arm
 
 # --- Sensors (mounting relative to chassis-top centre unless stated) ----------

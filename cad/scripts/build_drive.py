@@ -52,6 +52,14 @@ def shaft(sw):
     z0, z1 = -L("hub_length") / 2, Z_BOSS_END + 0.020          # 20 mm engagement in the gearhead coupling
     pl, d = p.z_slab(z0, z1, "shaft")
     p.disc(pl, 0, 0, L("shaft_diameter") / 2, d, d_out_expr='"shaft_diameter"')
+    # B0: circlip groove just outboard of the hub, so the shaft withdraws outward by hand once the clip is off
+    gw, gd = L("shaft_circlip_groove_width"), L("shaft_circlip_groove_depth")
+    gp = p.plane("Front Plane", z0 + 0.003, "CirclipGroove")
+    p.sketch_on(gp)
+    p.circle(0, 0, L("shaft_diameter") / 2 + 0.001)
+    p.circle(0, 0, L("shaft_diameter") / 2 - gd)
+    p.close_sketch()
+    p.cut(gw, both=True)
     p.material("Plain Carbon Steel")
     return p
 
