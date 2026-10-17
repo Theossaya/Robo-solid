@@ -1,0 +1,10 @@
+"lid_thickness" = 3.000mm
+"lidar_bulkhead_x" = 205.000mm
+"lidar_bulkhead_y" = 50.000mm
+"lidar_bulkhead_flange_diameter" = 22.000mm
+"lidar_bulkhead_flange_height" = 4.000mm
+"lidar_bulkhead_body_diameter" = 16.000mm
+"lidar_bulkhead_body_length" = 25.000mm
+"lidar_bulkhead_plug_size_x" = 22.000mm
+"lidar_bulkhead_plug_size_y" = 22.000mm
+"lidar_bulkhead_plug_size_z" = 25.000mm

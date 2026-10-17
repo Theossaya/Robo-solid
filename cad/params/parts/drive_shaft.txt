@@ -1,2 +1,4 @@
 "shaft_diameter" = 15.000mm
 "hub_length" = 30.000mm
+"shaft_circlip_groove_width" = 1.100mm
+"shaft_circlip_groove_depth" = 0.500mm

@@ -1,0 +1,6 @@
+"ground_clearance" = 65.000mm
+"chassis_height" = 200.000mm
+"lid_thickness" = 3.000mm
+"access_panel_thickness" = 3.000mm
+"access_panel_gasket" = 1.000mm
+"access_panel_screw_hole" = 5.500mm

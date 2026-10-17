@@ -2,26 +2,28 @@
   "label": "ramp10",
   "terrain": {
     "gt": {
-      "dist": 2.479670777312158,
-      "dyaw_deg": 0.02512222518732285
+      "dist": 2.4755465473609055,
+      "dyaw_deg": -2.864175285225122e-06
     },
     "ekf": {
-      "dist": 2.5062026526269987,
-      "dyaw_deg": 0.035178659545710374
+      "dist": 2.5054667526877217,
+      "dyaw_deg": -0.002561726373067353
     },
     "wheel": {
-      "dist": 2.511487073639861,
-      "dyaw_deg": 1.0502618348873851e-08
+      "dist": 2.5076657470201713,
+      "dyaw_deg": 1.2002286180351305e-08
     },
     "target_m": 2.5,
-    "gt_error_pct": -0.8131689075136884,
+    "gt_error_pct": -0.9781381055637796,
     "pass": true,
-    "gt_horizontal_along_m": 2.4796706447882393,
-    "gt_lateral_drift_m": 0.000810698067922256,
-    "gt_yaw_drift_deg": 0.02512222518732285,
-    "gt_z_gain_m": 0.3480867415329969,
-    "wheel_vs_gt_dist_err_pct": 1.2830855054956385
+    "gt_max_abs_roll_deg": 0.0005972775252258819,
+    "gt_max_abs_pitch_deg": 10.0207797080021,
+    "gt_horizontal_along_m": 2.4755465473609033,
+    "gt_lateral_drift_m": -1.0619748591316337e-07,
+    "gt_yaw_drift_deg": -2.864175285225122e-06,
+    "gt_z_gain_m": 0.3473893341861345,
+    "wheel_vs_gt_dist_err_pct": 1.2974589265351106
   },
   "gate_pass": true,
-  "rtf_estimate": 0.46409096775585584
+  "rtf_estimate": 0.3245803405488656
 }

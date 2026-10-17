@@ -2,28 +2,28 @@
   "label": "cross_axle_20mm",
   "terrain": {
     "gt": {
-      "dist": 2.4877718948490655,
-      "dyaw_deg": 0.4449898024717141
+      "dist": 2.4944450263294606,
+      "dyaw_deg": 0.4981119588662209
     },
     "ekf": {
-      "dist": 2.505189122000884,
-      "dyaw_deg": 0.4147422358982521
+      "dist": 2.5067395305721765,
+      "dyaw_deg": 0.4561066494697943
     },
     "wheel": {
-      "dist": 2.504548639000846,
-      "dyaw_deg": 4.354361411075667e-09
+      "dist": 2.508436750726363,
+      "dyaw_deg": -6.780424011473173e-09
     },
     "target_m": 2.5,
-    "gt_error_pct": -0.4891242060373812,
+    "gt_error_pct": -0.2221989468215746,
     "pass": true,
-    "gt_max_abs_roll_deg": 2.402827281884092,
-    "gt_max_abs_pitch_deg": 2.801861376393498,
-    "gt_horizontal_along_m": 2.4877688658387394,
-    "gt_lateral_drift_m": 0.0038821339932901813,
-    "gt_yaw_drift_deg": 0.4449898024717141,
-    "gt_z_gain_m": 7.699476506056988e-07,
-    "wheel_vs_gt_dist_err_pct": 0.6743682644906709
+    "gt_max_abs_roll_deg": 2.4048126549315847,
+    "gt_max_abs_pitch_deg": 2.8319945657486394,
+    "gt_horizontal_along_m": 2.494441268657728,
+    "gt_lateral_drift_m": 0.0043297340572525655,
+    "gt_yaw_drift_deg": 0.4981119588662209,
+    "gt_z_gain_m": 2.2996892574320177e-10,
+    "wheel_vs_gt_dist_err_pct": 0.560915323818178
   },
   "gate_pass": true,
-  "rtf_estimate": 0.560247298834363
+  "rtf_estimate": 0.32407454155013454
 }

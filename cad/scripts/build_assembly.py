@@ -19,7 +19,9 @@ TOP_DOWN = ("chassis_tub", "chassis_lid", "electronics_tray", "battery_pack", "e
             "bumpers", "ultrasonic_array", "battery_hatch_cover", "battery_connector",
             # Stage 3 closure fittings
             "bumper_strips", "estop", "status_light", "handles", "antenna_mount", "charging_contacts",
-            "lidar_guard", "cable_gland")
+            "lidar_guard", "cable_gland",
+            # service access (A1, C)
+            "access_panel", "lid_doubler", "lidar_bulkhead")
 
 # SolidWorks -> robot (ROS): x = X, y = -Z, z = Y
 R_SW2ROS = np.array([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]])

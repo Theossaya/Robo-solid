@@ -30,5 +30,13 @@
   "battery_connector": {
     "mass_kg": 0.05,
     "driven_dims": 0
+  },
+  "access_panel": {
+    "mass_kg": 0.562,
+    "driven_dims": 0
+  },
+  "lid_doubler": {
+    "mass_kg": 0.123,
+    "driven_dims": 0
   }
 }

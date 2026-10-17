@@ -127,3 +127,12 @@ Incident: SolidWorks went down mid-rebuild (Windows RADAR_PRE_LEAK event for SLD
 - **A1** top access panel in the lid (recommended over A2, the right-side slide-out tray).
 - **B0** keep the wheel-side gearmotor removal sequence with design aids (recommended over B1, a flange coupling: +0.5 kg and it would cut the 10 mm motor tip gap to ~2 mm).
 - **C** IP67 M12 bulkhead for the LiDAR (recommended).
+
+## Service access: approved changes (2026-10-17, params v1.3.0)
+
+| # | Date | Decision | Reason | Alternatives |
+|---|---|---|---|---|
+| D-035 | 2026-10-17 | **Approved by user (A1).** Electronics access panel: 200 × 240 mm lid opening (x −40…+160 mm), 3 mm 5052 panel + 1 mm EPDM gasket, 8× captive M5 into clinch nuts in a 3 mm doubler frame under the lid. Overlap 20 mm, reduced to 12 mm on the guard-post side | Boards, fuses, connectors and the compute unit reachable without the lid (66.7 % of the box in plan); no sensor or frame moves; lid ligaments 25.0 mm to the mast flange (**at its minimum**) and 16 mm to the guard post; panel edge 4 mm from the post. Lid 2.07 → 1.68 kg; panel + doubler +0.69 kg | A2 right-side slide-out tray (moves the IMU and ultrasonic, cuts both side walls) |
+| D-036 | 2026-10-17 | **Approved by user (B0).** Keep the wheel-side gearmotor removal; design aids: shaft circlip groove; documented procedure `docs/procedures/gearmotor_replacement.md` | Lid removal is needed for motor lift-out in every option; a flange coupling (B1) costs 0.5 kg and would cut the 10 mm motor tip gap to ~2 mm | B1 flange coupling |
+| D-037 | 2026-10-17 | **Approved by user (C).** IP67 M12 8-pin bulkhead in the lid at (205, +50) mm with a right-angle LiDAR plug; replaces the open Ø20 cable hole | LiDAR removable from above with the lid closed; better sealing; plug top 18 mm below the scan plane (≥ 10 mm required) | Open cable hole |
+| D-038 | 2026-10-17 | SolidWorks is restarted before every full rebuild; a single transient "extrusion failed" on an unchanged part is retried once and logged | One transient failure seen (battery-hatch cover) right after a fresh SolidWorks start; it rebuilt cleanly on retry with identical source | — |

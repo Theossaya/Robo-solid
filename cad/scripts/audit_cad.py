@@ -233,6 +233,28 @@ def main():
         r2 = built["sweep"]["R2_radial_port_under_plate_outside_arm"]["min_clearance_mm"]
         check("harness (route R2) min clearance to moving head", r2, ">= 5 (no pinch)", round(r2 - 5, 1), r2 >= 5)
 
+    # ---- A1 access panel and C LiDAR bulkhead -----------------------------------------------------------
+    if "access_panel-1" in boxes:
+        ox0, ox1, oy = L("access_panel_opening_x_min"), L("access_panel_opening_x_max"), L("access_panel_opening_y")
+        flange_edge = L("mast_x") + L("mast_tube_base_flange_diameter") / 2
+        post_edge = L("lidar_x") - L("lidar_guard_post_radius") - L("lidar_guard_post_diameter") / 2
+        check("A1 lid ligament: opening to mast flange", mm(ox0 - flange_edge), ">= 25.0", mm(ox0 - flange_edge - 0.025),
+              ox0 - flange_edge >= 0.025 - 1e-6)
+        check("A1 lid ligament: opening to guard post", mm(post_edge - ox1), ">= 12.0", mm(post_edge - ox1 - 0.012),
+              post_edge - ox1 >= 0.012 - 1e-6)
+        pb = boxes["access_panel-1"]
+        check("A1 panel edge to guard post", mm(post_edge - pb["x"][1]), ">= 3.0", mm(post_edge - pb["x"][1] - 0.003),
+              post_edge - pb["x"][1] >= 0.003)
+        eb = boxes["electronics_box-1"]
+        fx = max(0.0, min(ox1, eb["x"][1]) - max(ox0, eb["x"][0])) / (eb["x"][1] - eb["x"][0])
+        fy = max(0.0, min(oy / 2, eb["y"][1]) - max(-oy / 2, eb["y"][0])) / (eb["y"][1] - eb["y"][0])
+        check("A1 access window coverage of electronics box (plan)", round(100 * fx * fy, 1), ">= 60", round(100 * fx * fy - 60, 1),
+              fx * fy >= 0.60, unit="%")
+    if "lidar_bulkhead-1" in body_boxes:
+        top = max(b["z"][1] for b in body_boxes["lidar_bulkhead-1"])
+        check("C bulkhead plug top below LiDAR scan plane", mm(zscan - top), ">= 10.0", mm(zscan - top - 0.010),
+              zscan - top >= 0.010)
+
     # ---- service access (report only) ----------------------------------------------------------------
     lid_top = L("ground_clearance") + L("chassis_height") + L("lid_thickness")
     on_lid = sorted(n for n, b in boxes.items() if abs(b["z"][0] - lid_top) < 0.002 and "/" not in n)
@@ -247,19 +269,26 @@ def main():
     service.append({"item": "battery hatch cover", "status": "OK" if "battery_hatch_cover-1" in boxes else "PROVISION",
                     "finding": "2 mm cover + 1 mm EPDM gasket, 6x captive M4 (2 top, 2 per side); bottom edge has only the "
                                "2.5 mm floor strip, so sealing there relies on gasket compression from the side screws"})
-    service.append({"item": "electronics enclosure", "status": "ISSUE",
-                    "finding": f"only reachable by removing the lid; the lid carries {on_lid} (mast + pan/tilt head, LiDAR, guard), "
-                               "so opening it means disconnecting the mast and LiDAR harnesses"})
+    if "access_panel-1" in boxes:
+        service.append({"item": "electronics enclosure", "status": "OK (A1)",
+                        "finding": "8x captive M5 access panel between the mast flange and the LiDAR; boards, fuses, connectors and "
+                                   "the compute unit reachable with the lid closed; whole-box replacement still needs the lid off"})
+    else:
+        service.append({"item": "electronics enclosure", "status": "ISSUE",
+                        "finding": f"only reachable by removing the lid; the lid carries {on_lid}"})
     engagement = 0.020
-    service.append({"item": "gearmotors (x4)", "status": "ISSUE",
-                    "finding": f"axial withdrawal blocked: L/R tip gap {mm(g)} mm < {mm(engagement)} mm shaft engagement. Removal "
-                               "sequence that works: wheel -> hub -> withdraw shaft outward -> unbolt motor flange -> lift vertically "
-                               "(requires lid off)"})
+    service.append({"item": "gearmotors (x4)", "status": "ACCEPTED (B0)",
+                    "finding": f"axial withdrawal not possible (tip gap {mm(g)} mm < {mm(engagement)} mm engagement) by design; "
+                               "procedure docs/procedures/gearmotor_replacement.md: wheel -> circlip -> shaft out -> unbolt -> lift (lid off)"})
     service.append({"item": "pan/tilt actuators", "status": "OK",
                     "finding": "external at the mast top; head and yoke come off from above without opening the chassis"})
-    service.append({"item": "LiDAR", "status": "ISSUE",
-                    "finding": "bolts to the lid top (removable, guard post first), but its cable passes through a lid hole, "
-                               "so disconnecting it needs the lid off; a lid-mounted bulkhead connector would fix this"})
+    if "lidar_bulkhead-1" in boxes:
+        service.append({"item": "LiDAR", "status": "OK (C)",
+                        "finding": "unplug the right-angle M12 at the lid bulkhead, remove the guard-post screw and 3 riser screws, "
+                                   "lift off; lid stays closed; the open cable hole is replaced by an IP67 bulkhead"})
+    else:
+        service.append({"item": "LiDAR", "status": "ISSUE",
+                        "finding": "cable passes through a lid hole, so disconnecting it needs the lid off"})
     service.append({"item": "camera mounts", "status": "OK",
                     "finding": "3 mm rear service cover on the head, 4x M3; included in the pan/tilt sweep"})
 

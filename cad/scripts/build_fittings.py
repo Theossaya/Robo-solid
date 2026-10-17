@@ -126,7 +126,27 @@ def cable_gland(sw):
     return p
 
 
-BUILDERS = (bumper_strips, estop, status_light, handles, antenna_mount, charging_contacts, lidar_guard, cable_gland)
+def lidar_bulkhead(sw):
+    """C: IP67 M12 8-pin panel-mount receptacle in the lid with the LiDAR's right-angle plug mated.
+    Bodies: receptacle below the lid, flange + lock nut on top, plug envelope above the flange."""
+    p = Part(sw, "lidar_bulkhead")
+    x, y = L("lidar_bulkhead_x"), L("lidar_bulkhead_y")
+    body_l, fh = L("lidar_bulkhead_body_length"), L("lidar_bulkhead_flange_height")
+    below = p.plane("Top Plane", DECK - body_l, "ReceptacleBase")
+    p.disc(below, x, y, L("lidar_bulkhead_body_diameter") / 2, body_l + L("lid_thickness"),
+           d_out_expr='"lidar_bulkhead_body_diameter"')
+    top = p.plane("Top Plane", LID_TOP, "FlangeBase")
+    p.disc(top, x, y, L("lidar_bulkhead_flange_diameter") / 2, fh, d_out_expr='"lidar_bulkhead_flange_diameter"',
+           merge=False)
+    px, py, pz = L("lidar_bulkhead_plug_size_x"), L("lidar_bulkhead_plug_size_y"), L("lidar_bulkhead_plug_size_z")
+    plug = p.plane("Top Plane", LID_TOP + fh, "PlugBase")
+    p.block(plug, x, y, px, py, pz, merge=False)
+    p.envelope_mass(M["lidar_bulkhead"])
+    return p
+
+
+BUILDERS = (bumper_strips, estop, status_light, handles, antenna_mount, charging_contacts, lidar_guard, cable_gland,
+            lidar_bulkhead)
 
 
 def main(only=None):

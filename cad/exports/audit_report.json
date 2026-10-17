@@ -1,18 +1,18 @@
 {
   "meta": {
-    "params_version": "1.2.0",
-    "git_commit": "e63761dbe956648ca19d85b842d137d0757ab39f",
-    "git_dirty": false,
-    "audit_script_sha256_12": "e98ebcb77acd",
+    "params_version": "1.3.0",
+    "git_commit": "30839cc3e389ad881a46f22259fc62e7064fd869",
+    "git_dirty": true,
+    "audit_script_sha256_12": "b1ae6b6f700d",
     "audit_script_last_commit": "e63761d",
     "solidworks_version": "34.0.0",
-    "timestamp": "2026-10-17T17:38:29+01:00"
+    "timestamp": "2026-10-17T18:25:10+01:00"
   },
-  "mass_kg_cad_empty": 28.454,
+  "mass_kg_cad_empty": 28.831,
   "cg_robot_m": {
-    "x": -0.0195,
-    "y": -0.0,
-    "z": 0.2385
+    "x": -0.0182,
+    "y": 0.0001,
+    "z": 0.2389
   },
   "checks": [
     {
@@ -49,7 +49,7 @@
       "margin": 5.0,
       "unit": "mm",
       "result": "PASS",
-      "note": "chassis_tub-1"
+      "note": "drive_module-3/bearing_housing-1"
     },
     {
       "check": "gearmotor to chassis-floor gap",
@@ -98,34 +98,34 @@
     },
     {
       "check": "mass (CAD empty + 11 kg spare payload)",
-      "measured": 39.45,
+      "measured": 39.83,
       "requirement": "<= 45.70 (budget)",
-      "margin": 6.24,
+      "margin": 5.87,
       "unit": "kg",
       "result": "PASS",
       "note": ""
     },
     {
       "check": "CG lateral offset |y|",
-      "measured": 0.0,
+      "measured": 0.1,
       "requirement": "<= 10",
-      "margin": 10.0,
+      "margin": 9.9,
       "unit": "mm",
       "result": "PASS",
       "note": ""
     },
     {
       "check": "CG longitudinal offset |x| (empty)",
-      "measured": 19.5,
+      "measured": 18.2,
       "requirement": "<= 30",
-      "margin": 10.5,
+      "margin": 11.8,
       "unit": "mm",
       "result": "PASS",
       "note": ""
     },
     {
       "check": "CG height (empty)",
-      "measured": 238.5,
+      "measured": 238.9,
       "requirement": "info (Stage 1 est. 236 with payload)",
       "margin": "-",
       "unit": "mm",
@@ -194,6 +194,51 @@
       "unit": "mm",
       "result": "PASS",
       "note": ""
+    },
+    {
+      "check": "A1 lid ligament: opening to mast flange",
+      "measured": 25.0,
+      "requirement": ">= 25.0",
+      "margin": 0.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "A1 lid ligament: opening to guard post",
+      "measured": 16.0,
+      "requirement": ">= 12.0",
+      "margin": 4.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "A1 panel edge to guard post",
+      "measured": 4.0,
+      "requirement": ">= 3.0",
+      "margin": 1.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "A1 access window coverage of electronics box (plan)",
+      "measured": 66.7,
+      "requirement": ">= 60",
+      "margin": 6.7,
+      "unit": "%",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "C bulkhead plug top below LiDAR scan plane",
+      "measured": 18.0,
+      "requirement": ">= 10.0",
+      "margin": 8.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
     }
   ],
   "service_access": [
@@ -214,13 +259,13 @@
     },
     {
       "item": "electronics enclosure",
-      "status": "ISSUE",
-      "finding": "only reachable by removing the lid; the lid carries ['lidar-1', 'lidar_guard-1', 'mast_tube-1'] (mast + pan/tilt head, LiDAR, guard), so opening it means disconnecting the mast and LiDAR harnesses"
+      "status": "OK (A1)",
+      "finding": "8x captive M5 access panel between the mast flange and the LiDAR; boards, fuses, connectors and the compute unit reachable with the lid closed; whole-box replacement still needs the lid off"
     },
     {
       "item": "gearmotors (x4)",
-      "status": "ISSUE",
-      "finding": "axial withdrawal blocked: L/R tip gap 10.0 mm < 20.0 mm shaft engagement. Removal sequence that works: wheel -> hub -> withdraw shaft outward -> unbolt motor flange -> lift vertically (requires lid off)"
+      "status": "ACCEPTED (B0)",
+      "finding": "axial withdrawal not possible (tip gap 10.0 mm < 20.0 mm engagement) by design; procedure docs/procedures/gearmotor_replacement.md: wheel -> circlip -> shaft out -> unbolt -> lift (lid off)"
     },
     {
       "item": "pan/tilt actuators",
@@ -229,8 +274,8 @@
     },
     {
       "item": "LiDAR",
-      "status": "ISSUE",
-      "finding": "bolts to the lid top (removable, guard post first), but its cable passes through a lid hole, so disconnecting it needs the lid off; a lid-mounted bulkhead connector would fix this"
+      "status": "OK (C)",
+      "finding": "unplug the right-angle M12 at the lid bulkhead, remove the guard-post screw and 3 riser screws, lift off; lid stays closed; the open cable hole is replaced by an IP67 bulkhead"
     },
     {
       "item": "camera mounts",
