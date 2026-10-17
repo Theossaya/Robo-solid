@@ -1,6 +1,6 @@
 # Stage 3 Gate Pack: SolidWorks CAD (params v1.3.0)
 
-*2026-10-17. Status: **awaiting user gate approval.** All figures come from recorded results. Simulation results are
+*2026-10-17. Status: **PASSED (approved by the user 2026-10-17).** All figures come from recorded results. Simulation results are
 not physical performance (project rule 5).*
 
 ## 1. What Stage 3 delivers
