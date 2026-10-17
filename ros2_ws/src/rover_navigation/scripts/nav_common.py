@@ -1,0 +1,75 @@
+"""Shared helpers for the Stage 5 navigation scripts (stations, poses, ground truth)."""
+import math
+import os
+from pathlib import Path
+
+import yaml
+from ament_index_python.packages import get_package_share_directory
+from geometry_msgs.msg import PoseStamped
+from nav_msgs.msg import Odometry
+from rclpy.qos import qos_profile_sensor_data
+
+REPO = Path(os.environ.get("ROVER_REPO", "/mnt/c/Users/Blue/Robo-solid"))
+FOOTPRINT_HALF = (0.36, 0.27)    # CAD bounding box half-extents (x, y), without padding
+
+
+def stations():
+    return yaml.safe_load((Path(get_package_share_directory("rover_navigation")) / "config" / "stations.yaml").read_text())
+
+
+def yaw_q(yaw):
+    return math.sin(yaw / 2), math.cos(yaw / 2)
+
+
+def pose_stamped(nav, x, y, yaw, frame="map"):
+    p = PoseStamped()
+    p.header.frame_id = frame
+    p.header.stamp = nav.get_clock().now().to_msg()
+    p.pose.position.x, p.pose.position.y = float(x), float(y)
+    p.pose.orientation.z, p.pose.orientation.w = yaw_q(yaw)
+    return p
+
+
+def wrap(a):
+    return math.atan2(math.sin(a), math.cos(a))
+
+
+class GroundTruth:
+    """World-frame robot pose from /ground_truth/odom. Verified in the first Stage 5 mapping run: the Gazebo
+    OdometryPublisher reports WORLD coordinates (adding the spawn pose doubled it, a constant 2.33 m 'error')."""
+
+    def __init__(self, node, spawn_world):
+        self.spawn = spawn_world
+        self.msg = None
+        node.create_subscription(Odometry, "/ground_truth/odom", self._cb, qos_profile_sensor_data)
+
+    def _cb(self, m):
+        self.msg = m
+
+    def world(self):
+        if self.msg is None:
+            return None
+        p, q = self.msg.pose.pose.position, self.msg.pose.pose.orientation
+        yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        return (p.x, p.y, wrap(yaw))
+
+
+def footprint_points(x, y, yaw, n=12):
+    hx, hy = FOOTPRINT_HALF
+    pts = []
+    for i in range(n):
+        t = i / n
+        for (ax, ay), (bx, by) in (((hx, hy), (hx, -hy)), ((hx, -hy), (-hx, -hy)), ((-hx, -hy), (-hx, hy)), ((-hx, hy), (hx, hy))):
+            px, py = ax + t * (bx - ax), ay + t * (by - ay)
+            pts.append((x + math.cos(yaw) * px - math.sin(yaw) * py, y + math.sin(yaw) * px + math.cos(yaw) * py))
+    return pts
+
+
+def dist_to_box(pts, cx, cy, sx, sy):
+    """Min distance from points to an axis-aligned box (negative if any point is inside)."""
+    best = float("inf")
+    for px, py in pts:
+        dx, dy = abs(px - cx) - sx / 2, abs(py - cy) - sy / 2
+        d = math.hypot(max(dx, 0), max(dy, 0)) if (dx > 0 or dy > 0) else max(dx, dy)
+        best = min(best, d)
+    return best

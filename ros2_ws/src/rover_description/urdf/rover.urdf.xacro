@@ -34,6 +34,15 @@
     <collision>
       <geometry><box size="${chassis_length} ${chassis_width} ${chassis_height}"/></geometry>
     </collision>
+    <!-- F1: bumpers incl. ultrasonic sensors (front, rear) so contact happens at the real robot outline -->
+    <collision name="bumper_front">
+      <origin xyz="${bumper_coll_x} 0 ${bumper_coll_z}"/>
+      <geometry><box size="${bumper_coll_depth} ${chassis_width} ${bumper_coll_height}"/></geometry>
+    </collision>
+    <collision name="bumper_rear">
+      <origin xyz="${-bumper_coll_x} 0 ${bumper_coll_z}"/>
+      <geometry><box size="${bumper_coll_depth} ${chassis_width} ${bumper_coll_height}"/></geometry>
+    </collision>
     <xacro:cad_inertial m="${base_link_mass}" x="${base_link_com_x}" y="${base_link_com_y}" z="${base_link_com_z}"
         ixx="${base_link_ixx}" iyy="${base_link_iyy}" izz="${base_link_izz}"
         ixy="${base_link_ixy}" ixz="${base_link_ixz}" iyz="${base_link_iyz}"/>

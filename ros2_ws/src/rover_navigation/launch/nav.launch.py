@@ -1,0 +1,48 @@
+"""Simulation + Nav2 for the inspection rover in the industrial world.
+
+  mode:=slam   SLAM Toolbox mapping while Nav2 navigates (Stage 5 mapping run)
+  mode:=amcl   saved map + AMCL localisation (default)
+
+ros2 launch rover_navigation nav.launch.py [mode:=amcl] [map:=<yaml>] [rviz:=false] [gui:=false] [payload:=false]
+"""
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
+from launch_ros.substitutions import FindPackageShare
+
+import yaml
+from pathlib import Path
+from ament_index_python.packages import get_package_share_directory
+
+
+def generate_launch_description():
+    nav = FindPackageShare("rover_navigation")
+    stations = yaml.safe_load(
+        (Path(get_package_share_directory("rover_navigation")) / "config" / "stations.yaml").read_text())
+    home = stations["home"]["world"]
+    mode = LaunchConfiguration("mode")
+    params = PathJoinSubstitution([nav, "config", "nav2_params.yaml"])
+
+    sim = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(PathJoinSubstitution([FindPackageShare("rover_bringup"), "launch", "sim.launch.py"])),
+        launch_arguments={"world": "industrial_plant.sdf", "x": str(home["x"]), "y": str(home["y"]), "yaw": str(home["yaw"]),
+                          "cameras": LaunchConfiguration("cameras"), "thermal": "false", "gui": LaunchConfiguration("gui"),
+                          "rviz": LaunchConfiguration("rviz"), "payload": LaunchConfiguration("payload")}.items())
+
+    nav2 = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(PathJoinSubstitution([FindPackageShare("nav2_bringup"), "launch", "bringup_launch.py"])),
+        launch_arguments={"slam": PythonExpression(["'True' if '", mode, "' == 'slam' else 'False'"]),
+                          "map": LaunchConfiguration("map"), "params_file": params, "use_sim_time": "True",
+                          "autostart": "True", "use_composition": "False", "use_respawn": "False"}.items())
+
+    return LaunchDescription([
+        DeclareLaunchArgument("mode", default_value="amcl", description="slam | amcl"),
+        DeclareLaunchArgument("map", default_value=PathJoinSubstitution([nav, "maps", "industrial_plant.yaml"])),
+        DeclareLaunchArgument("rviz", default_value="false"),
+        DeclareLaunchArgument("gui", default_value="false"),
+        DeclareLaunchArgument("cameras", default_value="false"),
+        DeclareLaunchArgument("payload", default_value="false"),
+        sim,
+        TimerAction(period=20.0, actions=[nav2]),     # let Gazebo, controllers and the EKF come up first
+    ])

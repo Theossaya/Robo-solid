@@ -24,3 +24,4 @@ results/**/*.log
 
 # Local tools
 tools/vendor/
+results/**/sim_*.log

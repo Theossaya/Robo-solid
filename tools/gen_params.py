@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
 
 from calculations import mass, stability  # noqa: E402
 from calculations.params import load, val  # noqa: E402
@@ -22,6 +23,7 @@ OUT_XACRO = ROOT / "ros2_ws/src/rover_description/urdf/generated_params.xacro"
 OUT_CONTROLLERS = ROOT / "ros2_ws/src/rover_control/config/controllers.yaml"
 OUT_EQUATIONS = ROOT / "cad/params/equations.txt"
 OUT_CAD_JSON = ROOT / "cad/params/cad_params.json"
+OUT_NAV2 = ROOT / "ros2_ws/src/rover_navigation/config/nav2_params.yaml"
 
 # Mass items carried by links other than the chassis (fractions of each item).
 LINK_SHARES = {
@@ -109,6 +111,11 @@ def xacro(p: dict) -> str:
     props = {
         # frames: base_footprint on the floor; base_link at chassis centre
         "base_link_z": chassis_mid,
+        # F1: bumper collision boxes (bumper + ultrasonic depth), each end of base_link
+        "bumper_coll_x": g["chassis_length"] / 2 + (p["packaging"]["bumper"]["depth"] + p["packaging"]["ultrasonic_envelope"][1]) / 2,
+        "bumper_coll_depth": p["packaging"]["bumper"]["depth"] + p["packaging"]["ultrasonic_envelope"][1],
+        "bumper_coll_height": p["packaging"]["bumper"]["height"],
+        "bumper_coll_z": p["packaging"]["bumper"]["bottom_above_floor"] + p["packaging"]["bumper"]["height"] / 2 - chassis_mid,
         "chassis_length": g["chassis_length"], "chassis_width": g["chassis_width"],
         "chassis_height": g["chassis_height"],
         "wheel_radius": r, "wheel_width": g["wheel_width"],
@@ -273,8 +280,10 @@ def cad_params_json(p: dict) -> str:
 
 def main() -> int:
     p = load()
+    import gen_nav
     outputs = {OUT_XACRO: xacro(p), OUT_CONTROLLERS: controllers(p), OUT_EQUATIONS: equations(p),
-               OUT_CAD_JSON: cad_params_json(p)}
+               OUT_CAD_JSON: cad_params_json(p), OUT_NAV2: gen_nav.nav2_params(p, HEADER),
+               }
     check = "--check" in sys.argv
     stale = []
     for path, text in outputs.items():

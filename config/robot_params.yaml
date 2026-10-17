@@ -198,7 +198,7 @@ packaging:
 
 # --- Sensors (mounting relative to chassis-top centre unless stated) ----------
 sensors:
-  lidar:  {x: 0.24, y: 0.0, z_above_deck: 0.05, samples: 720, fov_deg: 360, range_min: 0.12, range_max: 12.0, rate: 10, noise_std: 0.01}
+  lidar:  {x: 0.24, y: 0.0, z_above_deck: 0.05, samples: 704, fov_deg: 352, range_min: 0.12, range_max: 12.0, rate: 10, noise_std: 0.01}   # rear 8 deg masked: mast + guard-post shadow (self-hits would trip the collision monitor); 0.5 deg resolution kept
   imu:    {x: 0.0, y: 0.135, z_above_chassis_bottom: 0.116, rate: 100, gyro_noise_std: 0.0005, accel_noise_std: 0.01}  # on electronics tray, beside the electronics box
   camera: {x_on_head: 0.06, width: 640, height: 480, hfov_deg: 70, rate: 10}
   thermal: {x_on_head: 0.06, y_on_head: -0.05, width: 160, height: 120, hfov_deg: 57, rate: 9}
@@ -213,4 +213,26 @@ simulation:
   wheel_radius_multiplier: 1.0
   max_angular_speed: 1.0          # rad/s, controller limit
   max_angular_acceleration: 1.5   # rad/s^2
-  cmd_vel_timeout: 0.5
+  cmd_vel_timeout: 0.25           # F4 (2026-10-17): 0.5 -> 0.25 s; coast after command loss ~200 -> ~100 mm at 0.4 m/s
+
+# --- Navigation (Stage 5). Footprint comes from the CAD envelope (cad/exports/mass_properties.json bbox). ----
+navigation:
+  footprint_padding: 0.020        # added around the CAD bounding box (F2)
+  inflation_radius: 0.55          # conservative (plan): ~ half the robot width beyond the footprint
+  cost_scaling_factor: 3.0
+  max_linear_vel: 0.50            # navigation cap (requirement max 1.0 m/s kept for open-floor use)
+  max_angular_vel: 0.80
+  rotate_to_heading_angular_vel: 0.60
+  goal_xy_tolerance: 0.10         # inspection stations need repeatable positioning
+  goal_yaw_tolerance: 0.10        # rad
+  costmap_resolution: 0.05
+  local_costmap_size: 4.0
+  collision_monitor:              # F4: zones around the CAD footprint
+    stop_margin: 0.05             # stop if anything enters footprint + 50 mm
+    slowdown_margin: 0.20         # slow inside footprint + 200 mm (was 350 mm: wider than half a 1.275 m corridor, so the robot crawled everywhere)
+    slowdown_ratio: 0.50
+    approach_time: 1.5            # s, footprint "approach" projection
+  amcl_max_beams: 120
+  slam_resolution: 0.05
+  transform_tolerance: 1.0       # s; SLAM map->odom lagged ~0.7 s under CPU load in the first run
+  progress_timeout: 30.0         # s without 0.25 m or 0.5 rad of progress
