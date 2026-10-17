@@ -1,5 +1,5 @@
 # Stage 1 — Sizing Report
-*Generated 2026-10-17 by `calculations/run_all.py` from `config/robot_params.yaml` v0.1.0. Do not edit by hand.*
+*Generated 2026-10-17 by `calculations/run_all.py` from `config/robot_params.yaml` v1.0.0. Do not edit by hand.*
 
 All values are **calculated design estimates**, not measured performance.
 

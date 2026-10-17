@@ -1,5 +1,5 @@
 # Requirements Specification — Autonomous Inspection Rover
-*Generated from `config/robot_params.yaml` v0.1.0 (draft-pending-approval) by `python -m calculations.run_all`. Edit the YAML, not this file.*
+*Generated from `config/robot_params.yaml` v1.0.0 (stage1-approved) by `python -m calculations.run_all`. Edit the YAML, not this file.*
 
 ## 1. Mission
 Patrol an indoor or semi-structured oil & gas facility. Carry visual and thermal inspection sensors, stop at predefined inspection points, capture images of pipes and equipment, detect visible corrosion, record location and severity, and return results to an operator.
