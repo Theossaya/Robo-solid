@@ -63,7 +63,11 @@ def generate_launch_description():
         spawn_robot,
         RegisterEventHandler(OnProcessExit(target_action=spawn_robot, on_exit=[jsb])),
         RegisterEventHandler(OnProcessExit(target_action=jsb, on_exit=[
-            spawner("diff_drive_controller"), spawner("pan_tilt_controller")])),
+            Node(package="controller_manager", executable="spawner", output="screen",
+                 arguments=["diff_drive_controller", "--controller-manager-timeout", "60",
+                            # Nav2 (collision monitor, docking) publishes stamped commands on /cmd_vel
+                            "--controller-ros-args", "-r /diff_drive_controller/cmd_vel:=/cmd_vel"]),
+            spawner("pan_tilt_controller")])),
         Node(package="robot_localization", executable="ekf_node", name="ekf_filter_node", output="screen",
              parameters=[PathJoinSubstitution([FindPackageShare("rover_localization"), "config", "ekf.yaml"])]),
         Node(package="rviz2", executable="rviz2", condition=IfCondition(rviz),

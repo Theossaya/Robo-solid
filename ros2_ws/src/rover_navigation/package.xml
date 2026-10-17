@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rover_navigation</name>
+  <version>0.5.0</version>
+  <description>Stage 5: SLAM Toolbox mapping, Nav2 (AMCL, RPP, Collision Monitor, Docking), stations and tests</description>
+  <maintainer email="93135496+Theossaya@users.noreply.github.com">Eric Favour</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>rover_bringup</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_simple_commander</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>opennav_docking</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

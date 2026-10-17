@@ -75,7 +75,7 @@ class DriveTest(Node):
         self.declare_parameter("label", "run")
         self.declare_parameter("mode", "full")   # full | terrain
         self.declare_parameter("out_dir", os.environ.get("ROVER_REPO", ".") + "/results/stage2")
-        self.pub = self.create_publisher(TwistStamped, "/diff_drive_controller/cmd_vel", 10)
+        self.pub = self.create_publisher(TwistStamped, "/cmd_vel", 10)   # controller input remapped to /cmd_vel
         self.gt, self.ekf, self.wheel = Track(), Track(), Track()
         self.create_subscription(Odometry, "/ground_truth/odom", self.gt.update, qos_profile_sensor_data)
         self.create_subscription(Odometry, "/odometry/filtered", self.ekf.update, 10)
