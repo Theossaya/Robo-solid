@@ -1,6 +1,6 @@
 {
   "date": "2026-10-17",
-  "params_version": "1.0.0",
+  "params_version": "1.1.0",
   "mass_breakdown_kg": {
     "chassis_structure": 8.049999999999999,
     "electronics": 2.875,
@@ -217,24 +217,24 @@
     "transient_current_ok": true,
     "ok": true
   },
-  "cg_height_m": 0.23999568975521127,
+  "cg_height_m": 0.23646913035838027,
   "stability": {
-    "cg_height_m": 0.23999568975521127,
+    "cg_height_m": 0.23646913035838027,
     "longitudinal": {
       "half_base_m": 0.21,
-      "static_tip_angle_deg": 41.186435115393856,
-      "margin_on_design_slope_deg": 31.186435115393856
+      "static_tip_angle_deg": 41.607164312760275,
+      "margin_on_design_slope_deg": 31.607164312760275
     },
     "lateral": {
       "half_base_m": 0.24,
-      "static_tip_angle_deg": 45.0005145021931,
-      "margin_on_design_slope_deg": 35.0005145021931
+      "static_tip_angle_deg": 45.4245820190867,
+      "margin_on_design_slope_deg": 35.4245820190867
     },
     "braking_downhill": {
       "decel_mps2": 1.0,
-      "overturning_ratio": 0.31980719274462155,
+      "overturning_ratio": 0.31510786226123644,
       "ok": true,
-      "max_decel_before_tip_mps2": 6.750006746315795
+      "max_decel_before_tip_mps2": 6.876077128040625
     },
     "slides_before_tipping": true,
     "all_ok": true

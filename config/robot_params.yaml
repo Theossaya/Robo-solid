@@ -5,10 +5,10 @@
 # CAD (mm) and ROS files are GENERATED from this file — never edit those directly.
 # =============================================================================
 meta:
-  version: 1.0.0
+  version: 1.1.0
   stage: 2
   updated: 2026-10-17
-  status: stage1-approved   # baseline approved 2026-10-17 (Option A)
+  status: stage1-approved   # baseline approved 2026-10-17 (Option A); v1.1.0 audit fixes approved 2026-10-17 (D-022, D-023)
 
 # --- Mission requirements ----------------------------------------------------
 requirements:
@@ -46,14 +46,14 @@ geometry:
   wheel_width: 0.060
   track_width: 0.480          # wheel centre-to-centre, left-right
   wheelbase: 0.420            # front axle to rear axle
-  ground_clearance: 0.070     # floor to chassis underside
+  ground_clearance: 0.065     # floor to chassis underside (was 0.070; D-022: gearmotor-floor clash)
   chassis_length: 0.600
   chassis_width: 0.380        # body between the wheels: 20 mm running gap each side
   chassis_height: 0.200
   bumper_length: 0.040        # each end
   mast_x: -0.12                 # mast position behind chassis centre (keeps LiDAR front arc clear)
-  mast_height_above_deck: 0.62  # deck top to pan axis
-  tilt_axis_above_pan: 0.11     # pan axis to tilt/camera axis -> camera axis 1.00 m
+  mast_height_above_deck: 0.600 # deck top to pan axis (was 0.62; D-023)
+  tilt_axis_above_pan: 0.135    # pan axis to tilt/camera axis (was 0.11; D-023 head sweep) -> camera axis 1.00 m
 
 drivetrain:
   layout: 4wd_skid_steer
@@ -165,7 +165,7 @@ packaging:
   mast_tube: {od: 0.050, wall: 0.002, base_flange_diameter: 0.110, base_flange_thickness: 0.006}
   pan_housing: {diameter: 0.090, height: 0.045}   # 45 mm keeps 14 mm static clearance under the head
   lidar_spacer: {diameter: 0.050}                 # puck lifting the lidar scan plane to sensors.lidar height
-  tilt_yoke: {width: 0.190, thickness: 0.006, arm_height: 0.080}
+  tilt_yoke: {width: 0.190, thickness: 0.006, arm_height: 0.105}   # arms reach 20 mm above the tilt axis
 
 # --- Sensors (mounting relative to chassis-top centre unless stated) ----------
 sensors:

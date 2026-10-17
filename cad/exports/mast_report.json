@@ -1,6 +1,6 @@
 {
   "mast_tube": {
-    "mass_kg": 0.625,
+    "mass_kg": 0.608,
     "driven_dims": 4
   },
   "pan_housing": {
@@ -8,7 +8,7 @@
     "driven_dims": 2
   },
   "tilt_yoke": {
-    "mass_kg": 0.359,
+    "mass_kg": 0.321,
     "driven_dims": 1
   },
   "sensor_head": {

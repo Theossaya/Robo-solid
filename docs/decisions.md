@@ -80,3 +80,18 @@ Extra checks:
 1. Gearmotor vs chassis floor: 581 mm³ each, all four modules (Ø56 motor on a 100 mm axle that is 30 mm above the chassis underside).
 2. Pan/tilt sweep: the head hits the yoke base plate and pan housing at |tilt| ≥ 30° (tilt axis 59 mm above the base plate; head half-diagonal 75 mm).
 Passes: envelope 720 × 540 mm, clearance 70 mm, wheel positions and contact, L/R motor gap 10 mm, mass 40.3/45.7 kg, CG y −0.7 mm, LiDAR blind sector 8° (mast, rear), battery path clear.
+
+| # | Date | Decision | Reason | Alternatives |
+|---|---|---|---|---|
+| D-022 | 2026-10-17 | **Approved by user.** Ground clearance 70 → 65 mm | Fixes gearmotor/floor clash (581 mm³ ×4); leaves 4.5 mm motor-to-floor gap; still ≥ 60 mm requirement. CG estimate 240 → 236 mm | Ø52 gearmotor (1.5 mm gap, supplier risk); Ø210 wheel (longer robot, Stage 1 resize) |
+| D-023 | 2026-10-17 | **Approved by user.** Tilt axis 110 → 135 mm above pan axis; mast 620 → 600 mm; yoke arms 80 → 105 mm. Camera axis stays 1.000 m | Head (half-diagonal 75 mm) hit the yoke plate and pan housing at \|tilt\| ≥ 30°; now 9 mm swept clearance | Restrict tilt to ±15° (fails requirement); smaller head (still collides) |
+
+### Re-verification after v1.1.0 (2026-10-17)
+| Stage | Result | Evidence |
+|---|---|---|
+| Stage 1 sizing | 8/8 design checks, 15/15 tests; tip margins 31.6° long / 35.4° lat | `calculations/results/stage1_report.md` |
+| URDF consistency | 6/6 | `colcon test rover_description` |
+| Stage 2 drive tests | 2 m: +0.31 % (+0.23 % cameras on); 90°: +0.31°; uneven +0.01 %; ramp −0.81 %; stop 0.90 s | `results/stage2/drive_test_*.json` |
+| CAD audit | **13/13 PASS**: no static interference; pan/tilt sweep collision-free (18 poses); motor-floor gap 4.5 mm; 21/21 parts rebuild cleanly | `cad/exports/audit_report.md` |
+
+Incident: SolidWorks went down mid-rebuild (Windows RADAR_PRE_LEAK event for SLDWORKS.exe after several hours of scripting). The rebuild resumed in a fresh instance and the layout part was rebuilt separately. An unsaved user document ("Part1") open in the old instance was lost.

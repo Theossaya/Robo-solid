@@ -2,14 +2,14 @@
 "wheel_width" = 60.000mm
 "track_width" = 480.000mm
 "wheelbase" = 420.000mm
-"ground_clearance" = 70.000mm
+"ground_clearance" = 65.000mm
 "chassis_length" = 600.000mm
 "chassis_width" = 380.000mm
 "chassis_height" = 200.000mm
 "bumper_length" = 40.000mm
 "mast_x" = -120.000mm
-"mast_height_above_deck" = 620.000mm
-"tilt_axis_above_pan" = 110.000mm
+"mast_height_above_deck" = 600.000mm
+"tilt_axis_above_pan" = 135.000mm
 "chassis_wall_thickness" = 2.500mm
 "lid_thickness" = 3.000mm
 "lid_lip" = 15.000mm
@@ -57,7 +57,7 @@
 "lidar_spacer_diameter" = 50.000mm
 "tilt_yoke_width" = 190.000mm
 "tilt_yoke_thickness" = 6.000mm
-"tilt_yoke_arm_height" = 80.000mm
+"tilt_yoke_arm_height" = 105.000mm
 "head_size_x" = 120.000mm
 "head_size_y" = 160.000mm
 "head_size_z" = 90.000mm
@@ -71,7 +71,7 @@
 "thermal_y_on_head" = -50.000mm
 "wheel_radius" = 100.000mm
 "wheel_running_gap" = 20.000mm
-"deck_height" = 270.000mm
+"deck_height" = 265.000mm
 "pan_min" = -170.0deg
 "pan_max" = 170.0deg
 "tilt_min" = -45.0deg

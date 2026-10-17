@@ -1,5 +1,5 @@
 # Stage 1 — Sizing Report
-*Generated 2026-10-17 by `calculations/run_all.py` from `config/robot_params.yaml` v1.0.0. Do not edit by hand.*
+*Generated 2026-10-17 by `calculations/run_all.py` from `config/robot_params.yaml` v1.1.0. Do not edit by hand.*
 
 All values are **calculated design estimates**, not measured performance.
 
@@ -89,14 +89,14 @@ Rule: pick the smallest wheel that climbs the design step on damp floors and fit
 
 ## 4. Stability
 
-CG height estimate: **240 mm** (from mass items at reference heights; replaced by CAD mass properties in Stage 4).
+CG height estimate: **236 mm** (from mass items at reference heights; replaced by CAD mass properties in Stage 4).
 
 | Axis | Half-base mm | Static tip angle | Margin on 10° slope |
 |---|---:|---:|---:|
-| longitudinal | 210 | 41.2° | 31.2° |
-| lateral | 240 | 45.0° | 35.0° |
+| longitudinal | 210 | 41.6° | 31.6° |
+| lateral | 240 | 45.4° | 35.4° |
 
-- Emergency braking at 1.0 m/s² downhill on 10°: overturning/restoring = 0.32 → PASS. The limit before tipping is 6.8 m/s².
+- Emergency braking at 1.0 m/s² downhill on 10°: overturning/restoring = 0.32 → PASS. The limit before tipping is 6.9 m/s².
 - Slides before tipping (μ < half-base/h): True. On a hard stop the robot skids rather than rolls over.
 - Camera axis height 1.000 m (target 1.0 m) → PASS
 
