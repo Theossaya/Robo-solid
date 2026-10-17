@@ -88,9 +88,24 @@ def faces(doc):
     return out
 
 
+def set_pref(sw, kind: str, key: int, value):
+    """Set a system preference for this script run and restore the user's value at exit.
+    kind: 'toggle' or 'int'."""
+    getter = sw.GetUserPreferenceToggle if kind == "toggle" else sw.GetUserPreferenceIntegerValue
+    setter = sw.SetUserPreferenceToggle if kind == "toggle" else sw.SetUserPreferenceIntegerValue
+    if (kind, key) not in _saved_extra:
+        _saved_extra[(kind, key)] = getter(key)
+    setter(key, value)
+
+
+_saved_extra: dict = {}
+
+
 def restore_prefs(sw):
     for k, v in _saved_prefs.items():
         sw.SetUserPreferenceToggle(k, v)
+    for (kind, key), v in _saved_extra.items():
+        (sw.SetUserPreferenceToggle if kind == "toggle" else sw.SetUserPreferenceIntegerValue)(key, v)
 
 
 class Part:
