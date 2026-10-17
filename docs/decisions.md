@@ -9,6 +9,12 @@
 
 | D-005 | 2026-10-17 | WSLg uses the Intel GPU through Mesa d3d12 (`GALLIUM_DRIVER=d3d12` in `~/.bashrc`) | The default was llvmpipe (CPU). d3d12 gives OpenGL 4.1 on Iris Xe, which is enough for Gazebo ogre2 | Software rendering; dual-boot Ubuntu |
 | D-006 | 2026-10-17 | Pin `mcp<2` in the Windows venv | The SolidWorks MCP server uses `Server.list_tools()`, which mcp 2.x removed | Patch the vendor server |
+| D-007 | 2026-10-17 | Size the motors on the skid-steer point turn: M = μ_lat·W·L/2, F_side = M/B + Crr·W/2 | Turning needs about 2.3× the per-wheel force of a 10° climb; slope-only sizing would undersize the motors | Slope/acceleration-only sizing (as in the original outline) |
+| D-008 | 2026-10-17 | Wheel Ø200 mm (was Ø150 in the outline) | Smallest wheel that climbs a 40 mm step on damp concrete (μ=0.6) with 15% margin, using h/r ≤ 2μ²/(1+μ²). Motor torque is unchanged because the gear ratio scales with radius | Ø150/175: pass dry, fail damp |
+| D-009 | 2026-10-17 | LiFePO4 8S 25.6 V 10 Ah; BMS/fuse ≥ 30 A | 220 Wh needed (2 h, 25% reserve, aged pack); LiFePO4 resists thermal runaway in an industrial setting; worst transient 21 A = 2.1 C | NMC 7S (about 30% lighter, less safe) |
+| D-010 | 2026-10-17 | Baseline: rigid 4WD skid-steer + semi-pneumatic tyres, with provision for elastomer drive-module mounts | Trade: A 4.00 vs C 3.95, A wins 12/14 sensitivity variants. Wheel unloading to be checked in Stage 2 | Passive compliance from the start; rocker-bogie (2.45) |
+| D-011 | 2026-10-17 | Pan range ±170° with cable wrap | ±180° needs a slip ring (cost, noise on camera signals) | Slip ring |
+| D-012 | 2026-10-17 | Point turns only on level floors; arc turns (R ≥ 1 m) on slopes | Rough check: turn 52 N + slope 23 N ≈ 75 N per wheel vs ≈ 77 N traction available on average on 10°, before uphill wheels unload, so no usable margin | Size for pivot-on-slope (much larger motors) |
 
 ## Stage 0 environment log (2026-10-17)
 
