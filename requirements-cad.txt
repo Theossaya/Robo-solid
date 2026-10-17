@@ -1,0 +1,8 @@
+# Windows-side venv (.venv) for SolidWorks scripting + SolidWorks MCP server.
+# mcp must stay on 1.x: the MCP server uses the low-level Server.list_tools() API that 2.x removed.
+pywin32>=311
+mcp>=1.26.0,<2
+Pillow>=10.0
+pyyaml
+numpy
+pytest
