@@ -1,36 +1,42 @@
 <?xml version="1.0"?>
-<!-- Inspection rover, box model (Stage 2). All dimensions come from generated_params.xacro. -->
+<!-- Inspection rover (Stage 4). Dimensions from generated_params.xacro (robot_params.yaml); visual meshes and
+     mass properties from the SolidWorks CAD (cad/scripts/export_urdf_links.py); collisions stay as primitives. -->
 <robot name="inspection_rover" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:arg name="use_sim" default="true"/>
   <xacro:arg name="enable_thermal" default="true"/>
   <xacro:arg name="enable_cameras" default="true"/>
   <xacro:arg name="controllers_file" default=""/>
+  <xacro:arg name="payload" default="false"/>
 
   <xacro:include filename="$(find rover_description)/urdf/generated_params.xacro"/>
   <xacro:include filename="$(find rover_description)/urdf/materials.xacro"/>
 
-  <xacro:macro name="inertial_box" params="m ixx iyy izz *origin">
+  <!-- CAD mass properties: COM and full inertia tensor (about the COM, link axes) -->
+  <xacro:macro name="cad_inertial" params="m x y z ixx iyy izz ixy ixz iyz">
     <inertial>
-      <xacro:insert_block name="origin"/>
+      <origin xyz="${x} ${y} ${z}"/>
       <mass value="${m}"/>
-      <inertia ixx="${ixx}" ixy="0" ixz="0" iyy="${iyy}" iyz="0" izz="${izz}"/>
+      <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}" iyy="${iyy}" iyz="${iyz}" izz="${izz}"/>
     </inertial>
+  </xacro:macro>
+  <xacro:macro name="cad_mesh" params="mesh material">
+    <visual>
+      <geometry><mesh filename="package://rover_description/meshes/${mesh}"/></geometry>
+      <material name="${material}"/>
+    </visual>
   </xacro:macro>
 
   <!-- ===== Base ===== -->
   <link name="base_footprint"/>
 
   <link name="base_link">
-    <visual>
-      <geometry><box size="${chassis_length} ${chassis_width} ${chassis_height}"/></geometry>
-      <material name="rover_yellow"/>
-    </visual>
+    <xacro:cad_mesh mesh="${base_link_mesh}" material="rover_yellow"/>
     <collision>
       <geometry><box size="${chassis_length} ${chassis_width} ${chassis_height}"/></geometry>
     </collision>
-    <xacro:inertial_box m="${chassis_mass}" ixx="${chassis_ixx}" iyy="${chassis_iyy}" izz="${chassis_izz}">
-      <origin xyz="0 0 ${chassis_cg_z}"/>
-    </xacro:inertial_box>
+    <xacro:cad_inertial m="${base_link_mass}" x="${base_link_com_x}" y="${base_link_com_y}" z="${base_link_com_z}"
+        ixx="${base_link_ixx}" iyy="${base_link_iyy}" izz="${base_link_izz}"
+        ixy="${base_link_ixy}" ixz="${base_link_ixz}" iyz="${base_link_iyz}"/>
   </link>
 
   <joint name="base_joint" type="fixed">
@@ -40,21 +46,15 @@
   </joint>
 
   <!-- ===== Wheels ===== -->
-  <xacro:macro name="wheel" params="side fr x_sign y_sign">
+  <xacro:macro name="wheel" params="side fr x_sign y_sign m cx cy cz ixx iyy izz ixy ixz iyz mesh">
     <link name="${side}_${fr}_wheel">
-      <visual>
-        <origin rpy="${pi/2} 0 0"/>
-        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
-        <material name="tyre_black"/>
-      </visual>
+      <xacro:cad_mesh mesh="${mesh}" material="tyre_black"/>
       <collision>
         <origin rpy="${pi/2} 0 0"/>
         <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
       </collision>
-      <!-- cylinder inertia: axis is local y after the visual rotation -->
-      <xacro:inertial_box m="${wheel_mass}" ixx="${wheel_ixx}" iyy="${wheel_izz}" izz="${wheel_iyy}">
-        <origin xyz="0 0 0"/>
-      </xacro:inertial_box>
+      <xacro:cad_inertial m="${m}" x="${cx}" y="${cy}" z="${cz}" ixx="${ixx}" iyy="${iyy}" izz="${izz}"
+          ixy="${ixy}" ixz="${ixz}" iyz="${iyz}"/>
     </link>
     <joint name="${side}_${fr}_wheel_joint" type="continuous">
       <parent link="base_link"/>
@@ -73,25 +73,33 @@
     </gazebo>
   </xacro:macro>
 
-  <xacro:wheel side="left"  fr="front" x_sign="1"  y_sign="1"/>
-  <xacro:wheel side="left"  fr="rear"  x_sign="-1" y_sign="1"/>
-  <xacro:wheel side="right" fr="front" x_sign="1"  y_sign="-1"/>
-  <xacro:wheel side="right" fr="rear"  x_sign="-1" y_sign="-1"/>
+  <xacro:wheel side="left" fr="front" x_sign="1" y_sign="1" m="${left_front_wheel_mass}"
+      cx="${left_front_wheel_com_x}" cy="${left_front_wheel_com_y}" cz="${left_front_wheel_com_z}"
+      ixx="${left_front_wheel_ixx}" iyy="${left_front_wheel_iyy}" izz="${left_front_wheel_izz}" ixy="${left_front_wheel_ixy}" ixz="${left_front_wheel_ixz}" iyz="${left_front_wheel_iyz}"
+      mesh="${left_front_wheel_mesh}"/>
+  <xacro:wheel side="left" fr="rear" x_sign="-1" y_sign="1" m="${left_rear_wheel_mass}"
+      cx="${left_rear_wheel_com_x}" cy="${left_rear_wheel_com_y}" cz="${left_rear_wheel_com_z}"
+      ixx="${left_rear_wheel_ixx}" iyy="${left_rear_wheel_iyy}" izz="${left_rear_wheel_izz}" ixy="${left_rear_wheel_ixy}" ixz="${left_rear_wheel_ixz}" iyz="${left_rear_wheel_iyz}"
+      mesh="${left_rear_wheel_mesh}"/>
+  <xacro:wheel side="right" fr="front" x_sign="1" y_sign="-1" m="${right_front_wheel_mass}"
+      cx="${right_front_wheel_com_x}" cy="${right_front_wheel_com_y}" cz="${right_front_wheel_com_z}"
+      ixx="${right_front_wheel_ixx}" iyy="${right_front_wheel_iyy}" izz="${right_front_wheel_izz}" ixy="${right_front_wheel_ixy}" ixz="${right_front_wheel_ixz}" iyz="${right_front_wheel_iyz}"
+      mesh="${right_front_wheel_mesh}"/>
+  <xacro:wheel side="right" fr="rear" x_sign="-1" y_sign="-1" m="${right_rear_wheel_mass}"
+      cx="${right_rear_wheel_com_x}" cy="${right_rear_wheel_com_y}" cz="${right_rear_wheel_com_z}"
+      ixx="${right_rear_wheel_ixx}" iyy="${right_rear_wheel_iyy}" izz="${right_rear_wheel_izz}" ixy="${right_rear_wheel_ixy}" ixz="${right_rear_wheel_ixz}" iyz="${right_rear_wheel_iyz}"
+      mesh="${right_rear_wheel_mesh}"/>
 
   <!-- ===== Mast and pan/tilt head ===== -->
   <link name="mast_link">
-    <visual>
-      <origin xyz="0 0 ${mast_height/2}"/>
-      <geometry><cylinder radius="${mast_radius}" length="${mast_height}"/></geometry>
-      <material name="alu_grey"/>
-    </visual>
+    <xacro:cad_mesh mesh="${mast_link_mesh}" material="alu_grey"/>
     <collision>
       <origin xyz="0 0 ${mast_height/2}"/>
       <geometry><cylinder radius="${mast_radius}" length="${mast_height}"/></geometry>
     </collision>
-    <xacro:inertial_box m="${mast_mass}" ixx="${mast_ixx}" iyy="${mast_iyy}" izz="${mast_izz}">
-      <origin xyz="0 0 ${mast_height/2}"/>
-    </xacro:inertial_box>
+    <xacro:cad_inertial m="${mast_link_mass}" x="${mast_link_com_x}" y="${mast_link_com_y}" z="${mast_link_com_z}"
+        ixx="${mast_link_ixx}" iyy="${mast_link_iyy}" izz="${mast_link_izz}"
+        ixy="${mast_link_ixy}" ixz="${mast_link_ixz}" iyz="${mast_link_iyz}"/>
   </link>
   <joint name="mast_joint" type="fixed">
     <parent link="base_link"/>
@@ -100,14 +108,10 @@
   </joint>
 
   <link name="pan_link">
-    <visual>
-      <origin xyz="0 0 ${tilt_offset/2}"/>
-      <geometry><cylinder radius="${mast_radius*1.6}" length="${tilt_offset}"/></geometry>
-      <material name="alu_grey"/>
-    </visual>
-    <xacro:inertial_box m="${pan_mass}" ixx="0.002" iyy="0.002" izz="0.002">
-      <origin xyz="0 0 ${tilt_offset/2}"/>
-    </xacro:inertial_box>
+    <xacro:cad_mesh mesh="${pan_link_mesh}" material="alu_grey"/>
+    <xacro:cad_inertial m="${pan_link_mass}" x="${pan_link_com_x}" y="${pan_link_com_y}" z="${pan_link_com_z}"
+        ixx="${pan_link_ixx}" iyy="${pan_link_iyy}" izz="${pan_link_izz}"
+        ixy="${pan_link_ixy}" ixz="${pan_link_ixz}" iyz="${pan_link_iyz}"/>
   </link>
   <joint name="pan_joint" type="revolute">
     <parent link="mast_link"/>
@@ -118,16 +122,13 @@
   </joint>
 
   <link name="head_link">
-    <visual>
-      <geometry><box size="${head_x} ${head_y} ${head_z}"/></geometry>
-      <material name="rover_dark"/>
-    </visual>
+    <xacro:cad_mesh mesh="${head_link_mesh}" material="rover_dark"/>
     <collision>
       <geometry><box size="${head_x} ${head_y} ${head_z}"/></geometry>
     </collision>
-    <xacro:inertial_box m="${head_mass}" ixx="${head_ixx}" iyy="${head_iyy}" izz="${head_izz}">
-      <origin xyz="0 0 0"/>
-    </xacro:inertial_box>
+    <xacro:cad_inertial m="${head_link_mass}" x="${head_link_com_x}" y="${head_link_com_y}" z="${head_link_com_z}"
+        ixx="${head_link_ixx}" iyy="${head_link_iyy}" izz="${head_link_izz}"
+        ixy="${head_link_ixy}" ixz="${head_link_ixz}" iyz="${head_link_iyz}"/>
   </link>
   <!-- positive tilt = camera up (axis -y) -->
   <joint name="tilt_joint" type="revolute">
@@ -156,12 +157,7 @@
     </joint>
   </xacro:macro>
 
-  <link name="lidar_link">
-    <visual>
-      <geometry><cylinder radius="0.035" length="0.05"/></geometry>
-      <material name="rover_dark"/>
-    </visual>
-  </link>
+  <link name="lidar_link"/>   <!-- the LiDAR body is part of the base_link CAD mesh -->
   <joint name="lidar_joint" type="fixed">
     <parent link="base_link"/>
     <child link="lidar_link"/>
@@ -173,6 +169,25 @@
   <xacro:optical_frame name="camera_optical_frame" parent="camera_link"/>
   <xacro:sensor_frame name="thermal_link" parent="head_link" xyz="${thermal_x} ${thermal_y} 0"/>
   <xacro:optical_frame name="thermal_optical_frame" parent="thermal_link"/>
+
+  <!-- Optional spare-payload ballast (Stage 1 allocation, 11 kg) for fully-loaded tests: payload:=true -->
+  <xacro:if value="$(arg payload)">
+    <link name="payload_link">
+      <visual>
+        <geometry><box size="${payload_x} ${payload_y} ${payload_z}"/></geometry>
+        <material name="alu_grey"/>
+      </visual>
+      <inertial>
+        <mass value="${payload_mass}"/>
+        <inertia ixx="${payload_ixx}" ixy="0" ixz="0" iyy="${payload_iyy}" iyz="0" izz="${payload_izz}"/>
+      </inertial>
+    </link>
+    <joint name="payload_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="payload_link"/>
+      <origin xyz="0 0 ${payload_offset_z}"/>
+    </joint>
+  </xacro:if>
 
   <xacro:if value="$(arg use_sim)">
     <xacro:include filename="$(find rover_description)/urdf/rover.ros2_control.xacro"/>

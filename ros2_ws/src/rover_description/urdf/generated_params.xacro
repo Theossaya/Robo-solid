@@ -6,31 +6,17 @@
   <xacro:property name="chassis_length" value="0.6"/>
   <xacro:property name="chassis_width" value="0.38"/>
   <xacro:property name="chassis_height" value="0.2"/>
-  <xacro:property name="chassis_mass" value="34.9514"/>
-  <xacro:property name="chassis_cg_z" value="0.0428748"/>
-  <xacro:property name="chassis_ixx" value="0.537086"/>
-  <xacro:property name="chassis_iyy" value="1.16505"/>
-  <xacro:property name="chassis_izz" value="1.46912"/>
   <xacro:property name="wheel_radius" value="0.1"/>
   <xacro:property name="wheel_width" value="0.06"/>
   <xacro:property name="wheel_x" value="0.21"/>
   <xacro:property name="wheel_y" value="0.24"/>
   <xacro:property name="wheel_z" value="-0.065"/>
-  <xacro:property name="wheel_mass" value="1.68667"/>
-  <xacro:property name="wheel_ixx" value="0.00472267"/>
-  <xacro:property name="wheel_iyy" value="0.00472267"/>
-  <xacro:property name="wheel_izz" value="0.00843333"/>
   <xacro:property name="wheel_mu" value="0.7"/>
   <xacro:property name="wheel_mu2" value="0.5"/>
   <xacro:property name="mast_x" value="-0.12"/>
   <xacro:property name="mast_height" value="0.6"/>
   <xacro:property name="mast_radius" value="0.025"/>
   <xacro:property name="deck_z" value="0.1"/>
-  <xacro:property name="mast_mass" value="1.4"/>
-  <xacro:property name="mast_ixx" value="0.0422187"/>
-  <xacro:property name="mast_iyy" value="0.0422187"/>
-  <xacro:property name="mast_izz" value="0.0004375"/>
-  <xacro:property name="pan_mass" value="0.7"/>
   <xacro:property name="pan_lower" value="-2.96706"/>
   <xacro:property name="pan_upper" value="2.96706"/>
   <xacro:property name="tilt_offset" value="0.135"/>
@@ -39,10 +25,6 @@
   <xacro:property name="head_x" value="0.12"/>
   <xacro:property name="head_y" value="0.16"/>
   <xacro:property name="head_z" value="0.09"/>
-  <xacro:property name="head_mass" value="1.9"/>
-  <xacro:property name="head_ixx" value="0.00533583"/>
-  <xacro:property name="head_iyy" value="0.0035625"/>
-  <xacro:property name="head_izz" value="0.00633333"/>
   <xacro:property name="camera_x" value="0.06"/>
   <xacro:property name="camera_width" value="640"/>
   <xacro:property name="camera_height_px" value="480"/>
@@ -69,5 +51,102 @@
   <xacro:property name="imu_rate" value="100"/>
   <xacro:property name="imu_gyro_noise" value="0.0005"/>
   <xacro:property name="imu_accel_noise" value="0.01"/>
-  <xacro:property name="total_mass_check" value="45.698"/>
+  <xacro:property name="inertia_source" value="cad-1.3.0"/>
+  <xacro:property name="cad_total_mass" value="28.831"/>
+  <xacro:property name="base_link_mass" value="19.1431"/>
+  <xacro:property name="base_link_com_x" value="-0.00224387"/>
+  <xacro:property name="base_link_com_y" value="-0.000146226"/>
+  <xacro:property name="base_link_com_z" value="-0.0128068"/>
+  <xacro:property name="base_link_ixx" value="0.320672"/>
+  <xacro:property name="base_link_iyy" value="0.743361"/>
+  <xacro:property name="base_link_izz" value="0.877472"/>
+  <xacro:property name="base_link_ixy" value="-0.00887288"/>
+  <xacro:property name="base_link_ixz" value="-0.00957286"/>
+  <xacro:property name="base_link_iyz" value="0.00109954"/>
+  <xacro:property name="base_link_mesh" value="base_link.stl"/>
+  <xacro:property name="left_front_wheel_mass" value="1.42591"/>
+  <xacro:property name="left_front_wheel_com_x" value="0"/>
+  <xacro:property name="left_front_wheel_com_y" value="-0.00380788"/>
+  <xacro:property name="left_front_wheel_com_z" value="0"/>
+  <xacro:property name="left_front_wheel_ixx" value="0.00366592"/>
+  <xacro:property name="left_front_wheel_iyy" value="0.00608506"/>
+  <xacro:property name="left_front_wheel_izz" value="0.00366592"/>
+  <xacro:property name="left_front_wheel_ixy" value="7.5347e-21"/>
+  <xacro:property name="left_front_wheel_ixz" value="1.97494e-36"/>
+  <xacro:property name="left_front_wheel_iyz" value="1.89967e-35"/>
+  <xacro:property name="left_front_wheel_mesh" value="left_front_wheel.stl"/>
+  <xacro:property name="left_rear_wheel_mass" value="1.42591"/>
+  <xacro:property name="left_rear_wheel_com_x" value="0"/>
+  <xacro:property name="left_rear_wheel_com_y" value="-0.00380788"/>
+  <xacro:property name="left_rear_wheel_com_z" value="0"/>
+  <xacro:property name="left_rear_wheel_ixx" value="0.00366592"/>
+  <xacro:property name="left_rear_wheel_iyy" value="0.00608506"/>
+  <xacro:property name="left_rear_wheel_izz" value="0.00366592"/>
+  <xacro:property name="left_rear_wheel_ixy" value="7.5347e-21"/>
+  <xacro:property name="left_rear_wheel_ixz" value="1.97494e-36"/>
+  <xacro:property name="left_rear_wheel_iyz" value="1.89967e-35"/>
+  <xacro:property name="left_rear_wheel_mesh" value="left_rear_wheel.stl"/>
+  <xacro:property name="right_front_wheel_mass" value="1.42591"/>
+  <xacro:property name="right_front_wheel_com_x" value="0"/>
+  <xacro:property name="right_front_wheel_com_y" value="0.00380788"/>
+  <xacro:property name="right_front_wheel_com_z" value="0"/>
+  <xacro:property name="right_front_wheel_ixx" value="0.00366592"/>
+  <xacro:property name="right_front_wheel_iyy" value="0.00608506"/>
+  <xacro:property name="right_front_wheel_izz" value="0.00366592"/>
+  <xacro:property name="right_front_wheel_ixy" value="-3.11172e-19"/>
+  <xacro:property name="right_front_wheel_ixz" value="-1.97494e-36"/>
+  <xacro:property name="right_front_wheel_iyz" value="-1.89967e-35"/>
+  <xacro:property name="right_front_wheel_mesh" value="right_front_wheel.stl"/>
+  <xacro:property name="right_rear_wheel_mass" value="1.42591"/>
+  <xacro:property name="right_rear_wheel_com_x" value="0"/>
+  <xacro:property name="right_rear_wheel_com_y" value="0.00380788"/>
+  <xacro:property name="right_rear_wheel_com_z" value="0"/>
+  <xacro:property name="right_rear_wheel_ixx" value="0.00366592"/>
+  <xacro:property name="right_rear_wheel_iyy" value="0.00608506"/>
+  <xacro:property name="right_rear_wheel_izz" value="0.00366592"/>
+  <xacro:property name="right_rear_wheel_ixy" value="-3.11172e-19"/>
+  <xacro:property name="right_rear_wheel_ixz" value="-1.97494e-36"/>
+  <xacro:property name="right_rear_wheel_iyz" value="-1.89967e-35"/>
+  <xacro:property name="right_rear_wheel_mesh" value="right_rear_wheel.stl"/>
+  <xacro:property name="mast_link_mass" value="2.00828"/>
+  <xacro:property name="mast_link_com_x" value="-0.000945256"/>
+  <xacro:property name="mast_link_com_y" value="-7.09202e-19"/>
+  <xacro:property name="mast_link_com_z" value="0.475665"/>
+  <xacro:property name="mast_link_ixx" value="0.0865458"/>
+  <xacro:property name="mast_link_iyy" value="0.086653"/>
+  <xacro:property name="mast_link_izz" value="0.00196364"/>
+  <xacro:property name="mast_link_ixy" value="1.80942e-20"/>
+  <xacro:property name="mast_link_ixz" value="2.08551e-05"/>
+  <xacro:property name="mast_link_iyz" value="-7.29141e-19"/>
+  <xacro:property name="mast_link_mesh" value="mast_link.stl"/>
+  <xacro:property name="pan_link_mass" value="0.775999"/>
+  <xacro:property name="pan_link_com_x" value="-1.43563e-12"/>
+  <xacro:property name="pan_link_com_y" value="0.00733738"/>
+  <xacro:property name="pan_link_com_z" value="0.059579"/>
+  <xacro:property name="pan_link_ixx" value="0.0039631"/>
+  <xacro:property name="pan_link_iyy" value="0.00102181"/>
+  <xacro:property name="pan_link_izz" value="0.00354378"/>
+  <xacro:property name="pan_link_ixy" value="5.49446e-13"/>
+  <xacro:property name="pan_link_ixz" value="9.85937e-13"/>
+  <xacro:property name="pan_link_iyz" value="-0.000102817"/>
+  <xacro:property name="pan_link_mesh" value="pan_link.stl"/>
+  <xacro:property name="head_link_mass" value="1.2"/>
+  <xacro:property name="head_link_com_x" value="-0.000316764"/>
+  <xacro:property name="head_link_com_y" value="-0.000191874"/>
+  <xacro:property name="head_link_com_z" value="0"/>
+  <xacro:property name="head_link_ixx" value="0.00331811"/>
+  <xacro:property name="head_link_iyy" value="0.00228082"/>
+  <xacro:property name="head_link_izz" value="0.00405621"/>
+  <xacro:property name="head_link_ixy" value="2.00423e-05"/>
+  <xacro:property name="head_link_ixz" value="-3.231e-19"/>
+  <xacro:property name="head_link_iyz" value="-3.18926e-20"/>
+  <xacro:property name="head_link_mesh" value="head_link.stl"/>
+  <xacro:property name="payload_mass" value="11"/>
+  <xacro:property name="payload_x" value="0.3"/>
+  <xacro:property name="payload_y" value="0.24"/>
+  <xacro:property name="payload_z" value="0.1"/>
+  <xacro:property name="payload_offset_z" value="0.16"/>
+  <xacro:property name="payload_ixx" value="0.0619667"/>
+  <xacro:property name="payload_iyy" value="0.0916667"/>
+  <xacro:property name="payload_izz" value="0.1353"/>
 </robot>

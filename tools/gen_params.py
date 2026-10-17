@@ -60,10 +60,46 @@ def link_masses(p: dict) -> dict:
     return links
 
 
+URDF_LINKS = ROOT / "cad/exports/urdf_links.json"
+CAD_LINKS = ("base_link", "left_front_wheel", "left_rear_wheel", "right_front_wheel", "right_rear_wheel",
+             "mast_link", "pan_link", "head_link")
+
+
+def cad_inertials(p: dict) -> dict:
+    """Per-link mass, COM and full inertia (about COM, link axes) + mesh names from the CAD export
+    (cad/scripts/export_urdf_links.py). Stage 4: the URDF carries CAD mass properties, not budget estimates."""
+    import json
+    if not URDF_LINKS.exists():
+        raise SystemExit(f"missing {URDF_LINKS}: run cad/scripts/export_urdf_links.py first")
+    data = json.loads(URDF_LINKS.read_text())
+    version = data["meta"]["params_version"]
+    if version != p["meta"]["version"]:
+        print(f"WARNING: {URDF_LINKS.name} is from params {version}, YAML is {p['meta']['version']} "
+              "- rebuild the CAD and re-export (test_cad_consistency will fail until then)")
+    out = {"inertia_source": f"cad-{version}", "cad_total_mass": data["total_mass"]}
+    for name in CAD_LINKS:
+        l = data["links"][name]
+        out[f"{name}_mass"] = l["mass"]
+        out.update({f"{name}_com_{a}": v for a, v in zip("xyz", l["com"])})
+        out.update({f"{name}_{k}": v for k, v in l["inertia"].items()})
+        out[f"{name}_mesh"] = l["mesh"]
+    return out
+
+
+def payload_props(p: dict, chassis_mid: float) -> dict:
+    """Optional spare-payload ballast (xacro arg payload:=true): 11 kg box on the deck at the Stage 1 CG height."""
+    m = p["mass_budget"]["payload_allocation"]["spare_capacity"]
+    ref, off = p["cg_estimate"]["heights"]["spare_capacity"]
+    assert ref == "deck"
+    size = (0.30, 0.24, 2 * off - 0.02)
+    return {"payload_mass": m, "payload_x": size[0], "payload_y": size[1], "payload_z": size[2],
+            "payload_offset_z": p["geometry"]["chassis_height"] / 2 + off,     # same reference as the Stage 1 CG estimate
+            **dict(zip(("payload_ixx", "payload_iyy", "payload_izz"), box_inertia(m, *size)))}
+
+
 def xacro(p: dict) -> str:
     g, s, d = p["geometry"], p["sensors"], p["drivetrain"]
     refs = stability.reference_heights(p)
-    lm = link_masses(p)
     r = g["wheel_diameter"] / 2
     chassis_mid = refs["chassis_mid"]
     pan_lo, pan_hi = (math.radians(a) for a in val(p["requirements"], "pan_range_deg"))
@@ -75,24 +111,15 @@ def xacro(p: dict) -> str:
         "base_link_z": chassis_mid,
         "chassis_length": g["chassis_length"], "chassis_width": g["chassis_width"],
         "chassis_height": g["chassis_height"],
-        "chassis_mass": lm["chassis"],
-        "chassis_cg_z": lm["chassis_cg_z"] - chassis_mid,
-        **dict(zip(("chassis_ixx", "chassis_iyy", "chassis_izz"),
-                   box_inertia(lm["chassis"], g["chassis_length"], g["chassis_width"], g["chassis_height"]))),
         "wheel_radius": r, "wheel_width": g["wheel_width"],
         "wheel_x": g["wheelbase"] / 2, "wheel_y": g["track_width"] / 2, "wheel_z": r - chassis_mid,
-        "wheel_mass": lm["wheel"],
-        **dict(zip(("wheel_ixx", "wheel_iyy", "wheel_izz"), cyl_inertia(lm["wheel"], r, g["wheel_width"]))),
         "wheel_mu": val(p["environment"], "longitudinal_friction_coeff"),
         "wheel_mu2": val(p["environment"], "lateral_friction_coeff"),
         "mast_x": g["mast_x"], "mast_height": mast_h, "mast_radius": s["mast_radius"],
         "deck_z": g["chassis_height"] / 2,
-        "mast_mass": lm["mast_link"],
-        **dict(zip(("mast_ixx", "mast_iyy", "mast_izz"), cyl_inertia(lm["mast_link"], s["mast_radius"], mast_h))),
-        "pan_mass": lm["pan_link"], "pan_lower": pan_lo, "pan_upper": pan_hi,
+        "pan_lower": pan_lo, "pan_upper": pan_hi,
         "tilt_offset": g["tilt_axis_above_pan"], "tilt_lower": tilt_lo, "tilt_upper": tilt_hi,
-        "head_x": hx, "head_y": hy, "head_z": hz, "head_mass": lm["head_link"],
-        **dict(zip(("head_ixx", "head_iyy", "head_izz"), box_inertia(lm["head_link"], hx, hy, hz))),
+        "head_x": hx, "head_y": hy, "head_z": hz,
         "camera_x": s["camera"]["x_on_head"], "camera_width": s["camera"]["width"],
         "camera_height_px": s["camera"]["height"], "camera_hfov": math.radians(s["camera"]["hfov_deg"]),
         "camera_rate": s["camera"]["rate"],
@@ -108,7 +135,8 @@ def xacro(p: dict) -> str:
         "imu_z": -g["chassis_height"] / 2 + s["imu"]["z_above_chassis_bottom"],
         "imu_rate": s["imu"]["rate"], "imu_gyro_noise": s["imu"]["gyro_noise_std"],
         "imu_accel_noise": s["imu"]["accel_noise_std"],
-        "total_mass_check": lm["total"],
+        **cad_inertials(p),
+        **payload_props(p, chassis_mid),
     }
     lines = [f'<?xml version="1.0"?>', f"<!-- {HEADER} -->",
              f"<!-- params version {p['meta']['version']} -->",

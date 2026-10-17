@@ -100,7 +100,11 @@ def git_info() -> dict:
 def mass_properties(a, sw) -> dict:
     mp = get0(a.doc.Extension, "CreateMassProperty")
     cog_sw = np.array(list(mp.CenterOfMass))
-    I_sw = np.array(list(mp.GetMomentOfInertia(0))).reshape(3, 3)            # about CG, SW axes
+    L_sw = np.array(list(mp.GetMomentOfInertia(0))).reshape(3, 3)            # about CG, SW axes
+    # SolidWorks reports products of inertia as +integral(xy dm); the inertia TENSOR (URDF convention) has
+    # -integral(xy dm) off the diagonal (verified against a mesh-integrated tensor in export_urdf_links.py).
+    I_sw = L_sw.copy()
+    I_sw[~np.eye(3, dtype=bool)] *= -1
     I_ros = R_SW2ROS @ I_sw @ R_SW2ROS.T
     box = robot_box(list(a.doc.GetBox(0)))
     comps = []
@@ -126,7 +130,8 @@ def mass_properties(a, sw) -> dict:
         "cg_m": {"x": cg[0], "y": cg[1], "z": cg[2]},
         "cg_relative_to_base_link_m": {"x": cg[0], "y": cg[1], "z": cg[2] - (L("ground_clearance") + L("chassis_height") / 2)},
         "inertia_about_cg_kgm2": {"ixx": I_ros[0, 0], "iyy": I_ros[1, 1], "izz": I_ros[2, 2],
-                                  "ixy": I_ros[0, 1], "ixz": I_ros[0, 2], "iyz": I_ros[1, 2]},
+                                  "ixy": I_ros[0, 1], "ixz": I_ros[0, 2], "iyz": I_ros[1, 2],
+                                  "convention": "tensor (URDF): off-diagonal = -integral(x*y dm), ROS axes"},
         "principal_moments_kgm2": sorted(np.linalg.eigvalsh(I_ros).tolist()),
         "bbox_m": box,
         "components": comps,

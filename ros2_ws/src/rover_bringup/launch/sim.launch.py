@@ -18,13 +18,13 @@ def generate_launch_description():
     desc = FindPackageShare("rover_description")
     gz = FindPackageShare("rover_gazebo")
     controllers = PathJoinSubstitution([FindPackageShare("rover_control"), "config", "controllers.yaml"])
-    gui, rviz, world, thermal, cameras = (LaunchConfiguration(n) for n in
-                                          ("gui", "rviz", "world", "thermal", "cameras"))
+    gui, rviz, world, thermal, cameras, payload = (LaunchConfiguration(n) for n in
+                                                   ("gui", "rviz", "world", "thermal", "cameras", "payload"))
 
     robot_description = ParameterValue(Command([
         "xacro ", PathJoinSubstitution([desc, "urdf", "rover.urdf.xacro"]),
         " use_sim:=true controllers_file:=", controllers, " enable_thermal:=", thermal,
-        " enable_cameras:=", cameras]), value_type=str)
+        " enable_cameras:=", cameras, " payload:=", payload]), value_type=str)
 
     gz_args = PythonExpression([
         "'-r -v 2 ' + ('' if '", gui, "' == 'true' else '-s --headless-rendering ') + '",
@@ -42,6 +42,8 @@ def generate_launch_description():
         DeclareLaunchArgument("gui", default_value="false"),
         DeclareLaunchArgument("rviz", default_value="false"),
         DeclareLaunchArgument("world", default_value="test_course.sdf"),
+        DeclareLaunchArgument("payload", default_value="false",
+                              description="true adds the 11 kg spare-payload ballast (fully loaded robot)"),
         DeclareLaunchArgument("x", default_value="0.0"),
         DeclareLaunchArgument("y", default_value="0.0"),
         DeclareLaunchArgument("yaw", default_value="0.0"),

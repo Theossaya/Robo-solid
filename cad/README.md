@@ -24,7 +24,9 @@ Run each script through the watchdog, which cancels modal SolidWorks dialogs and
 ```bash
 powershell -File cad/scripts/run_sw.ps1 build_layout.py
 ```
-Then `build_chassis.py` → `build_drive.py` → `build_mast.py` → `build_assembly.py` → `audit_cad.py` → `check_part.py all`.
+Then `build_chassis.py` → `build_drive.py` → `build_mast.py` → `build_fittings.py` → `build_assembly.py` → `export_urdf_links.py` (per-link meshes + mass properties for the URDF) → `check_part.py all` → `audit_cad.py`, or simply `rebuild_all.ps1`.
+
+**Inertia convention:** SolidWorks reports products of inertia as +∫xy dm; URDF needs the tensor (−∫xy dm). Both exporters convert, and `export_urdf_links.py` checks the result against a mesh-integrated tensor on every run.
 
 ## Known API quirks (handled in `swlib.py`)
 - Late-bound COM returns zero-argument methods as values: use `get0()` or `_FlagAsMethod`.

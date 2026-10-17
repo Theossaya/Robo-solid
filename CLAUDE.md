@@ -15,7 +15,8 @@ Simulated inspection rover for industrial (oil & gas) facilities. The full plan 
 
 ## Rules
 1. `config/robot_params.yaml` is the **only** place dimensions and masses live. Generated files (`cad/params/equations.txt`, xacro property files, controller/Nav2 params) come from `tools/gen_params.py`. Never hand-edit them.
-2. Any geometry change reruns the consistency test (YAML ↔ xacro ↔ `cad/exports/massprops.json` ↔ controller params).
+   Since Stage 4 the URDF's **mass properties and visual meshes come from the CAD**: `cad/scripts/export_urdf_links.py` writes `cad/exports/urdf_links.json` and `ros2_ws/src/rover_description/meshes/*.stl`, and `gen_params.py` reads them. After any CAD change: `cad/scripts/rebuild_all.ps1` (it includes the export), then `gen_params.py`, then the ROS tests. Budget masses in the YAML remain the Stage 1 design budget.
+2. Any geometry change reruns the consistency tests (`colcon test rover_description`: YAML ↔ xacro ↔ `cad/exports/mass_properties.json` / `urdf_links.json` ↔ controller params).
 3. Record major engineering assumptions and decisions in `docs/decisions.md` (date, decision, reason, alternatives).
 4. Test every ROS node on its own before integrating it into the full robot.
 5. Never claim physical performance that has only been simulated. Reports cite only recorded data in `results/`.

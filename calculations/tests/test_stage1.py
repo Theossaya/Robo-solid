@@ -128,6 +128,18 @@ def test_design_camera_height(design):
     assert stability.camera_height_check(design)["ok"]
 
 
+def test_stability_with_cad_cg():
+    """Stage 4 gate: rollover margins positive with the CAD CG, empty and fully loaded."""
+    from calculations import stability_cad
+    p = load()
+    cs, _ = stability_cad.cases(p)
+    for name, (m, cg) in cs.items():
+        q = copy.deepcopy(p)
+        q["cg_estimate"]["longitudinal_offset"] = cg["x"]
+        q["cg_estimate"]["lateral_offset"] = cg["y"]
+        assert stability.tip_analysis(q, h=cg["z"])["all_ok"], name
+
+
 def test_architecture_weights():
     rows = architecture.evaluate()
     assert len(rows) == 3
