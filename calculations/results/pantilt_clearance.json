@@ -1,0 +1,148 @@
+{
+  "params_version": "1.1.0",
+  "plate_top_below_tilt_axis_mm": 84.0,
+  "tolerance_stack": {
+    "contributors_mm": {
+      "tilt-axis bore position in yoke arms (machined)": 0.15,
+      "yoke arm height / plate flatness": 0.2,
+      "yoke plate thickness (6 mm plate, EN 485-4)": 0.25,
+      "head housing envelope (purchased/moulded)": 0.5,
+      "tilt bearing radial play + shaft fit": 0.1,
+      "head mounting on tilt shaft (assembly)": 0.3
+    },
+    "worst_case_mm": 1.5,
+    "rss_mm": 0.69
+  },
+  "cases": {
+    "as_built (no hoods)": {
+      "swept_radius_mm": 75.0,
+      "min_head_to_structure_mm": 9.0,
+      "sweep": {
+        "plate": {
+          "min_clearance_mm": 9.0,
+          "at_tilt_deg": 53.0
+        },
+        "arms": {
+          "min_clearance_mm": 9.0,
+          "at_tilt_deg": -45.0
+        },
+        "housing": {
+          "min_clearance_mm": 15.0,
+          "at_tilt_deg": 53.0
+        },
+        "R1_on_plate_to_inner_arm": {
+          "min_clearance_mm": 1.0,
+          "at_tilt_deg": 61.0
+        },
+        "R2_radial_port_under_plate_outside_arm": {
+          "min_clearance_mm": 17.0,
+          "at_tilt_deg": 53.0
+        }
+      }
+    },
+    "as_built + lens hoods": {
+      "swept_radius_mm": 75.0,
+      "min_head_to_structure_mm": 9.0,
+      "sweep": {
+        "plate": {
+          "min_clearance_mm": 9.0,
+          "at_tilt_deg": 53.0
+        },
+        "arms": {
+          "min_clearance_mm": 9.0,
+          "at_tilt_deg": -45.0
+        },
+        "housing": {
+          "min_clearance_mm": 14.54,
+          "at_tilt_deg": -45.0
+        },
+        "R1_on_plate_to_inner_arm": {
+          "min_clearance_mm": 1.0,
+          "at_tilt_deg": 61.0
+        },
+        "R2_radial_port_under_plate_outside_arm": {
+          "min_clearance_mm": 17.0,
+          "at_tilt_deg": 53.0
+        }
+      }
+    },
+    "proposal C8 head edge chamfer + hoods": {
+      "swept_radius_mm": 70.5,
+      "min_head_to_structure_mm": 9.0,
+      "sweep": {
+        "plate": {
+          "min_clearance_mm": 13.51,
+          "at_tilt_deg": 58.5
+        },
+        "arms": {
+          "min_clearance_mm": 9.0,
+          "at_tilt_deg": -45.0
+        },
+        "housing": {
+          "min_clearance_mm": 14.54,
+          "at_tilt_deg": -45.0
+        },
+        "R1_on_plate_to_inner_arm": {
+          "min_clearance_mm": 1.0,
+          "at_tilt_deg": -40.5
+        },
+        "R2_radial_port_under_plate_outside_arm": {
+          "min_clearance_mm": 19.0,
+          "at_tilt_deg": -40.5
+        }
+      }
+    },
+    "proposal C10 head edge chamfer + hoods": {
+      "swept_radius_mm": 69.5,
+      "min_head_to_structure_mm": 9.0,
+      "sweep": {
+        "plate": {
+          "min_clearance_mm": 14.54,
+          "at_tilt_deg": 59.5
+        },
+        "arms": {
+          "min_clearance_mm": 9.0,
+          "at_tilt_deg": -45.0
+        },
+        "housing": {
+          "min_clearance_mm": 14.54,
+          "at_tilt_deg": -45.0
+        },
+        "R1_on_plate_to_inner_arm": {
+          "min_clearance_mm": 1.0,
+          "at_tilt_deg": -23.5
+        },
+        "R2_radial_port_under_plate_outside_arm": {
+          "min_clearance_mm": 19.0,
+          "at_tilt_deg": -23.5
+        }
+      }
+    },
+    "proposal C10 + hoods + yoke width 200 mm": {
+      "swept_radius_mm": 69.5,
+      "min_head_to_structure_mm": 14.0,
+      "sweep": {
+        "plate": {
+          "min_clearance_mm": 14.54,
+          "at_tilt_deg": 59.5
+        },
+        "arms": {
+          "min_clearance_mm": 14.0,
+          "at_tilt_deg": -45.0
+        },
+        "housing": {
+          "min_clearance_mm": 14.54,
+          "at_tilt_deg": -45.0
+        },
+        "R1_on_plate_to_inner_arm": {
+          "min_clearance_mm": 6.0,
+          "at_tilt_deg": -23.5
+        },
+        "R2_radial_port_under_plate_outside_arm": {
+          "min_clearance_mm": 22.54,
+          "at_tilt_deg": 59.5
+        }
+      }
+    }
+  }
+}

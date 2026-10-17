@@ -1,0 +1,5 @@
+"ground_clearance" = 65.000mm
+"electronics_envelope_x" = 240.000mm
+"electronics_envelope_y" = 180.000mm
+"electronics_envelope_z" = 60.000mm
+"electronics_tray_height" = 110.000mm

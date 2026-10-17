@@ -19,6 +19,7 @@ from win32com.client import VARIANT
 ROOT = Path(__file__).resolve().parents[2]
 PARAMS = ROOT / "cad" / "params" / "cad_params.json"
 EQUATIONS = ROOT / "cad" / "params" / "equations.txt"
+PART_EQUATIONS = ROOT / "cad" / "params" / "parts"      # per-part subsets of equations.txt
 PARTS = ROOT / "cad" / "parts"
 ASSEMBLIES = ROOT / "cad" / "assemblies"
 SHOTS = ROOT / "cad" / "exports" / "screenshots"
@@ -95,7 +96,13 @@ def restore_prefs(sw):
 class Part:
     """A part document being built by a script."""
 
-    def __init__(self, sw, name: str):
+    def __init__(self, sw, name: str, uses: str | None = None):
+        """uses: text in which the part's global-variable names appear (defaults to the source of the
+        calling build function); only those globals are linked (see _link_equations)."""
+        import inspect
+        if uses is None:
+            uses = inspect.getsource(inspect.stack()[1].frame.f_code)
+        self._uses = uses
         self.sw, self.name = sw, name
         self.path = PARTS / f"{name}.SLDPRT"
         self.doc = sw.NewDocument(str(PART_TEMPLATE), 0, 0, 0)
@@ -111,7 +118,20 @@ class Part:
 
     # ---------------------------------------------------------------- equations
     def _link_equations(self):
-        self.eq.FilePath = str(EQUATIONS)
+        """Link the part to cad/params/parts/<name>.txt: the subset of equations.txt whose global
+        names appear in the build function. SolidWorks' LinkToFile cost grows ~n^1.6 with file length
+        (20 lines 5 s, 116 lines 98 s; probe_eq_bisect.py), so linking the full file per part is too slow."""
+        import re
+        lines = EQUATIONS.read_text().splitlines()
+        names = set(re.findall(r'"([A-Za-z0-9_]+)"', self._uses))
+        subset = [ln for ln in lines if ln.split('"')[1] in names]
+        PART_EQUATIONS.mkdir(parents=True, exist_ok=True)
+        path = PART_EQUATIONS / f"{self.name}.txt"
+        path.write_text("\n".join(subset) + "\n", encoding="utf-8")
+        self.globals_linked = len(subset)
+        if not subset:
+            return
+        self.eq.FilePath = str(path)
         self.eq.LinkToFile = True
         get0(self.eq, "UpdateValuesFromExternalEquationFile")
 
@@ -147,7 +167,13 @@ class Part:
 
     def rect(self, cx, cy, w, h):
         segs = self.sk.CreateCenterRectangle(cx, cy, 0, cx + w / 2, cy + h / 2, 0)
-        return [s for s in segs] if segs else []
+        if segs:
+            return [s for s in segs]
+        # CreateCenterRectangle returns None for some rectangles straddling the sketch x-axis
+        # (seen for centre y = -4 mm, height 12 mm); draw the four sides instead.
+        x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+        return [self.sk.CreateLine(ax, ay, 0, bx, by, 0) for (ax, ay), (bx, by) in
+                (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0)))]
 
     def circle(self, cx, cy, r):
         return self.sk.CreateCircleByRadius(cx, cy, 0, r)
@@ -173,8 +199,12 @@ class Part:
             a, b = get0(s, "GetStartPoint2"), get0(s, "GetEndPoint2")
             return (a.X, a.Y), (b.X, b.Y)
         # sides are axis-aligned; the centre-rectangle diagonals are not
-        horiz = next(s for s in lines if abs(ends(s)[0][1] - ends(s)[1][1]) < 1e-9)
-        vert = next(s for s in lines if abs(ends(s)[0][0] - ends(s)[1][0]) < 1e-9)
+        # 1e-7 m: SolidWorks stores sketch points with ~1e-9 noise for some values (e.g. 0.07 - 0.006)
+        horiz = next((s for s in lines if abs(ends(s)[0][1] - ends(s)[1][1]) < 1e-7), None)
+        vert = next((s for s in lines if abs(ends(s)[0][0] - ends(s)[1][0]) < 1e-7), None)
+        if horiz is None or vert is None:
+            raise RuntimeError(f"dim_rect: no axis-aligned sides among {len(segs)} segments: "
+                               f"{[ends(s) for s in lines]}")
         (ax, ay), (bx, by) = ends(horiz)
         width = abs(bx - ax)
         self.dim(horiz, ((ax + bx) / 2, ay + 0.02), w_expr)
@@ -230,11 +260,44 @@ class Part:
 
     def shell_open_top(self, thickness, top_point):
         """Shell the body, removing the face picked at top_point (model coordinates)."""
+        self.shell_face(thickness, top_point)
+
+    def shell_face(self, thickness, face_point):
+        """Shell the body that owns the face at face_point (SW model coords), removing that face."""
         self.doc.ClearSelection2(True)
-        if not self.doc.Extension.SelectByID2("", "FACE", *top_point, False, 1, NOTHING, 0):
-            raise RuntimeError("cannot pick top face for shell")
+        if not self.doc.Extension.SelectByID2("", "FACE", *face_point, False, 1, NOTHING, 0):
+            if not self._select_planar_face_at(face_point):
+                raise RuntimeError(f"cannot pick face at {face_point} for shell")
         self.doc.InsertFeatureShell(thickness, False)
         self.doc.ClearSelection2(True)
+
+    def _select_planar_face_at(self, pt, tol=1e-6) -> bool:
+        """Select the planar, axis-aligned face containing pt (SW coords) by searching body faces."""
+        for f in faces(self.doc):
+            b = list(get0(f, "GetBox"))
+            for ax in range(3):
+                if abs(b[ax] - b[ax + 3]) < 1e-7 and abs(b[ax] - pt[ax]) < tol and all(
+                        min(b[i], b[i + 3]) - tol <= pt[i] <= max(b[i], b[i + 3]) + tol for i in range(3) if i != ax):
+                    return bool(f.Select4(False, NOTHING))
+        return False
+
+    def fillet_rect_corners(self, segs, radius):
+        """Sketch-fillet all four corners of a rectangle made by rect() (sketch must be active)."""
+        corners = {}
+        for s in segs:
+            if get0(s, "GetType") == 0 and not get0(s, "ConstructionGeometry"):
+                for pt in (get0(s, "GetStartPoint2"), get0(s, "GetEndPoint2")):
+                    corners[(round(pt.X, 6), round(pt.Y, 6))] = pt
+        self.doc.ClearSelection2(True)
+        for i, pt in enumerate(corners.values()):
+            pt.Select4(i > 0, NOTHING)
+        if self.sk.CreateFillet(radius, 1) is None:
+            self.notes.append("sketch fillet failed")
+        self.doc.ClearSelection2(True)
+
+    def density(self, rho: float):
+        """Material by density only (kg/m^3) for non-library materials (rubber, ABS-like envelopes)."""
+        self.doc.SetUserPreferenceDoubleValue(SW_MATERIAL_PROPERTY_DENSITY, rho)
 
     def ref_plane_offset(self, base: str, offset: float, name: str):
         self.doc.ClearSelection2(True)
@@ -294,6 +357,9 @@ class Part:
               merge=True, both=False, reverse=False):
         self.sketch_on(plane)
         segs = self.rect(cx, cy, w, h)
+        if not segs:
+            raise RuntimeError(f"CreateCenterRectangle returned nothing for centre ({cx:.4f}, {cy:.4f}) "
+                               f"size {w:.4f} x {h:.4f} on {plane}")
         self.dim_rect(segs, w_expr, h_expr)
         self.close_sketch()
         return self.extrude(depth, depth_expr, merge=merge, both=both, reverse=reverse)
@@ -378,6 +444,44 @@ class Assembly:
 
     def rebuild(self):
         self.doc.ForceRebuild3(False)
+
+    def add_csys(self, name: str, robot_xyz):
+        """Named coordinate system aligned with the robot (ROS) axes at robot_xyz (metres):
+        x = SW +X, y = SW -Z, z = SW +Y. Built from a 3D sketch point and two axis lines."""
+        x, y, z = robot_xyz
+        o = (x, z, -y)                                   # robot -> SolidWorks
+        sk, fm = self.doc.SketchManager, self.doc.FeatureManager
+        sk.AddToDB = True
+        self.doc.ClearSelection2(True)
+        sk.Insert3DSketch(True)
+        pt = sk.CreatePoint(*o)
+        lx = sk.CreateLine(*o, o[0] + 0.05, o[1], o[2])
+        ly = sk.CreateLine(*o, o[0], o[1], o[2] - 0.05)
+        sk.Insert3DSketch(True)
+        self.doc.ClearSelection2(True)
+        data = get0(get0(self.doc, "SelectionManager"), "CreateSelectData")
+        for ent, mark, append in ((pt, 1, False), (lx, 2, True), (ly, 4, True)):
+            data.Mark = mark
+            ent.Select4(append, data)
+        cs = fm.InsertCoordinateSystem(False, False, False)
+        if cs is None:
+            raise RuntimeError(f"coordinate system {name} failed")
+        cs.Name = name
+        self.doc.ClearSelection2(True)
+        return name
+
+    def csys_positions(self, names) -> dict:
+        """Robot-frame origin (m) of named coordinate systems, read back from SolidWorks."""
+        out = {}
+        for n in names:
+            t = self.doc.Extension.GetCoordinateSystemTransformByName(n)
+            if t is None:
+                out[n] = None
+                continue
+            a = list(t.ArrayData)
+            out[n] = {"xyz": [a[9], -a[11], a[10]],
+                      "axes_ok": abs(a[0] - 1) < 1e-9 and abs(a[5] + 1) < 1e-9 and abs(a[7] - 1) < 1e-9}
+        return out
 
     def massprops(self) -> dict:
         mp = get0(self.doc.Extension, "CreateMassProperty")

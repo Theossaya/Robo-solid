@@ -1,0 +1,6 @@
+"chassis_length" = 600.000mm
+"chassis_width" = 380.000mm
+"bumper_depth" = 40.000mm
+"bumper_height" = 80.000mm
+"bumper_bottom_above_floor" = 75.000mm
+"bumper_wall" = 3.000mm

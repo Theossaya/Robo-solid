@@ -57,12 +57,20 @@ def head(sw):
     p.block(pl, MX, 0, hx, hy, hz, '"head_size_x"', '"head_size_y"', '"head_size_z"')
     # lens bosses: RGB on the centreline, thermal offset to the robot's right (sensors.thermal.y_on_head)
     fr = p.plane("Right Plane", MX + hx / 2, "HeadFront")
+    hood_len, hood_wall = L("lens_hood_length"), L("lens_hood_wall")
+    hood_plane = p.plane("Right Plane", MX + hx / 2 + 0.012, "HoodBase")
     for (u, r) in ((0.0, 0.016), (L("thermal_y_on_head"), 0.012)):
         p.sketch_on(fr)
-        # Right Plane sketch: u = -Z = robot y, v = Y = robot z  (checked in the audit by bbox)
+        # Right Plane sketch: u = robot y, v = robot z (verified by probe_mapping.py)
         p.circle(u, TILT_Z, r)
         p.close_sketch()
         p.extrude(0.012)
+        # lens hood: thin tube 2 mm outside the lens boss, 15 mm long (glare / rain shield)
+        p.sketch_on(hood_plane)
+        p.circle(u, TILT_Z, r + 0.002 + hood_wall)
+        p.circle(u, TILT_Z, r + 0.002)
+        p.close_sketch()
+        p.extrude(hood_len, '"lens_hood_length"')
     p.envelope_mass(M["cameras_and_light"])
     return p
 
@@ -75,8 +83,9 @@ def lidar(sw):
     p.disc(pl, L("lidar_x"), 0, L("lidar_spacer_diameter") / 2, z_center - h / 2 - LID_TOP,
            d_out_expr='"lidar_spacer_diameter"')
     pl2 = p.plane("Top Plane", z_center - h / 2, "LidarBase")
+    # sensor as its own body (separate from the spacer puck) so its centre = the scan origin
     p.disc(pl2, L("lidar_x"), 0, L("lidar_envelope_diameter") / 2, h,
-           d_out_expr='"lidar_envelope_diameter"', depth_expr='"lidar_envelope_height"')
+           d_out_expr='"lidar_envelope_diameter"', depth_expr='"lidar_envelope_height"', merge=False)
     p.envelope_mass(M["lidar"])
     return p
 
@@ -97,7 +106,11 @@ def bumpers(sw):
     cl, cw = L("chassis_length"), L("chassis_width")
     pl = p.plane("Top Plane", z0, "BumperBottom")
     for sx in (1, -1):
-        p.block(pl, sx * (cl / 2 + d / 2), 0, d, cw, h, depth_expr='"bumper_height"')
+        p.block(pl, sx * (cl / 2 + d / 2), 0, d, cw, h, depth_expr='"bumper_height"', merge=False)
+    # hollow: ~3 mm ABS walls, open towards the chassis (removes the face that sits on the end wall)
+    for sx in (1, -1):
+        p.shell_face(L("bumper_wall"), (sx * cl / 2, z0 + h / 2, 0.0))
+        p.drive(f"D1@Shell{1 if sx > 0 else 2}", '"bumper_wall"')
     p.material("ABS")
     return p
 

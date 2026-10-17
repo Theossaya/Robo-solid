@@ -8,20 +8,20 @@
     "driven_dims": 2
   },
   "tilt_yoke": {
-    "mass_kg": 0.321,
+    "mass_kg": 0.408,
     "driven_dims": 1
   },
   "sensor_head": {
     "mass_kg": 1.2,
-    "driven_dims": 3
+    "driven_dims": 5
   },
   "lidar": {
     "mass_kg": 0.2,
     "driven_dims": 3
   },
   "bumpers": {
-    "mass_kg": 2.481,
-    "driven_dims": 2
+    "mass_kg": 0.437,
+    "driven_dims": 4
   },
   "ultrasonic_array": {
     "mass_kg": 0.08,

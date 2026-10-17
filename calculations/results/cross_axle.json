@@ -1,0 +1,639 @@
+{
+  "params_version": "1.1.0",
+  "tyre_stiffness_N_per_mm": 40.0,
+  "assumption": "rigid chassis, unilateral linear tyre springs; terrain raise under named wheels",
+  "results": {
+    "design (45.7 kg incl. payload + margin, CG at centre) | flat | k=20 N/mm": {
+      "loads_N": {
+        "FL": 112.07441931818182,
+        "FR": 112.07441931818182,
+        "RL": 112.07441931818182,
+        "RR": 112.07441931818182
+      },
+      "roll_deg": -0.0,
+      "pitch_deg": 0.0,
+      "lifted": [],
+      "loads_pct_nominal": {
+        "FL": 100.0,
+        "FR": 100.0,
+        "RL": 100.0,
+        "RR": 100.0
+      },
+      "min_load_pct": 100.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | flat | k=40 N/mm": {
+      "loads_N": {
+        "FL": 112.07441931818182,
+        "FR": 112.07441931818182,
+        "RL": 112.07441931818182,
+        "RR": 112.07441931818182
+      },
+      "roll_deg": -0.0,
+      "pitch_deg": 0.0,
+      "lifted": [],
+      "loads_pct_nominal": {
+        "FL": 100.0,
+        "FR": 100.0,
+        "RL": 100.0,
+        "RR": 100.0
+      },
+      "min_load_pct": 100.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | flat | k=80 N/mm": {
+      "loads_N": {
+        "FL": 112.07441931818182,
+        "FR": 112.07441931818182,
+        "RL": 112.07441931818182,
+        "RR": 112.07441931818182
+      },
+      "roll_deg": -0.0,
+      "pitch_deg": 0.0,
+      "lifted": [],
+      "loads_pct_nominal": {
+        "FL": 100.0,
+        "FR": 100.0,
+        "RL": 100.0,
+        "RR": 100.0
+      },
+      "min_load_pct": 100.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | single FL +20 mm | k=20 N/mm": {
+      "loads_N": {
+        "FL": 212.07441931818187,
+        "FR": 12.074419318181828,
+        "RL": 12.074419318181823,
+        "RR": 212.0744193181818
+      },
+      "roll_deg": 1.193662073189215,
+      "pitch_deg": -1.36418522650196,
+      "lifted": [],
+      "loads_pct_nominal": {
+        "FL": 189.2264270547749,
+        "FR": 10.773572945225153,
+        "RL": 10.773572945225146,
+        "RR": 189.22642705477486
+      },
+      "min_load_pct": 10.773572945225146,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | single FL +20 mm | k=40 N/mm": {
+      "loads_N": {
+        "FL": 224.1488386363636,
+        "FR": 0.0,
+        "RL": 5.3182436947562406e-14,
+        "RR": 224.14883863636365
+      },
+      "roll_deg": 0.6688949185740916,
+      "pitch_deg": -1.963919117490673,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 199.99999999999994,
+        "FR": 0.0,
+        "RL": 4.74527883089684e-14,
+        "RR": 200.0
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | single FL +20 mm | k=80 N/mm": {
+      "loads_N": {
+        "FL": 224.14883863636382,
+        "FR": 0.0,
+        "RL": 1.3552397794059485e-13,
+        "RR": 224.14883863636354
+      },
+      "roll_deg": 0.33444745928704556,
+      "pitch_deg": -2.3461447852472967,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 200.00000000000017,
+        "FR": 0.0,
+        "RL": 1.2092320331889402e-13,
+        "RR": 199.99999999999991
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | single FL +30 mm | k=20 N/mm": {
+      "loads_N": {
+        "FL": 224.1488386363636,
+        "FR": 0.0,
+        "RL": 0.0,
+        "RR": 224.14883863636368
+      },
+      "roll_deg": 2.243196382419462,
+      "pitch_deg": -1.5289026710264955,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 199.99999999999994,
+        "FR": 0.0,
+        "RL": 0.0,
+        "RR": 200.00000000000003
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | single FL +30 mm | k=40 N/mm": {
+      "loads_N": {
+        "FL": 224.14883863636354,
+        "FR": 5.202595463024453e-14,
+        "RL": 0.0,
+        "RR": 224.1488386363636
+      },
+      "roll_deg": 2.9120913009935543,
+      "pitch_deg": -0.7644513355132473,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 199.99999999999991,
+        "FR": 4.64209004577054e-14,
+        "RL": 0.0,
+        "RR": 199.99999999999994
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | single FL +30 mm | k=80 N/mm": {
+      "loads_N": {
+        "FL": 224.14883863636382,
+        "FR": 1.9427327966034273e-13,
+        "RL": 0.0,
+        "RR": 224.14883863636356
+      },
+      "roll_deg": 3.2465387602805995,
+      "pitch_deg": -0.38222566775662337,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 200.00000000000017,
+        "FR": 1.7334310616305447e-13,
+        "RL": 0.0,
+        "RR": 199.99999999999994
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | diagonal FL+RR +20 mm | k=20 N/mm": {
+      "loads_N": {
+        "FL": 224.14883863636368,
+        "FR": 2.991104375966792e-15,
+        "RL": 0.0,
+        "RR": 224.14883863636368
+      },
+      "roll_deg": 1.0495343092302467,
+      "pitch_deg": 1.1994677819774249,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 200.00000000000003,
+        "FR": 2.6688555641541882e-15,
+        "RL": 0.0,
+        "RR": 200.00000000000003
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | diagonal FL+RR +20 mm | k=40 N/mm": {
+      "loads_N": {
+        "FL": 224.1488386363636,
+        "FR": 1.8487967428026267e-14,
+        "RL": 0.0,
+        "RR": 224.1488386363636
+      },
+      "roll_deg": 1.7184292278043387,
+      "pitch_deg": 1.963919117490673,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 199.99999999999994,
+        "FR": 1.6496152771078394e-14,
+        "RL": 0.0,
+        "RR": 199.99999999999994
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | diagonal FL+RR +20 mm | k=80 N/mm": {
+      "loads_N": {
+        "FL": 224.14883863636382,
+        "FR": 1.8950560354953418e-14,
+        "RL": 0.0,
+        "RR": 224.14883863636382
+      },
+      "roll_deg": 2.052876687091384,
+      "pitch_deg": 2.3461447852472963,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 200.00000000000017,
+        "FR": 1.6908907911583594e-14,
+        "RL": 0.0,
+        "RR": 200.00000000000017
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | diagonal FL+RR +30 mm | k=20 N/mm": {
+      "loads_N": {
+        "FL": 224.1488386363636,
+        "FR": 0.0,
+        "RL": 0.0,
+        "RR": 224.14883863636354
+      },
+      "roll_deg": 2.243196382419462,
+      "pitch_deg": 2.5636530084793856,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 199.99999999999994,
+        "FR": 0.0,
+        "RL": 0.0,
+        "RR": 199.99999999999991
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | diagonal FL+RR +30 mm | k=40 N/mm": {
+      "loads_N": {
+        "FL": 224.14883863636368,
+        "FR": 6.923144254847555e-15,
+        "RL": 0.0,
+        "RR": 224.14883863636368
+      },
+      "roll_deg": 2.9120913009935534,
+      "pitch_deg": 3.3281043439926323,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 200.00000000000003,
+        "FR": 6.17727425844839e-15,
+        "RL": 0.0,
+        "RR": 200.00000000000003
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "design (45.7 kg incl. payload + margin, CG at centre) | diagonal FL+RR +30 mm | k=80 N/mm": {
+      "loads_N": {
+        "FL": 224.14883863636382,
+        "FR": 2.0800932062662008e-14,
+        "RL": 0.0,
+        "RR": 224.14883863636354
+      },
+      "roll_deg": 3.2465387602805995,
+      "pitch_deg": 3.7103300117492566,
+      "lifted": [
+        "FR",
+        "RL"
+      ],
+      "loads_pct_nominal": {
+        "FL": 200.00000000000017,
+        "FR": 1.8559928473604388e-14,
+        "RL": 0.0,
+        "RR": 199.99999999999991
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 112.07441931818182
+    },
+    "CAD empty robot (CAD mass and CG) | flat | k=20 N/mm": {
+      "loads_N": {
+        "FL": 67.12991175,
+        "FR": 67.36911225000001,
+        "RL": 76.15118775,
+        "RR": 76.39038825000002
+      },
+      "roll_deg": 0.0014276228236894844,
+      "pitch_deg": -0.06153345721698349,
+      "lifted": [],
+      "loads_pct_nominal": {
+        "FL": 93.54761904761904,
+        "FR": 93.8809523809524,
+        "RL": 106.11904761904762,
+        "RR": 106.45238095238096
+      },
+      "min_load_pct": 93.54761904761904,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | flat | k=40 N/mm": {
+      "loads_N": {
+        "FL": 67.12991175,
+        "FR": 67.36911225000001,
+        "RL": 76.15118775,
+        "RR": 76.39038825000002
+      },
+      "roll_deg": 0.0007138114118447422,
+      "pitch_deg": -0.030766728608491747,
+      "lifted": [],
+      "loads_pct_nominal": {
+        "FL": 93.54761904761904,
+        "FR": 93.8809523809524,
+        "RL": 106.11904761904762,
+        "RR": 106.45238095238096
+      },
+      "min_load_pct": 93.54761904761904,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | flat | k=80 N/mm": {
+      "loads_N": {
+        "FL": 67.12991175,
+        "FR": 67.36911225000001,
+        "RL": 76.15118775,
+        "RR": 76.39038825000002
+      },
+      "roll_deg": 0.0003569057059223711,
+      "pitch_deg": -0.015383364304245873,
+      "lifted": [],
+      "loads_pct_nominal": {
+        "FL": 93.54761904761904,
+        "FR": 93.8809523809524,
+        "RL": 106.11904761904762,
+        "RR": 106.45238095238096
+      },
+      "min_load_pct": 93.54761904761904,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | single FL +20 mm | k=20 N/mm": {
+      "loads_N": {
+        "FL": 134.49902400000002,
+        "FR": 0.0,
+        "RL": 8.782075499999983,
+        "RR": 143.7595005
+      },
+      "roll_deg": 0.8055871647962091,
+      "pitch_deg": -1.8708644336808813,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857144,
+        "FR": 0.0,
+        "RL": 12.238095238095214,
+        "RR": 200.3333333333333
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | single FL +20 mm | k=40 N/mm": {
+      "loads_N": {
+        "FL": 134.49902400000005,
+        "FR": 0.0,
+        "RL": 8.78207549999999,
+        "RR": 143.7595005
+      },
+      "roll_deg": 0.4027935823981045,
+      "pitch_deg": -2.2996174433424006,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857147,
+        "FR": 0.0,
+        "RL": 12.238095238095223,
+        "RR": 200.3333333333333
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | single FL +20 mm | k=80 N/mm": {
+      "loads_N": {
+        "FL": 134.4990239999999,
+        "FR": 0.0,
+        "RL": 8.782075499999747,
+        "RR": 143.7595004999999
+      },
+      "roll_deg": 0.20139679119905235,
+      "pitch_deg": -2.51399394817316,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857127,
+        "FR": 0.0,
+        "RL": 12.238095238094884,
+        "RR": 200.33333333333314
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | single FL +30 mm | k=20 N/mm": {
+      "loads_N": {
+        "FL": 134.499024,
+        "FR": 0.0,
+        "RL": 8.782075499999985,
+        "RR": 143.75950050000003
+      },
+      "roll_deg": 0.8055871647962092,
+      "pitch_deg": -3.235049660182842,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.4285714285714,
+        "FR": 0.0,
+        "RL": 12.238095238095216,
+        "RR": 200.33333333333334
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | single FL +30 mm | k=40 N/mm": {
+      "loads_N": {
+        "FL": 134.4990239999999,
+        "FR": 0.0,
+        "RL": 8.78207550000006,
+        "RR": 143.7595005
+      },
+      "roll_deg": 0.4027935823981041,
+      "pitch_deg": -3.6638026698443613,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857127,
+        "FR": 0.0,
+        "RL": 12.23809523809532,
+        "RR": 200.3333333333333
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | single FL +30 mm | k=80 N/mm": {
+      "loads_N": {
+        "FL": 134.4990239999999,
+        "FR": 0.0,
+        "RL": 8.782075500000143,
+        "RR": 143.7595005000001
+      },
+      "roll_deg": 0.20139679119905204,
+      "pitch_deg": -3.878179174675121,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857127,
+        "FR": 0.0,
+        "RL": 12.238095238095436,
+        "RR": 200.33333333333343
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | diagonal FL+RR +20 mm | k=20 N/mm": {
+      "loads_N": {
+        "FL": 134.49902400000002,
+        "FR": 0.0,
+        "RL": 8.782075499999966,
+        "RR": 143.75950050000003
+      },
+      "roll_deg": -1.581736981582221,
+      "pitch_deg": -1.8708644336808813,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857144,
+        "FR": 0.0,
+        "RL": 12.23809523809519,
+        "RR": 200.33333333333334
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | diagonal FL+RR +20 mm | k=40 N/mm": {
+      "loads_N": {
+        "FL": 134.4990239999999,
+        "FR": 0.0,
+        "RL": 8.782075499999921,
+        "RR": 143.75950050000003
+      },
+      "roll_deg": -1.9845305639803255,
+      "pitch_deg": -2.2996174433424006,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857127,
+        "FR": 0.0,
+        "RL": 12.238095238095127,
+        "RR": 200.33333333333334
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | diagonal FL+RR +20 mm | k=80 N/mm": {
+      "loads_N": {
+        "FL": 134.4990240000002,
+        "FR": 0.0,
+        "RL": 8.782075499999888,
+        "RR": 143.75950050000003
+      },
+      "roll_deg": -2.185927355179378,
+      "pitch_deg": -2.51399394817316,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857167,
+        "FR": 0.0,
+        "RL": 12.23809523809508,
+        "RR": 200.33333333333334
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | diagonal FL+RR +30 mm | k=20 N/mm": {
+      "loads_N": {
+        "FL": 134.499024,
+        "FR": 0.0,
+        "RL": 8.782075499999985,
+        "RR": 143.75950049999994
+      },
+      "roll_deg": -2.775399054771436,
+      "pitch_deg": -3.235049660182842,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.4285714285714,
+        "FR": 0.0,
+        "RL": 12.238095238095216,
+        "RR": 200.33333333333323
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | diagonal FL+RR +30 mm | k=40 N/mm": {
+      "loads_N": {
+        "FL": 134.49902399999976,
+        "FR": 0.0,
+        "RL": 8.782075499999921,
+        "RR": 143.75950050000003
+      },
+      "roll_deg": -3.1781926371695404,
+      "pitch_deg": -3.6638026698443613,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857108,
+        "FR": 0.0,
+        "RL": 12.238095238095127,
+        "RR": 200.33333333333334
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    },
+    "CAD empty robot (CAD mass and CG) | diagonal FL+RR +30 mm | k=80 N/mm": {
+      "loads_N": {
+        "FL": 134.4990239999999,
+        "FR": 0.0,
+        "RL": 8.782075499999772,
+        "RR": 143.75950049999946
+      },
+      "roll_deg": -3.3795894283685928,
+      "pitch_deg": -3.8781791746751204,
+      "lifted": [
+        "FR"
+      ],
+      "loads_pct_nominal": {
+        "FL": 187.42857142857127,
+        "FR": 0.0,
+        "RL": 12.23809523809492,
+        "RR": 200.33333333333258
+      },
+      "min_load_pct": 0.0,
+      "nominal_N": 71.76015000000001
+    }
+  },
+  "lift_off_single_wheel_raise_mm": {
+    "k=20 N/mm": 22.4,
+    "k=40 N/mm": 11.2,
+    "k=80 N/mm": 5.6
+  }
+}

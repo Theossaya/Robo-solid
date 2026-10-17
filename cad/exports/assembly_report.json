@@ -1,10 +1,10 @@
 {
-  "mass_kg_cad_empty": 29.26,
+  "mass_kg_cad_empty": 28.169,
   "budget_total_kg_with_payload_and_margin": 45.698,
   "cg_robot_m": {
-    "x": -0.0132,
-    "y": -0.0004,
-    "z": 0.2253
+    "x": -0.0194,
+    "y": -0.0016,
+    "z": 0.2377
   },
   "overall_robot_m": {
     "length_x": 0.72,

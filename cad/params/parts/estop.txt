@@ -1,0 +1,6 @@
+"estop_base_depth" = 35.000mm
+"estop_base_size" = 60.000mm
+"estop_mushroom_diameter" = 40.000mm
+"estop_mushroom_height" = 22.000mm
+"estop_y" = -120.000mm
+"estop_z_below_deck" = 50.000mm

@@ -1,0 +1,5 @@
+"bearing_od" = 35.000mm
+"bearing_housing_flange_diameter" = 70.000mm
+"bearing_housing_flange_thickness" = 6.000mm
+"bearing_housing_boss_length" = 20.000mm
+"bearing_housing_boss_diameter" = 45.000mm

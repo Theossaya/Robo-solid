@@ -1,0 +1,8 @@
+"ground_clearance" = 65.000mm
+"chassis_length" = 600.000mm
+"chassis_width" = 380.000mm
+"chassis_height" = 200.000mm
+"mast_x" = -120.000mm
+"lid_thickness" = 3.000mm
+"lid_lip" = 15.000mm
+"lid_corner_radius" = 15.000mm

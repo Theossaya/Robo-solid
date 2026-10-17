@@ -1,0 +1,5 @@
+"mast_tube_od" = 50.000mm
+"antenna_z_above_deck" = 430.000mm
+"antenna_radial_offset" = 60.000mm
+"antenna_length" = 120.000mm
+"antenna_diameter" = 12.000mm

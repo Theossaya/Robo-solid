@@ -1,0 +1,2 @@
+"gearmotor_diameter" = 56.000mm
+"motor_bracket_thickness" = 5.000mm

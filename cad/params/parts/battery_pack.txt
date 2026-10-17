@@ -1,0 +1,5 @@
+"ground_clearance" = 65.000mm
+"chassis_wall_thickness" = 2.500mm
+"battery_envelope_x" = 150.000mm
+"battery_envelope_y" = 230.000mm
+"battery_envelope_z" = 85.000mm

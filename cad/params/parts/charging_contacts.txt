@@ -1,0 +1,5 @@
+"charging_contacts_width" = 20.000mm
+"charging_contacts_height" = 15.000mm
+"charging_contacts_protrusion" = 6.000mm
+"charging_contacts_y" = 50.000mm
+"charging_contacts_z_above_floor" = 140.000mm

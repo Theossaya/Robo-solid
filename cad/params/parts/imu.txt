@@ -1,0 +1,6 @@
+"imu_envelope_x" = 30.000mm
+"imu_envelope_y" = 30.000mm
+"imu_envelope_z" = 12.000mm
+"imu_x" = 0.000mm
+"imu_y" = 135.000mm
+"imu_z_above_chassis_bottom" = 116.000mm

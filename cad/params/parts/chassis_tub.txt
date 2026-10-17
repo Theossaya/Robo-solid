@@ -1,0 +1,11 @@
+"wheelbase" = 420.000mm
+"ground_clearance" = 65.000mm
+"chassis_length" = 600.000mm
+"chassis_width" = 380.000mm
+"chassis_height" = 200.000mm
+"chassis_wall_thickness" = 2.500mm
+"battery_envelope_x" = 150.000mm
+"battery_hatch_clearance" = 10.000mm
+"battery_hatch_height" = 105.000mm
+"bearing_housing_boss_diameter" = 45.000mm
+"wheel_radius" = 100.000mm

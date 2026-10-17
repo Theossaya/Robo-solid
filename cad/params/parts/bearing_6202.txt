@@ -1,0 +1,3 @@
+"bearing_id" = 15.000mm
+"bearing_od" = 35.000mm
+"bearing_width" = 11.000mm

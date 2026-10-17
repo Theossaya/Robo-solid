@@ -47,8 +47,12 @@ def lid(sw):
     cl, cw, ch, gc = L("chassis_length"), L("chassis_width"), L("chassis_height"), L("ground_clearance")
     lip, lt = L("lid_lip"), L("lid_thickness")
     deck = p.plane("Top Plane", gc + ch, "Deck")
-    p.block(deck, 0, 0, cl + 2 * lip, cw + 2 * lip, lt,
-            '"chassis_length" + 2 * "lid_lip"', '"chassis_width" + 2 * "lid_lip"', '"lid_thickness"')
+    p.sketch_on(deck)
+    segs = p.rect(0, 0, cl + 2 * lip, cw + 2 * lip)
+    p.dim_rect(segs, '"chassis_length" + 2 * "lid_lip"', '"chassis_width" + 2 * "lid_lip"')
+    p.fillet_rect_corners(segs, L("lid_corner_radius"))         # rounded plan corners (handling safety)
+    p.close_sketch()
+    p.extrude(lt, '"lid_thickness"')
     # Cable pass-throughs: mast base and LiDAR
     p.sketch_on(deck)
     p.circle(L("mast_x"), 0, 0.015)

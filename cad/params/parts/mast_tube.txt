@@ -1,0 +1,6 @@
+"mast_height_above_deck" = 600.000mm
+"lid_thickness" = 3.000mm
+"mast_tube_od" = 50.000mm
+"mast_tube_wall" = 2.000mm
+"mast_tube_base_flange_diameter" = 110.000mm
+"mast_tube_base_flange_thickness" = 6.000mm
