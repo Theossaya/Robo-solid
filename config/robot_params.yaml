@@ -140,10 +140,37 @@ cg_estimate:
 stability:
   max_braking_deceleration: 1.0   # m/s^2, emergency stop (A)
 
+# --- Mechanical packaging (Stage 3 CAD). kind A unless noted. ------------------
+packaging:
+  chassis_wall_thickness: 0.0025      # 5052-H32 aluminium, welded tub
+  lid_thickness: 0.003
+  lid_lip: 0.015                      # lid overhang past the tub wall, all round
+  battery_envelope: [0.150, 0.230, 0.085]   # x, y, z: 8S LiFePO4 10 Ah pack + BMS + case
+  battery_hatch_clearance: 0.010      # battery slides out sideways (left) through a hatch between the wheels
+  battery_hatch_height: 0.105
+  electronics_envelope: [0.240, 0.180, 0.060]
+  electronics_tray_height: 0.110      # tray top above chassis floor
+  gearmotor_diameter: 0.056           # 24 V BLDC + 25:1 planetary
+  gearmotor_length: 0.165
+  motor_bracket_thickness: 0.005
+  shaft_diameter: 0.015               # torque: 5.24 N*m * 1.5 -> tau ~ 12 MPa, low
+  bearing: {id: 0.015, od: 0.035, width: 0.011, designation: "6202-2RS"}
+  bearing_housing: {flange_diameter: 0.070, flange_thickness: 0.006, boss_length: 0.020, boss_diameter: 0.045}
+  hub: {diameter: 0.060, length: 0.030}
+  wheel_rim_diameter: 0.120           # semi-pneumatic tyre on a 120 mm rim
+  lidar_envelope: {diameter: 0.077, height: 0.040}   # 2D lidar class (e.g. RPLIDAR S2 size)
+  imu_envelope: [0.030, 0.030, 0.012]
+  bumper: {depth: 0.040, height: 0.080, width_fraction: 1.0, bottom_above_floor: 0.075}
+  ultrasonic_envelope: [0.045, 0.020, 0.020]
+  mast_tube: {od: 0.050, wall: 0.002, base_flange_diameter: 0.110, base_flange_thickness: 0.006}
+  pan_housing: {diameter: 0.090, height: 0.045}   # 45 mm keeps 14 mm static clearance under the head
+  lidar_spacer: {diameter: 0.050}                 # puck lifting the lidar scan plane to sensors.lidar height
+  tilt_yoke: {width: 0.190, thickness: 0.006, arm_height: 0.080}
+
 # --- Sensors (mounting relative to chassis-top centre unless stated) ----------
 sensors:
   lidar:  {x: 0.24, y: 0.0, z_above_deck: 0.05, samples: 720, fov_deg: 360, range_min: 0.12, range_max: 12.0, rate: 10, noise_std: 0.01}
-  imu:    {x: 0.0, y: 0.0, z_above_chassis_bottom: 0.05, rate: 100, gyro_noise_std: 0.0005, accel_noise_std: 0.01}
+  imu:    {x: 0.0, y: 0.135, z_above_chassis_bottom: 0.116, rate: 100, gyro_noise_std: 0.0005, accel_noise_std: 0.01}  # on electronics tray, beside the electronics box
   camera: {x_on_head: 0.06, width: 640, height: 480, hfov_deg: 70, rate: 10}
   thermal: {x_on_head: 0.06, y_on_head: -0.05, width: 160, height: 120, hfov_deg: 57, rate: 9}
   head_size: [0.12, 0.16, 0.09]   # pan/tilt head envelope (x, y, z)

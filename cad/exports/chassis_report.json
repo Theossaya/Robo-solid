@@ -1,0 +1,26 @@
+{
+  "chassis_lid": {
+    "mass_kg": 2.067,
+    "driven_dims": 3
+  },
+  "electronics_tray": {
+    "mass_kg": 0.835,
+    "driven_dims": 2
+  },
+  "battery_pack": {
+    "mass_kg": 2.327,
+    "driven_dims": 3
+  },
+  "electronics_box": {
+    "mass_kg": 2.5,
+    "driven_dims": 3
+  },
+  "screenshots_tub": [
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\chassis_tub_isometric.png",
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\chassis_tub_left.png"
+  ],
+  "chassis_tub": {
+    "mass_kg": 3.946,
+    "driven_dims": 8
+  }
+}

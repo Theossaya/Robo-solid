@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mstns:materials xmlns:mstns="http://www.solidworks.com/sldmaterials" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:sw="http://www.solidworks.com/sldmaterials" version="2008.03">
+  <classification name="Rover envelopes">
+    <material name="Envelope_Probe" matid="900" description="Generated envelope density (budget mass / CAD volume)" propertysource="cad/scripts/swlib.py">
+      <physicalproperties>
+        <EX displayname="Elastic modulus" value="2000000000"/>
+        <NUXY displayname="Poisson's ratio" value="0.35"/>
+        <DENS displayname="Mass density" value="913.895993"/>
+        <SIGXT displayname="Tensile strength" value="30000000"/>
+        <SIGYLD displayname="Yield strength" value="20000000"/>
+      </physicalproperties>
+    </material>
+  </classification>
+</mstns:materials>

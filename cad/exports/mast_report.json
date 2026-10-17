@@ -1,0 +1,34 @@
+{
+  "mast_tube": {
+    "mass_kg": 0.625,
+    "driven_dims": 4
+  },
+  "pan_housing": {
+    "mass_kg": 1.5,
+    "driven_dims": 2
+  },
+  "tilt_yoke": {
+    "mass_kg": 0.359,
+    "driven_dims": 1
+  },
+  "sensor_head": {
+    "mass_kg": 1.2,
+    "driven_dims": 3
+  },
+  "lidar": {
+    "mass_kg": 0.2,
+    "driven_dims": 3
+  },
+  "bumpers": {
+    "mass_kg": 2.481,
+    "driven_dims": 2
+  },
+  "ultrasonic_array": {
+    "mass_kg": 0.08,
+    "driven_dims": 0
+  },
+  "imu": {
+    "mass_kg": 0.02,
+    "driven_dims": 2
+  }
+}

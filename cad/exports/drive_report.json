@@ -1,0 +1,14 @@
+{
+  "drive_module": {
+    "mass_kg": 2.789,
+    "interferences": [],
+    "screenshots": [
+      "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\drive_module_isometric.png",
+      "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\drive_module_top.png"
+    ]
+  },
+  "gearmotor": {
+    "mass_kg": 1.2,
+    "driven_dims": 2
+  }
+}
