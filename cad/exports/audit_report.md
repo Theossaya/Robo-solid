@@ -3,12 +3,12 @@
 | Item | Value |
 |---|---|
 | params_version | 1.3.0 |
-| git_commit | 30839cc3e389ad881a46f22259fc62e7064fd869 |
-| git_dirty | True |
+| git_commit | b6b16c25b15014ad8ba94a1bd16232c0260cd46c |
+| git_dirty | False |
 | audit_script_sha256_12 | b1ae6b6f700d |
-| audit_script_last_commit | e63761d |
+| audit_script_last_commit | b6b16c2 |
 | solidworks_version | 34.0.0 |
-| timestamp | 2026-10-17T18:25:10+01:00 |
+| timestamp | 2026-10-17T18:43:01+01:00 |
 
 ## Checks
 
@@ -17,7 +17,7 @@
 | envelope length | 720.0 | <= 800.0 | 80.0 | mm | PASS |  |
 | envelope width | 540.0 | <= 600.0 | 60.0 | mm | PASS |  |
 | envelope height | 1045.0 | info (no requirement) | - | mm | PASS |  |
-| ground clearance (lowest non-wheel part) | 65.0 | >= 60.0 | 5.0 | mm | PASS | drive_module-3/bearing_housing-1 |
+| ground clearance (lowest non-wheel part) | 65.0 | >= 60.0 | 5.0 | mm | PASS | battery_hatch_cover-1 |
 | gearmotor to chassis-floor gap | 4.5 | >= 3.0 | 1.5 | mm | PASS |  |
 | wheel centre position deviation | 0.0 | <= 0.1 | 0.1 | mm | PASS |  |
 | wheel contact (max |bottom z|) | 0.0 | <= 0.05 | 0.05 | mm | PASS |  |
@@ -27,7 +27,7 @@
 | CG lateral offset |y| | 0.1 | <= 10 | 9.9 | mm | PASS |  |
 | CG longitudinal offset |x| (empty) | 18.2 | <= 30 | 11.8 | mm | PASS |  |
 | CG height (empty) | 238.9 | info (Stage 1 est. 236 with payload) | - | mm | PASS |  |
-| LiDAR occluded sector (union) | 8.0 | <= 15.0 | 7.0 | deg | PASS | scan-plane intruders: mast_tube-1 @ 180deg (8.0deg); lidar_guard-1 @ 180deg (7.6deg) |
+| LiDAR occluded sector (union) | 8.0 | <= 15.0 | 7.0 | deg | PASS | scan-plane intruders: lidar_guard-1 @ 180deg (7.6deg); mast_tube-1 @ 180deg (8.0deg) |
 | battery slide-out: hatch side margin | 10.0 | >= 0 | 10.0 | mm | PASS |  |
 | battery slide-out: hatch top margin | 20.0 | >= 0 | 20.0 | mm | PASS |  |
 | battery slide-out: parts in path | 0 | 0 | 0 |  | PASS |  |
