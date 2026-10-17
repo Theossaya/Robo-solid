@@ -1,0 +1,140 @@
+# =============================================================================
+# SINGLE SOURCE OF TRUTH — Autonomous Inspection Rover
+# All values SI (m, kg, s, W, N, rad unless the key says _deg / _rpm).
+# kind: R = required (from the mission / user), A = engineering assumption.
+# CAD (mm) and ROS files are GENERATED from this file — never edit those directly.
+# =============================================================================
+meta:
+  version: 0.1.0
+  stage: 1
+  updated: 2026-10-17
+  status: draft-pending-approval
+
+# --- Mission requirements ----------------------------------------------------
+requirements:
+  payload_mass:            {value: 15.0, unit: kg,    kind: R, note: "Inspection payload capacity incl. mast, pan/tilt and sensors; remainder is spare for future kit"}
+  max_speed:               {value: 1.0,  unit: m/s,   kind: R}
+  inspection_speed:        {value: 0.4,  unit: m/s,   kind: R, note: "Outline range 0.3-0.5 m/s"}
+  slope:                   {value: 10.0, unit: deg,   kind: R, note: "Sustained climb at inspection speed, longitudinal and lateral"}
+  runtime:                 {value: 2.0,  unit: h,     kind: R, note: "Mixed inspection duty, see power.duty_profile"}
+  energy_reserve_fraction: {value: 0.25, unit: "-",   kind: R, note: "Fraction of usable (aged) pack energy still available at mission end"}
+  max_width:               {value: 0.600, unit: m,    kind: R}
+  min_ground_clearance:    {value: 0.060, unit: m,    kind: R, note: "Outline range 60-80 mm"}
+  pan_range_deg:           {value: [-170.0, 170.0], unit: deg, kind: R, note: "+/-180 would need a slip ring; cable wrap chosen"}
+  tilt_range_deg:          {value: [-45.0, 90.0],   unit: deg, kind: R}
+  max_length:              {value: 0.800, unit: m,    kind: A, note: "Fits 900 mm plant walkways with turning room"}
+  max_acceleration:        {value: 0.5,  unit: m/s^2, kind: A}
+  slope_start_acceleration: {value: 0.25, unit: m/s^2, kind: A, note: "Hill start on max slope"}
+  step_height:             {value: 0.040, unit: m,    kind: A, note: "Cable covers, drain grates, door thresholds"}
+  camera_axis_height:      {value: 1.00, unit: m,     kind: A, note: "Typical pipe-rack lower tier; tilt covers higher tiers"}
+  point_turn_on_flat:      {value: true, unit: "-",   kind: A, note: "Point turns required on level floor; on slopes only arc turns (R >= 1 m)"}
+
+# --- Operating environment (assumptions) --------------------------------------
+environment:
+  gravity:                 {value: 9.81, unit: m/s^2, kind: A}
+  surface:                 {value: "sealed concrete / steel grating, dry or damp", kind: A}
+  rolling_resistance_coeff: {value: 0.030, unit: "-", kind: A, note: "Solid/semi-pneumatic rubber on concrete 0.015-0.03; upper bound used"}
+  longitudinal_friction_coeff: {value: 0.70, unit: "-", kind: A, note: "Rubber on dry concrete 0.7-0.9; damp ~0.6"}
+  lateral_friction_coeff:  {value: 0.50, unit: "-", kind: A, note: "Effective lateral resistance during skid turning"}
+  temperature_range_c:     {value: [0, 40], unit: degC, kind: A}
+  ingress_target:          {value: IP54, kind: A}
+  hazardous_area_rating:   {value: none, kind: A, note: "Not ATEX/IECEx rated - stated limitation"}
+
+# --- Selected design values (justified in calculations/results/stage1_report.md)
+geometry:
+  wheel_diameter: 0.200       # smallest candidate that climbs the 40 mm step on damp floors (15 % margin)
+  wheel_width: 0.060
+  track_width: 0.480          # wheel centre-to-centre, left-right
+  wheelbase: 0.420            # front axle to rear axle
+  ground_clearance: 0.070     # floor to chassis underside
+  chassis_length: 0.600
+  chassis_width: 0.380        # body between the wheels: 20 mm running gap each side
+  chassis_height: 0.200
+  bumper_length: 0.040        # each end
+  mast_height_above_deck: 0.62  # deck top to pan axis
+  tilt_axis_above_pan: 0.11     # pan axis to tilt/camera axis -> camera axis 1.00 m
+
+drivetrain:
+  layout: 4wd_skid_steer
+  driven_wheels: 4
+  wheel_mass_reference: {diameter: 0.150, mass: 0.60}   # A: semi-pneumatic 150x60 mm wheel; scaled by (D/D_ref)^2
+  hub_shaft_bearing_mass: 0.40
+  gear_ratio: 25.0            # standard planetary; top speed 1.26 m/s at rated rpm
+  gearbox_efficiency: 0.81    # two-stage planetary
+  motor_efficiency: 0.85
+  controller_efficiency: 0.95
+  rotational_inertia_factor: 1.05
+  motor:
+    class: "24 V brushless DC, ~100 W"
+    rated_speed_rpm: 3000
+    rated_torque: 0.32        # N*m continuous
+    peak_torque: 0.96         # N*m, short duty
+    mass: 1.20                # incl. gearbox
+  torque_design_margin: 1.5
+  power_design_margin: 1.25
+
+battery:
+  chemistry: LiFePO4
+  series_cells: 8
+  nominal_voltage: 25.6
+  capacity_ah: 10.0
+  usable_fraction: 0.90       # BMS cut-off window
+  end_of_life_capacity: 0.85  # design to aged capacity
+  pack_specific_energy: 110.0 # Wh/kg incl. BMS and case
+  max_continuous_c: 1.0       # A: typical LiFePO4 energy cell
+  max_peak_c: 3.0             # A: 10 s pulse, cell + BMS rating to be confirmed at selection
+
+# --- Power budget (average W during the 2 h mission) --------------------------
+power:
+  hotel_loads:   # always-on electrical loads, kind A (typical datasheet class)
+    onboard_computer: 20.0
+    lidar: 7.0
+    rgb_camera: 2.5
+    thermal_camera: 1.5
+    networking: 6.0
+    pan_tilt_servos: 4.0
+    aux_sensors: 3.0          # IMU, 8x ultrasonic, gas sensor
+    inspection_light: 2.5     # 5 W lamp, 50 % duty
+    motor_controllers_idle: 4.0
+  duty_profile:  # fraction of mission time, sums to 1.0
+    stationary_inspection: {fraction: 0.40}
+    cruise_inspection_speed: {fraction: 0.40, speed: 0.4}
+    cruise_max_speed: {fraction: 0.10, speed: 1.0}
+    slope_climb: {fraction: 0.05, speed: 0.4}
+    point_turn: {fraction: 0.05, yaw_rate: 0.5}
+
+# --- Mass budget (kg). Battery mass comes from battery section. ---------------
+mass_budget:
+  growth_margin: 0.15         # applied to non-payload items (design maturity: concept)
+  items:
+    chassis_structure: 7.0
+    electronics: 2.5
+    navigation_sensors: 1.2       # lidar, IMU, ultrasonics
+    wiring_and_fasteners: 1.5
+    bumpers_and_panels: 1.5
+  payload_allocation:             # within requirements.payload_mass
+    mast_and_pan_tilt: 2.8
+    cameras_and_light: 1.2
+    spare_capacity: 11.0
+
+# --- Centre-of-gravity estimate until CAD replaces it -------------------------
+# Heights are [reference, offset]; references: axle, chassis_bottom, chassis_mid,
+# deck (chassis top), pan_axis, camera_axis. Resolved in calculations/stability.py.
+cg_estimate:
+  heights:
+    chassis_structure: [chassis_mid, 0.0]
+    drive_modules_ex_motor: [axle, 0.0]
+    motors: [axle, 0.0]
+    battery: [chassis_bottom, 0.05]      # battery low in the tub
+    electronics: [chassis_mid, 0.03]
+    navigation_sensors: [deck, 0.03]
+    wiring_and_fasteners: [chassis_mid, -0.02]
+    bumpers_and_panels: [chassis_mid, 0.0]
+    mast_and_pan_tilt: [deck, 0.33]      # ~ mid-mast, head mass near top
+    cameras_and_light: [camera_axis, 0.0]
+    spare_capacity: [deck, 0.06]         # spare payload on deck
+  longitudinal_offset: 0.0    # +x forward, CG offset from wheelbase centre
+  lateral_offset: 0.0
+
+stability:
+  max_braking_deceleration: 1.0   # m/s^2, emergency stop (A)

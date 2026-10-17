@@ -1,0 +1,433 @@
+{
+  "date": "2026-10-17",
+  "params_version": "0.1.0",
+  "mass_breakdown_kg": {
+    "chassis_structure": 8.049999999999999,
+    "electronics": 2.875,
+    "navigation_sensors": 1.38,
+    "wiring_and_fasteners": 1.7249999999999999,
+    "bumpers_and_panels": 1.7249999999999999,
+    "drive_modules_ex_motor": 6.746666666666667,
+    "motors": 5.52,
+    "battery": 2.676363636363636,
+    "mast_and_pan_tilt": 2.8,
+    "cameras_and_light": 1.2,
+    "spare_capacity": 11.0
+  },
+  "mass_total_kg": 45.6980303030303,
+  "load_cases": {
+    "flat_accel": {
+      "F_wheel": 9.360099056818182,
+      "duty": "intermittent",
+      "speed": 1.0
+    },
+    "slope_steady": {
+      "F_wheel": 22.772671389448284,
+      "duty": "continuous",
+      "speed": 0.4
+    },
+    "slope_start": {
+      "F_wheel": 25.77160462808465,
+      "duty": "intermittent",
+      "speed": 0.0
+    },
+    "point_turn": {
+      "F_wheel": 52.39479103125001,
+      "duty": "intermittent+sustained",
+      "turn_moment": 47.071256113636366,
+      "speed": 0.12
+    }
+  },
+  "motor": {
+    "cases": {
+      "flat_accel": {
+        "F_wheel_N": 9.360099056818182,
+        "T_wheel_Nm": 0.9360099056818183,
+        "T_motor_Nm": 0.04622271139169473,
+        "T_motor_with_margin_Nm": 0.0693340670875421,
+        "limit_Nm": 0.96,
+        "ok": true,
+        "P_wheel_mech_W": 9.360099056818182,
+        "P_motor_elec_W": 13.594915115204332
+      },
+      "slope_steady": {
+        "F_wheel_N": 22.772671389448284,
+        "T_wheel_Nm": 2.2772671389448287,
+        "T_motor_Nm": 0.11245763649110264,
+        "T_motor_with_margin_Nm": 0.16868645473665397,
+        "limit_Nm": 0.32,
+        "ok": true,
+        "P_wheel_mech_W": 9.109068555779315,
+        "P_motor_elec_W": 13.230310175423842
+      },
+      "slope_start": {
+        "F_wheel_N": 25.77160462808465,
+        "T_wheel_Nm": 2.577160462808465,
+        "T_motor_Nm": 0.12726718334856618,
+        "T_motor_with_margin_Nm": 0.19090077502284927,
+        "limit_Nm": 0.96,
+        "ok": true,
+        "P_wheel_mech_W": 0.0,
+        "P_motor_elec_W": 0.0
+      },
+      "point_turn": {
+        "F_wheel_N": 52.39479103125001,
+        "T_wheel_Nm": 5.239479103125001,
+        "T_motor_Nm": 0.2587397087962964,
+        "T_motor_with_margin_Nm": 0.38810956319444456,
+        "limit_Nm": 0.96,
+        "ok": true,
+        "P_wheel_mech_W": 6.287374923750001,
+        "P_motor_elec_W": 9.131989722222224
+      }
+    },
+    "point_turn_sustained_ok": true,
+    "wheel_rpm_at_max_speed": 95.49296585513721,
+    "motor_rpm_at_max_speed": 2387.32414637843,
+    "top_speed_at_rated_rpm": 1.2566370614359172,
+    "speed_ok": true,
+    "all_ok": true
+  },
+  "traction": {
+    "available_per_wheel_flat_N": 78.45209352272727,
+    "available_per_wheel_slope_N": 77.26022994122064,
+    "point_turn_ok": true,
+    "slope_start_ok": true,
+    "skid_steer_ratio_L_over_B": 0.875,
+    "skid_steer_ratio_limit": 1.4,
+    "skid_steer_ratio_ok": true
+  },
+  "step_climb_limit_h_over_r": {
+    "dry": 0.6577181208053691,
+    "damp": 0.5294117647058824
+  },
+  "wheel_comparison": [
+    {
+      "diameter_m": 0.125,
+      "wheel_mass_kg": 0.4166666666666667,
+      "robot_mass_kg": 42.7080303030303,
+      "gear_ratio": 17.073873117335836,
+      "T_wheel_turn_Nm": 3.0604140761718743,
+      "T_motor_turn_Nm": 0.22129067944706585,
+      "step_h_over_r": 0.64,
+      "step_ok_dry": false,
+      "step_ok_damp": false,
+      "overall_length_m": 0.6249999999999999,
+      "length_ok": true,
+      "recommended": false
+    },
+    {
+      "diameter_m": 0.15,
+      "wheel_mass_kg": 0.6,
+      "robot_mass_kg": 43.55136363636363,
+      "gear_ratio": 20.488647740803003,
+      "T_wheel_turn_Nm": 3.7450157835937494,
+      "T_motor_turn_Nm": 0.2256603917707094,
+      "step_h_over_r": 0.5333333333333333,
+      "step_ok_dry": true,
+      "step_ok_damp": false,
+      "overall_length_m": 0.6499999999999999,
+      "length_ok": true,
+      "recommended": false
+    },
+    {
+      "diameter_m": 0.175,
+      "wheel_mass_kg": 0.8166666666666668,
+      "robot_mass_kg": 44.5480303030303,
+      "gear_ratio": 23.903422364270167,
+      "T_wheel_turn_Nm": 4.469173250390625,
+      "T_motor_turn_Nm": 0.23082459724410634,
+      "step_h_over_r": 0.4571428571428572,
+      "step_ok_dry": true,
+      "step_ok_damp": false,
+      "overall_length_m": 0.6749999999999999,
+      "length_ok": true,
+      "recommended": false
+    },
+    {
+      "diameter_m": 0.2,
+      "wheel_mass_kg": 1.0666666666666669,
+      "robot_mass_kg": 45.6980303030303,
+      "gear_ratio": 27.318196987737338,
+      "T_wheel_turn_Nm": 5.239479103125001,
+      "T_motor_turn_Nm": 0.23678329586725663,
+      "step_h_over_r": 0.39999999999999997,
+      "step_ok_dry": true,
+      "step_ok_damp": true,
+      "overall_length_m": 0.7,
+      "length_ok": true,
+      "recommended": true
+    }
+  ],
+  "battery_sizing": {
+    "iterations": 3,
+    "converged_robot_mass_kg": 45.316234154481116,
+    "required_nominal_Wh": 219.47673665442022,
+    "required_capacity_Ah": 8.57331002556329,
+    "recommended_standard_Ah": 10
+  },
+  "battery_selected": {
+    "robot_mass_kg": 45.6980303030303,
+    "pack_Wh": 256.0,
+    "pack_mass_kg": 2.327272727272727,
+    "budget": {
+      "phases": {
+        "stationary_inspection": {
+          "fraction": 0.4,
+          "P_wheels_W": 0.0,
+          "P_elec_W": 0.0
+        },
+        "cruise_inspection_speed": {
+          "fraction": 0.4,
+          "P_wheels_W": 5.379572127272727,
+          "P_elec_W": 10.280877818431998
+        },
+        "cruise_max_speed": {
+          "fraction": 0.1,
+          "P_wheels_W": 13.448930318181818,
+          "P_elec_W": 25.702194546079994
+        },
+        "slope_climb": {
+          "fraction": 0.05,
+          "P_wheels_W": 36.43627422311726,
+          "P_elec_W": 69.63321144959917
+        },
+        "point_turn": {
+          "fraction": 0.05,
+          "P_wheels_W": 25.149499695000003,
+          "P_elec_W": 48.063103801169596
+        }
+      },
+      "hotel_W": 50.5,
+      "drive_avg_W": 12.567386344519239,
+      "total_avg_W": 63.067386344519235,
+      "mission_energy_Wh": 126.13477268903847,
+      "required_nominal_Wh": 219.84274107021955,
+      "peak_mission_power_W": 120.13321144959917
+    },
+    "usable_energy_left_at_mission_end_aged": 0.35592946952084115,
+    "runtime_new_pack_h": 3.6532352671377595,
+    "max_phase_avg_current_A": 4.692703572249967,
+    "max_phase_avg_C": 0.4692703572249967,
+    "transient_all_motors_rated_W": 548.4862039126854,
+    "transient_current_A": 21.42524234033927,
+    "transient_C": 2.142524234033927,
+    "energy_ok": true,
+    "continuous_current_ok": true,
+    "transient_current_ok": true,
+    "ok": true
+  },
+  "cg_height_m": 0.23999568975521127,
+  "stability": {
+    "cg_height_m": 0.23999568975521127,
+    "longitudinal": {
+      "half_base_m": 0.21,
+      "static_tip_angle_deg": 41.186435115393856,
+      "margin_on_design_slope_deg": 31.186435115393856
+    },
+    "lateral": {
+      "half_base_m": 0.24,
+      "static_tip_angle_deg": 45.0005145021931,
+      "margin_on_design_slope_deg": 35.0005145021931
+    },
+    "braking_downhill": {
+      "decel_mps2": 1.0,
+      "overturning_ratio": 0.31980719274462155,
+      "ok": true,
+      "max_decel_before_tip_mps2": 6.750006746315795
+    },
+    "slides_before_tipping": true,
+    "all_ok": true
+  },
+  "camera_height": {
+    "camera_axis_m": 1.0,
+    "target_m": 1.0,
+    "ok": true
+  },
+  "architecture": [
+    {
+      "option": "A_rigid_4wd_skid_steer",
+      "weighted_score": 4.0,
+      "scores": {
+        "mechanical_complexity": 5,
+        "manufacturability": 5,
+        "obstacle_capability": 2,
+        "stability": 4,
+        "cad_and_sim_workload": 5,
+        "odometry_and_control_quality": 3,
+        "indoor_plant_suitability": 3
+      },
+      "rationale": "Simplest; but on uneven floors one wheel can unload (3 points define a plane), hurting traction and odometry."
+    },
+    {
+      "option": "C_4wd_skid_steer_passive_compliance",
+      "weighted_score": 3.95,
+      "scores": {
+        "mechanical_complexity": 4,
+        "manufacturability": 4,
+        "obstacle_capability": 3,
+        "stability": 4,
+        "cad_and_sim_workload": 4,
+        "odometry_and_control_quality": 4,
+        "indoor_plant_suitability": 5
+      },
+      "rationale": "Rigid chassis plus elastomer-isolated drive modules and semi-pneumatic tyres keep all four wheels loaded on uneven floors and gratings at little extra cost."
+    },
+    {
+      "option": "B_rocker_bogie",
+      "weighted_score": 2.45,
+      "scores": {
+        "mechanical_complexity": 1,
+        "manufacturability": 2,
+        "obstacle_capability": 5,
+        "stability": 3,
+        "cad_and_sim_workload": 1,
+        "odometry_and_control_quality": 3,
+        "indoor_plant_suitability": 3
+      },
+      "rationale": "Excellent rough terrain, but 6 wheels/differential linkage is overkill for concrete plant floors and multiplies CAD, URDF and simulation effort."
+    }
+  ],
+  "architecture_sensitivity": [
+    {
+      "criterion": "mechanical_complexity",
+      "shift": 0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 4.0476190476190474,
+        "B_rocker_bogie": 2.380952380952381,
+        "C_4wd_skid_steer_passive_compliance": 3.952380952380952
+      }
+    },
+    {
+      "criterion": "mechanical_complexity",
+      "shift": -0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 3.947368421052632,
+        "B_rocker_bogie": 2.526315789473684,
+        "C_4wd_skid_steer_passive_compliance": 3.947368421052632
+      }
+    },
+    {
+      "criterion": "manufacturability",
+      "shift": 0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 4.0476190476190474,
+        "B_rocker_bogie": 2.4285714285714284,
+        "C_4wd_skid_steer_passive_compliance": 3.952380952380952
+      }
+    },
+    {
+      "criterion": "manufacturability",
+      "shift": -0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 3.947368421052632,
+        "B_rocker_bogie": 2.473684210526316,
+        "C_4wd_skid_steer_passive_compliance": 3.947368421052632
+      }
+    },
+    {
+      "criterion": "obstacle_capability",
+      "shift": 0.05,
+      "winner": "C_4wd_skid_steer_passive_compliance",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 3.904761904761904,
+        "B_rocker_bogie": 2.571428571428571,
+        "C_4wd_skid_steer_passive_compliance": 3.9047619047619047
+      }
+    },
+    {
+      "criterion": "obstacle_capability",
+      "shift": -0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 4.105263157894737,
+        "B_rocker_bogie": 2.3157894736842106,
+        "C_4wd_skid_steer_passive_compliance": 4.0
+      }
+    },
+    {
+      "criterion": "stability",
+      "shift": 0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 3.9999999999999996,
+        "B_rocker_bogie": 2.476190476190476,
+        "C_4wd_skid_steer_passive_compliance": 3.952380952380952
+      }
+    },
+    {
+      "criterion": "stability",
+      "shift": -0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 4.0,
+        "B_rocker_bogie": 2.4210526315789473,
+        "C_4wd_skid_steer_passive_compliance": 3.947368421052632
+      }
+    },
+    {
+      "criterion": "cad_and_sim_workload",
+      "shift": 0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 4.0476190476190474,
+        "B_rocker_bogie": 2.380952380952381,
+        "C_4wd_skid_steer_passive_compliance": 3.952380952380952
+      }
+    },
+    {
+      "criterion": "cad_and_sim_workload",
+      "shift": -0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 3.947368421052632,
+        "B_rocker_bogie": 2.526315789473684,
+        "C_4wd_skid_steer_passive_compliance": 3.947368421052632
+      }
+    },
+    {
+      "criterion": "odometry_and_control_quality",
+      "shift": 0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 3.952380952380952,
+        "B_rocker_bogie": 2.4761904761904763,
+        "C_4wd_skid_steer_passive_compliance": 3.952380952380952
+      }
+    },
+    {
+      "criterion": "odometry_and_control_quality",
+      "shift": -0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 4.052631578947369,
+        "B_rocker_bogie": 2.4210526315789473,
+        "C_4wd_skid_steer_passive_compliance": 3.9473684210526314
+      }
+    },
+    {
+      "criterion": "indoor_plant_suitability",
+      "shift": 0.05,
+      "winner": "C_4wd_skid_steer_passive_compliance",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 3.952380952380952,
+        "B_rocker_bogie": 2.4761904761904763,
+        "C_4wd_skid_steer_passive_compliance": 4.0
+      }
+    },
+    {
+      "criterion": "indoor_plant_suitability",
+      "shift": -0.05,
+      "winner": "A_rigid_4wd_skid_steer",
+      "scores": {
+        "A_rigid_4wd_skid_steer": 4.052631578947369,
+        "B_rocker_bogie": 2.4210526315789473,
+        "C_4wd_skid_steer_passive_compliance": 3.8947368421052633
+      }
+    }
+  ]
+}
