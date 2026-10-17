@@ -1,5 +1,5 @@
 # Requirements Specification — Autonomous Inspection Rover
-*Generated from `config/robot_params.yaml` v1.1.0 (stage1-approved) by `python -m calculations.run_all`. Edit the YAML, not this file.*
+*Generated from `config/robot_params.yaml` v1.2.0 (stage1-approved) by `python -m calculations.run_all`. Edit the YAML, not this file.*
 
 ## 1. Mission
 Patrol an indoor or semi-structured oil & gas facility. Carry visual and thermal inspection sensors, stop at predefined inspection points, capture images of pipes and equipment, detect visible corrosion, record location and severity, and return results to an operator.
@@ -26,6 +26,7 @@ Patrol an indoor or semi-structured oil & gas facility. Carry visual and thermal
 | step_height | 0.04 | m | Assumption | Cable covers, drain grates, door thresholds |
 | camera_axis_height | 1.0 | m | Assumption | Typical pipe-rack lower tier; tilt covers higher tiers |
 | point_turn_on_flat | True | - | Assumption | Point turns required on level floor; on slopes only arc turns (R >= 1 m) |
+| cross_axle_limit | 0.01 | m | Assumption | OPERATING LIMIT (X-001): rigid chassis lifts a wheel above 11.2 mm warp; cross diagonal obstacles > 10 mm at <= 0.2 m/s and square-on |
 
 ## 3. Operating environment
 

@@ -227,7 +227,9 @@ def cad_params_json(p: dict) -> str:
         "wheel": mass.wheel_mass(p),          # semi-pneumatic tyre + rim (envelope)
         "electronics": mb["items"]["electronics"],
         "lidar": 0.20, "imu": 0.02, "ultrasonic": 0.01,           # A: typical datasheet class
-        "pan_tilt_drive": 1.5,                                    # A: pan + tilt servos, slew bearing, slip-free cable wrap
+        "pan_tilt_drive": 1.2,                                    # A: pan + tilt servos, slew bearing (fixed part)
+        "pan_rotor": 0.3,                                         # A: rotating ring + clock-spring cable wrap
+        "battery_connector": 0.05, "pt_cable": 0.06,             # A: SB50-class connector; 8 mm harness + clips
         "estop": 0.25, "status_light": 0.12, "antenna": 0.08,     # A: datasheet class (Stage 3 closure additions)
         "charging_contacts": 0.10, "cable_gland": 0.03,
         "cameras_and_light": mb["payload_allocation"]["cameras_and_light"],

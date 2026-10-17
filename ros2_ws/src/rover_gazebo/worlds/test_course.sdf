@@ -69,5 +69,31 @@
           <material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse></material></visual>
       </link>
     </model>
+    <!-- Cross-axle (X-001): two plates placed so the FRONT-LEFT and REAR-RIGHT wheels are raised at the same
+         time when the robot centre passes the model origin (wheel centres at +-0.21 x, +-0.24 y). -->
+    <model name="cross_axle_20mm">
+      <static>true</static>
+      <pose>0 9 0 0 0 0</pose>
+      <link name="link">
+        <collision name="fl"><pose>0.21 0.24 0.010 0 0 0</pose><geometry><box><size>0.30 0.12 0.020</size></box></geometry></collision>
+        <collision name="rr"><pose>-0.21 -0.24 0.010 0 0 0</pose><geometry><box><size>0.30 0.12 0.020</size></box></geometry></collision>
+        <visual name="vfl"><pose>0.21 0.24 0.010 0 0 0</pose><geometry><box><size>0.30 0.12 0.020</size></box></geometry>
+          <material><ambient>0.7 0.2 0.2 1</ambient><diffuse>0.7 0.2 0.2 1</diffuse></material></visual>
+        <visual name="vrr"><pose>-0.21 -0.24 0.010 0 0 0</pose><geometry><box><size>0.30 0.12 0.020</size></box></geometry>
+          <material><ambient>0.7 0.2 0.2 1</ambient><diffuse>0.7 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="cross_axle_30mm">
+      <static>true</static>
+      <pose>0 12 0 0 0 0</pose>
+      <link name="link">
+        <collision name="fl"><pose>0.21 0.24 0.015 0 0 0</pose><geometry><box><size>0.30 0.12 0.030</size></box></geometry></collision>
+        <collision name="rr"><pose>-0.21 -0.24 0.015 0 0 0</pose><geometry><box><size>0.30 0.12 0.030</size></box></geometry></collision>
+        <visual name="vfl"><pose>0.21 0.24 0.015 0 0 0</pose><geometry><box><size>0.30 0.12 0.030</size></box></geometry>
+          <material><ambient>0.7 0.3 0.1 1</ambient><diffuse>0.7 0.3 0.1 1</diffuse></material></visual>
+        <visual name="vrr"><pose>-0.21 -0.24 0.015 0 0 0</pose><geometry><box><size>0.30 0.12 0.030</size></box></geometry>
+          <material><ambient>0.7 0.3 0.1 1</ambient><diffuse>0.7 0.3 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
   </world>
 </sdf>

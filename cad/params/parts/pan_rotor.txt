@@ -1,0 +1,5 @@
+"pan_housing_diameter" = 90.000mm
+"pan_housing_height" = 45.000mm
+"pan_housing_rotor_height" = 12.000mm
+"pt_cable_port_diameter" = 10.000mm
+"pt_cable_port_length" = 8.000mm

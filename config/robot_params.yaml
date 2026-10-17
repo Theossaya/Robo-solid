@@ -5,10 +5,10 @@
 # CAD (mm) and ROS files are GENERATED from this file — never edit those directly.
 # =============================================================================
 meta:
-  version: 1.1.0
+  version: 1.2.0
   stage: 2
   updated: 2026-10-17
-  status: stage1-approved   # baseline approved 2026-10-17 (Option A); v1.1.0 audit fixes approved 2026-10-17 (D-022, D-023)
+  status: stage1-approved   # baseline approved 2026-10-17 (Option A); v1.1.0 audit fixes approved 2026-10-17 (D-022, D-023); v1.2.0 Stage 3 closure P-001/P-002/X-001 approved 2026-10-17
 
 # --- Mission requirements ----------------------------------------------------
 requirements:
@@ -28,6 +28,7 @@ requirements:
   step_height:             {value: 0.040, unit: m,    kind: A, note: "Cable covers, drain grates, door thresholds"}
   camera_axis_height:      {value: 1.00, unit: m,     kind: A, note: "Typical pipe-rack lower tier; tilt covers higher tiers"}
   point_turn_on_flat:      {value: true, unit: "-",   kind: A, note: "Point turns required on level floor; on slopes only arc turns (R >= 1 m)"}
+  cross_axle_limit:        {value: 0.010, unit: m,    kind: A, note: "OPERATING LIMIT (X-001): rigid chassis lifts a wheel above 11.2 mm warp; cross diagonal obstacles > 10 mm at <= 0.2 m/s and square-on"}
 
 # --- Operating environment (assumptions) --------------------------------------
 environment:
@@ -164,7 +165,7 @@ packaging:
   bumper: {depth: 0.040, height: 0.080, width_fraction: 1.0, bottom_above_floor: 0.075}
   ultrasonic_envelope: [0.045, 0.020, 0.020]
   mast_tube: {od: 0.050, wall: 0.002, base_flange_diameter: 0.110, base_flange_thickness: 0.006}
-  pan_housing: {diameter: 0.090, height: 0.045}   # 45 mm keeps 14 mm static clearance under the head
+  pan_housing: {diameter: 0.090, height: 0.045, rotor_height: 0.012}   # top 12 mm is the rotating ring (pans with the yoke)
   lidar_spacer: {diameter: 0.050}                 # puck lifting the lidar scan plane to sensors.lidar height
   # --- Stage 3 closure additions (2026-10-17, approved list; all inside the existing envelope) ---
   bumper_wall: 0.003                               # hollow ABS bumpers, open towards the chassis
@@ -179,7 +180,13 @@ packaging:
   tyre_groove: {width: 0.005, depth: 0.003}        # two circumferential grooves (water shedding)
   cable_gland: {diameter: 0.028, length: 0.020}    # M20 gland under the lid at the mast base
   lid_corner_radius: 0.015
-  tilt_yoke: {width: 0.190, thickness: 0.006, arm_height: 0.105}   # arms reach 20 mm above the tilt axis
+  head_edge_chamfer: 0.010                        # P-001: 4 head edges parallel to the tilt axis
+  head_rear_cover: {thickness: 0.003, inset: 0.005, screw_hole: 0.0034}   # 4x M3, camera service access
+  head_cable_gland: {diameter: 0.014, length: 0.006}   # axial entry on the head's left face (P-002)
+  pt_cable: {diameter: 0.008, clip_thickness: 0.004, clip_size: 0.012, port_diameter: 0.010, port_length: 0.008}   # P-002 route R2 (Ø10 grommet: 1 mm below the yoke plate)
+  battery_connector: {size: [0.030, 0.020, 0.022], z_below_battery_top: 0.016}   # on the hatch-side (+y) face, plug faces the hatch
+  battery_hatch_cover: {thickness: 0.002, flange: 0.020, screw_hole: 0.0045, gasket: 0.001}   # 6x M4 captive screws, EPDM gasket
+  tilt_yoke: {width: 0.200, thickness: 0.006, arm_height: 0.105, cable_bore: 0.016}   # P-001: 190 -> 200 mm; P-002: bore on tilt axis, left arm
 
 # --- Sensors (mounting relative to chassis-top centre unless stated) ----------
 sensors:

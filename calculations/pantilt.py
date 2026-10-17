@@ -23,7 +23,13 @@ def geometry(p: dict) -> dict:
     plate_top = -(g["tilt_axis_above_pan"] - pk["pan_housing"]["height"]) + pk["tilt_yoke"]["thickness"]
     t = pk["tilt_yoke"]["thickness"]
     w = pk["tilt_yoke"]["width"]
+    c = pk.get("head_edge_chamfer", 0.0)
+    rc = pk.get("head_rear_cover")
+    hg = pk.get("head_cable_gland")
     return {
+        "chamfer": c,
+        "rear_cover": (rc["thickness"], hy - rc["inset"], hz - c - rc["inset"]) if rc else None,
+        "gland": (hg["diameter"] / 2, hg["length"]) if hg else None,
         "head": (hx, hy, hz),
         "plate": {"x": (-0.035, 0.035), "y": (-w / 2, w / 2), "z": (plate_top - t, plate_top)},
         "arms": [{"x": (-0.030, 0.030), "y": (sy * (w / 2 - t), sy * w / 2) if sy > 0 else (-w / 2, -(w / 2 - t)),
@@ -37,8 +43,8 @@ def geometry(p: dict) -> dict:
     }
 
 
-def head_points(geo: dict, chamfer: float = 0.0, hoods: bool = False, n: int = 24) -> np.ndarray:
-    """Surface sample of the head in its own frame (tilt = 0)."""
+def head_points(geo: dict, chamfer: float = 0.0, hoods: bool = False, n: int = 24, extras: bool = False) -> np.ndarray:
+    """Surface sample of the head in its own frame (tilt = 0). extras: rear service cover + left gland."""
     hx, hy, hz = geo["head"]
     c = chamfer
     pts = []
@@ -57,6 +63,13 @@ def head_points(geo: dict, chamfer: float = 0.0, hoods: bool = False, n: int = 2
         for a in np.linspace(0, 2 * math.pi, 36, endpoint=False):
             for x in np.linspace(hx, xe, 6):
                 pts.append((x, y + r * math.cos(a), z + r * math.sin(a)))
+    if extras and geo.get("rear_cover"):
+        ct, cy, cz = geo["rear_cover"]
+        for yy in np.linspace(-cy, cy, n):
+            for zz in np.linspace(-cz, cz, 8):
+                pts.append((-hx - ct, yy, zz))
+    # The left cable gland is NOT sampled here: it sits on the tilt axis (constant gap, no sweep) and is the
+    # harness termination itself; it is reported separately as gland_axial_gap_mm.
     return np.array(pts)
 
 
@@ -114,13 +127,14 @@ def cable_routes(geo: dict, cable_d: float) -> dict:
     }
 
 
-def sweep(p: dict, chamfer=0.0, hoods=False, cable_d=0.008, step=0.5, yoke_width=None) -> dict:
+def sweep(p: dict, chamfer=None, hoods=False, cable_d=0.008, step=0.5, yoke_width=None, extras=False) -> dict:
     if yoke_width is not None:
         import copy
         p = copy.deepcopy(p)
         p["packaging"]["tilt_yoke"]["width"] = yoke_width
     geo = geometry(p)
-    pts0 = head_points(geo, chamfer, hoods)
+    chamfer = geo["chamfer"] if chamfer is None else chamfer
+    pts0 = head_points(geo, chamfer, hoods, extras=extras)
     lo, hi = val(p["requirements"], "tilt_range_deg")
     routes = cable_routes(geo, cable_d)
     res = {k: (np.inf, None) for k in ("plate", "arms", "housing", *routes)}
@@ -139,7 +153,13 @@ def sweep(p: dict, chamfer=0.0, hoods=False, cable_d=0.008, step=0.5, yoke_width
         for k, v in cand.items():
             if v < res[k][0]:
                 res[k] = (v, float(t))
-    return {k: {"min_clearance_mm": round(v * 1000, 2), "at_tilt_deg": t} for k, (v, t) in res.items()}
+    out = {k: {"min_clearance_mm": round(v * 1000, 2), "at_tilt_deg": t} for k, (v, t) in res.items()}
+    if extras and geo.get("gland"):
+        arm_inner = min(abs(b) for b in geo["arms"][0]["y"])
+        out["gland_axial_gap_mm"] = {"min_clearance_mm": round((arm_inner - geo["head"][1] - geo["gland"][1]) * 1000, 2),
+                                       "at_tilt_deg": "all (on the tilt axis, constant)"}
+    return out
+    # {k: {"min_clearance_mm": round(v * 1000, 2), "at_tilt_deg": t} for k, (v, t) in res.items()}
 
 
 def swept_radius(geo, chamfer):
@@ -168,18 +188,17 @@ def main():
     p = load()
     geo = geometry(p)
     cases = {
-        "as_built (no hoods)": dict(chamfer=0.0, hoods=False),
-        "as_built + lens hoods": dict(chamfer=0.0, hoods=True),
-        "proposal C8 head edge chamfer + hoods": dict(chamfer=0.008, hoods=True),
-        "proposal C10 head edge chamfer + hoods": dict(chamfer=0.010, hoods=True),
-        "proposal C10 + hoods + yoke width 200 mm": dict(chamfer=0.010, hoods=True, yoke_width=0.200),
+        "as_built": dict(hoods=True, extras=True),       # geometry exactly as in robot_params.yaml
+        "history: v1.1 (no chamfer, 190 mm yoke, no hoods)": dict(chamfer=0.0, hoods=False, yoke_width=0.190),
+        "history: v1.1 + lens hoods": dict(chamfer=0.0, hoods=True, yoke_width=0.190),
+        "history: C10 chamfer only (190 mm yoke)": dict(chamfer=0.010, hoods=True, yoke_width=0.190),
     }
     out = {"params_version": p["meta"]["version"],
            "plate_top_below_tilt_axis_mm": round(-geo["plate"]["z"][1] * 1000, 1),
            "tolerance_stack": tolerance_stack(), "cases": {}}
     for name, kw in cases.items():
         sweep_res = sweep(p, **kw)
-        out["cases"][name] = {"swept_radius_mm": round(swept_radius(geo, kw["chamfer"]) * 1000, 1),
+        out["cases"][name] = {"swept_radius_mm": round(swept_radius(geo, kw.get("chamfer", geo["chamfer"])) * 1000, 1),
                               "min_head_to_structure_mm": min(sweep_res[k]["min_clearance_mm"]
                                                               for k in ("plate", "arms", "housing")),
                               "sweep": sweep_res}
