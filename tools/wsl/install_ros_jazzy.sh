@@ -13,6 +13,10 @@ sudo -v
 . /etc/os-release
 [ "${VERSION_CODENAME}" = "noble" ] || { echo "Expected Ubuntu 24.04 (noble), got ${VERSION_CODENAME}"; exit 1; }
 
+echo "== repair any interrupted dpkg/apt state =="
+sudo dpkg --configure -a
+sudo apt-get -f install -y
+
 echo "== base packages =="
 sudo apt-get update
 sudo apt-get install -y software-properties-common curl locales
