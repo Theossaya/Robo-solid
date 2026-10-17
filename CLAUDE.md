@@ -11,6 +11,7 @@ Simulated inspection rover for industrial (oil & gas) facilities. The full plan 
 - **Key commands:** `python tools/gen_params.py` (regenerate from YAML), `python -m calculations.run_all` (sizing report), `tools/wsl/stage2_suite.sh` (drive tests), `ros2 launch rover_bringup sim.launch.py [gui:=true rviz:=true cameras:=false]`.
 - **Simulation speed:** about 0.45× real time headless without cameras, 0.25× with cameras. Tests run on sim time, so results are valid, just slower.
 - **Machine limits:** 16 GB RAM and an Intel Iris Xe iGPU. Don't run heavy SolidWorks work and Gazebo at the same time. Keep Gazebo worlds lightweight.
+- **SolidWorks scripting:** run CAD scripts through `cad/scripts/run_sw.ps1` (watchdog for modal dialogs and timeouts). Full rebuild: `cad/scripts/rebuild_all.ps1` (all parts → assembly → `check_part.py all` → `audit_cad.py`). SolidWorks leaked memory and went down after several hours of scripted builds (2026-10-17). Before a long rebuild, ask the user to save and close their own SolidWorks documents.
 
 ## Rules
 1. `config/robot_params.yaml` is the **only** place dimensions and masses live. Generated files (`cad/params/equations.txt`, xacro property files, controller/Nav2 params) come from `tools/gen_params.py`. Never hand-edit them.

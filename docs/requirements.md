@@ -1,5 +1,5 @@
 # Requirements Specification — Autonomous Inspection Rover
-*Generated from `config/robot_params.yaml` v1.0.0 (stage1-approved) by `python -m calculations.run_all`. Edit the YAML, not this file.*
+*Generated from `config/robot_params.yaml` v1.1.0 (stage1-approved) by `python -m calculations.run_all`. Edit the YAML, not this file.*
 
 ## 1. Mission
 Patrol an indoor or semi-structured oil & gas facility. Carry visual and thermal inspection sensors, stop at predefined inspection points, capture images of pipes and equipment, detect visible corrosion, record location and severity, and return results to an operator.
@@ -49,10 +49,10 @@ Patrol an indoor or semi-structured oil & gas facility. Carry visual and thermal
 | Wheel | Ø200 × 60 mm | step climbing on damp floor |
 | Track / wheelbase | 480 / 420 mm | width limit, skid-steer L/B |
 | Overall W × L | 540 × 700 mm | envelope |
-| Ground clearance | 70 mm | requirement |
+| Ground clearance | 65 mm | requirement |
 | Motor | 24 V brushless DC, ~100 W, 25:1 | point-turn torque |
 | Battery | LiFePO4 25.6 V 10 Ah | 2 h + 25 % reserve, aged |
-| CG height (estimate) | 240 mm | mass items at reference heights |
+| CG height (estimate) | 236 mm | mass items at reference heights |
 | Camera axis | 1.00 m | pipe-rack lower tier |
 
 ## 5. Safety assumptions

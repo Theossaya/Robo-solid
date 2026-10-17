@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <!-- GENERATED from config/robot_params.yaml by tools/gen_params.py - DO NOT EDIT -->
-<!-- params version 1.0.0 -->
+<!-- params version 1.1.0 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:property name="base_link_z" value="0.17"/>
+  <xacro:property name="base_link_z" value="0.165"/>
   <xacro:property name="chassis_length" value="0.6"/>
   <xacro:property name="chassis_width" value="0.38"/>
   <xacro:property name="chassis_height" value="0.2"/>
   <xacro:property name="chassis_mass" value="34.9514"/>
-  <xacro:property name="chassis_cg_z" value="0.0420851"/>
+  <xacro:property name="chassis_cg_z" value="0.0428748"/>
   <xacro:property name="chassis_ixx" value="0.537086"/>
   <xacro:property name="chassis_iyy" value="1.16505"/>
   <xacro:property name="chassis_izz" value="1.46912"/>
@@ -15,7 +15,7 @@
   <xacro:property name="wheel_width" value="0.06"/>
   <xacro:property name="wheel_x" value="0.21"/>
   <xacro:property name="wheel_y" value="0.24"/>
-  <xacro:property name="wheel_z" value="-0.07"/>
+  <xacro:property name="wheel_z" value="-0.065"/>
   <xacro:property name="wheel_mass" value="1.68667"/>
   <xacro:property name="wheel_ixx" value="0.00472267"/>
   <xacro:property name="wheel_iyy" value="0.00472267"/>
@@ -23,17 +23,17 @@
   <xacro:property name="wheel_mu" value="0.7"/>
   <xacro:property name="wheel_mu2" value="0.5"/>
   <xacro:property name="mast_x" value="-0.12"/>
-  <xacro:property name="mast_height" value="0.62"/>
+  <xacro:property name="mast_height" value="0.6"/>
   <xacro:property name="mast_radius" value="0.025"/>
   <xacro:property name="deck_z" value="0.1"/>
   <xacro:property name="mast_mass" value="1.4"/>
-  <xacro:property name="mast_ixx" value="0.0450654"/>
-  <xacro:property name="mast_iyy" value="0.0450654"/>
+  <xacro:property name="mast_ixx" value="0.0422187"/>
+  <xacro:property name="mast_iyy" value="0.0422187"/>
   <xacro:property name="mast_izz" value="0.0004375"/>
   <xacro:property name="pan_mass" value="0.7"/>
   <xacro:property name="pan_lower" value="-2.96706"/>
   <xacro:property name="pan_upper" value="2.96706"/>
-  <xacro:property name="tilt_offset" value="0.11"/>
+  <xacro:property name="tilt_offset" value="0.135"/>
   <xacro:property name="tilt_lower" value="-0.785398"/>
   <xacro:property name="tilt_upper" value="1.5708"/>
   <xacro:property name="head_x" value="0.12"/>

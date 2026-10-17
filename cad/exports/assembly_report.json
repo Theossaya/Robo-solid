@@ -1,10 +1,10 @@
 {
-  "mass_kg_cad_empty": 29.294,
+  "mass_kg_cad_empty": 29.26,
   "budget_total_kg_with_payload_and_margin": 45.698,
   "cg_robot_m": {
-    "x": -0.0134,
-    "y": -0.0007,
-    "z": 0.2304
+    "x": -0.0132,
+    "y": -0.0004,
+    "z": 0.2253
   },
   "overall_robot_m": {
     "length_x": 0.72,
@@ -12,36 +12,7 @@
     "height_z": 1.045
   },
   "min_z_robot_m": 0.0,
-  "interferences": [
-    {
-      "components": [
-        "chassis_tub-1",
-        "drive_module-4/gearmotor-1"
-      ],
-      "volume_mm3": 580.5
-    },
-    {
-      "components": [
-        "chassis_tub-1",
-        "drive_module-3/gearmotor-1"
-      ],
-      "volume_mm3": 580.5
-    },
-    {
-      "components": [
-        "chassis_tub-1",
-        "drive_module-2/gearmotor-1"
-      ],
-      "volume_mm3": 580.5
-    },
-    {
-      "components": [
-        "chassis_tub-1",
-        "drive_module-1/gearmotor-1"
-      ],
-      "volume_mm3": 580.5
-    }
-  ],
+  "interferences": [],
   "screenshots": [
     "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\rover_isometric.png",
     "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\rover_front.png",

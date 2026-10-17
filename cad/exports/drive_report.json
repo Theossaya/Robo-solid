@@ -1,6 +1,6 @@
 {
   "drive_module": {
-    "mass_kg": 2.789,
+    "mass_kg": 2.794,
     "interferences": [],
     "screenshots": [
       "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\drive_module_isometric.png",
@@ -10,5 +10,29 @@
   "gearmotor": {
     "mass_kg": 1.2,
     "driven_dims": 2
+  },
+  "wheel": {
+    "mass_kg": 1.067,
+    "driven_dims": 5
+  },
+  "wheel_hub": {
+    "mass_kg": 0.215,
+    "driven_dims": 3
+  },
+  "drive_shaft": {
+    "mass_kg": 0.145,
+    "driven_dims": 1
+  },
+  "bearing_housing": {
+    "mass_kg": 0.081,
+    "driven_dims": 6
+  },
+  "bearing_6202": {
+    "mass_kg": 0.067,
+    "driven_dims": 3
+  },
+  "motor_tail_bracket": {
+    "mass_kg": 0.02,
+    "driven_dims": 1
   }
 }
