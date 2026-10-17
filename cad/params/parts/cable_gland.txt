@@ -1,0 +1,2 @@
+"cable_gland_diameter" = 28.000mm
+"cable_gland_length" = 20.000mm

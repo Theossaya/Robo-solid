@@ -1,0 +1,2 @@
+"pan_housing_diameter" = 90.000mm
+"pan_housing_height" = 45.000mm

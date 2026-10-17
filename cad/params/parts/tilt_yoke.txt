@@ -1,0 +1,4 @@
+"pan_housing_height" = 45.000mm
+"tilt_yoke_width" = 190.000mm
+"tilt_yoke_thickness" = 6.000mm
+"tilt_yoke_arm_height" = 105.000mm

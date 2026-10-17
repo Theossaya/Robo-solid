@@ -1,0 +1,5 @@
+"lidar_envelope_diameter" = 77.000mm
+"lidar_envelope_height" = 40.000mm
+"lidar_spacer_diameter" = 50.000mm
+"lidar_x" = 240.000mm
+"lidar_z_above_deck" = 50.000mm

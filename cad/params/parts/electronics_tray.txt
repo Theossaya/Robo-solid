@@ -1,0 +1,5 @@
+"ground_clearance" = 65.000mm
+"chassis_width" = 380.000mm
+"chassis_wall_thickness" = 2.500mm
+"electronics_envelope_x" = 240.000mm
+"electronics_tray_height" = 110.000mm

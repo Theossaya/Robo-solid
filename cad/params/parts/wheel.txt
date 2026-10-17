@@ -1,0 +1,6 @@
+"wheel_diameter" = 200.000mm
+"wheel_width" = 60.000mm
+"hub_diameter" = 60.000mm
+"wheel_rim_diameter" = 120.000mm
+"tyre_groove_width" = 5.000mm
+"tyre_groove_depth" = 3.000mm

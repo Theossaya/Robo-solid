@@ -1,0 +1,50 @@
+{
+  "handles": {
+    "mass_kg": 0.15,
+    "driven_dims": 0,
+    "globals_linked": 5,
+    "notes": []
+  },
+  "antenna_mount": {
+    "mass_kg": 0.08,
+    "driven_dims": 3,
+    "globals_linked": 5,
+    "notes": []
+  },
+  "charging_contacts": {
+    "mass_kg": 0.1,
+    "driven_dims": 0,
+    "globals_linked": 5,
+    "notes": []
+  },
+  "lidar_guard": {
+    "mass_kg": 0.062,
+    "driven_dims": 3,
+    "globals_linked": 8,
+    "notes": []
+  },
+  "cable_gland": {
+    "mass_kg": 0.03,
+    "driven_dims": 2,
+    "globals_linked": 2,
+    "notes": []
+  },
+  "bumper_strips": {
+    "mass_kg": 0.075,
+    "driven_dims": 2,
+    "globals_linked": 3,
+    "notes": []
+  },
+  "estop": {
+    "mass_kg": 0.25,
+    "driven_dims": 1,
+    "globals_linked": 6,
+    "notes": []
+  },
+  "status_light": {
+    "mass_kg": 0.12,
+    "driven_dims": 3,
+    "globals_linked": 4,
+    "notes": []
+  }
+}

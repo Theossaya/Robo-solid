@@ -1,0 +1,3 @@
+"shaft_diameter" = 15.000mm
+"hub_diameter" = 60.000mm
+"hub_length" = 30.000mm

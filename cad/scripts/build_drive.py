@@ -25,6 +25,15 @@ def wheel(sw):
            d_in_expr='"wheel_rim_diameter"', depth_expr='"wheel_width"', both=True)
     p.disc("Front Plane", 0, 0, L("wheel_rim_diameter") / 2, W * 0.8, r_in=L("hub_diameter") / 2,
            d_out_expr='"wheel_rim_diameter"', d_in_expr='"hub_diameter"', both=True)
+    # two circumferential tread grooves (water shedding on damp floors), at +-W/4
+    gw, gd = L("tyre_groove_width"), L("tyre_groove_depth")
+    for i, zc in enumerate((W / 4, -W / 4)):
+        pl = p.plane("Front Plane", zc, f"Groove{i}")
+        p.sketch_on(pl)
+        p.circle(0, 0, R + 0.002)
+        p.circle(0, 0, R - gd)
+        p.close_sketch()
+        p.cut(gw, both=True)
     p.envelope_mass(M["wheel"])
     return p
 

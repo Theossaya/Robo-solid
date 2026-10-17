@@ -95,3 +95,20 @@ Passes: envelope 720 × 540 mm, clearance 70 mm, wheel positions and contact, L/
 | CAD audit | **13/13 PASS**: no static interference; pan/tilt sweep collision-free (18 poses); motor-floor gap 4.5 mm; 21/21 parts rebuild cleanly | `cad/exports/audit_report.md` |
 
 Incident: SolidWorks went down mid-rebuild (Windows RADAR_PRE_LEAK event for SLDWORKS.exe after several hours of scripting). The rebuild resumed in a fresh instance and the layout part was rebuilt separately. An unsaved user document ("Part1") open in the old instance was lost.
+
+## Stage 3 closure (2026-10-17)
+
+| # | Date | Decision | Reason | Alternatives |
+|---|---|---|---|---|
+| D-024 | 2026-10-17 | **Approved list implemented:** hollow 3 mm ABS bumpers + rubber strips, rear-wall E-stop, mast LED status ring, end-wall lift handles, mast antenna provision, rear docking contacts, single-post LiDAR guard, lens hoods, tyre grooves, M20 mast-base gland, R15 lid corners | All inside the existing 720 × 540 mm envelope; nothing new in the LiDAR scan plane except the guard post, which sits inside the mast's 8° shadow; mass 29.26 → 28.17 kg | Lid-top E-stop/handles (would cut the scan plane 50 mm above the lid) |
+| D-025 | 2026-10-17 | Each part links a generated subset of `equations.txt` (`cad/params/parts/<part>.txt`) holding only the globals it uses | SolidWorks LinkToFile cost grows ~n^1.6 (116 lines → 98 s per part); subsets take ~2 s. `equations.txt` stays the master | Link the full file (too slow); unlinked globals |
+| D-026 | 2026-10-17 | Ten named CSYS in `rover.SLDASM` matching the ROS frames; `cad/exports/mass_properties.json` exported on every assembly build (mass, CG, inertia about CG in ROS axes, bbox, per-component, frames, measured geometry, params/SolidWorks/git metadata) | One traceable CAD → robot-model interface for Stage 4 | Manual mass-property copying |
+| D-027 | 2026-10-17 | `test_cad_consistency.py`: URDF frames vs CAD CSYS (0.5 mm) and vs CAD-measured bodies (1 mm); wheels, wheelbase/track, ground clearance. Mass/CG marked xfail until Stage 4 | The URDF still carries Stage 1 budget inertials on purpose | — |
+| D-028 | 2026-10-17 | Tyre radial stiffness 40 N/mm (A; sensitivity 20/80) for the cross-axle analysis | Typical for a semi-pneumatic 200 × 60 mm tyre; no supplier selected yet | — |
+| D-029 | 2026-10-17 | Audit reports measured, requirement and margin, plus params version, git commit/dirty flag, audit-script hash and last commit, SolidWorks version and timestamp | Traceable and re-runnable evidence | — |
+
+### Open items waiting for the user (not implemented)
+- **P-001** pan/tilt clearance: C10 head-edge chamfer + yoke width 190 → 200 mm → minimum 9.0 → 14.0 mm (`docs/stage3_closure.md` §1).
+- **P-002** camera cable route R2 (radial port, outside left arm, axial entry; 17–22.5 mm clearance vs 1.0 mm for R1): needs a Ø16 left-arm bore and a pan-housing port (§2).
+- **S-001…S-003** service access: electronics behind the lid, gearmotors not axially removable, LiDAR cable through the lid (§3).
+- **X-001** cross-axle: a rigid chassis lifts a wheel above 11.2 mm warp; 0 % minimum load at +20/+30 mm. Reopen D-010 or accept an operating limitation (§7).

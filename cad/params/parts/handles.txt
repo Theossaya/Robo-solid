@@ -1,0 +1,5 @@
+"handle_length" = 140.000mm
+"handle_standoff" = 28.000mm
+"handle_bar_diameter" = 12.000mm
+"handle_z_below_deck" = 45.000mm
+"handle_rear_y" = 60.000mm

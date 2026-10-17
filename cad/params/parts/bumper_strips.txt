@@ -1,0 +1,3 @@
+"bumper_bottom_above_floor" = 75.000mm
+"rubber_strip_height" = 15.000mm
+"rubber_strip_thickness" = 6.000mm

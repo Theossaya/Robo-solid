@@ -1,0 +1,4 @@
+"mast_tube_od" = 50.000mm
+"status_light_diameter" = 64.000mm
+"status_light_height" = 25.000mm
+"status_light_z_above_deck" = 250.000mm

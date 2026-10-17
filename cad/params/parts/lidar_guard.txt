@@ -1,0 +1,8 @@
+"lidar_envelope_height" = 40.000mm
+"lidar_guard_cap_diameter" = 90.000mm
+"lidar_guard_cap_thickness" = 3.000mm
+"lidar_guard_cap_gap" = 8.000mm
+"lidar_guard_post_diameter" = 8.000mm
+"lidar_guard_post_radius" = 60.000mm
+"lidar_x" = 240.000mm
+"lidar_z_above_deck" = 50.000mm

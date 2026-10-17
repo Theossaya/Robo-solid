@@ -9,6 +9,7 @@ $steps = @(
   @("build_mast.py", "mast"), @("build_mast.py", "pan_housing"), @("build_mast.py", "tilt_yoke"),
   @("build_mast.py", "head"), @("build_mast.py", "lidar"), @("build_mast.py", "imu"),
   @("build_mast.py", "bumpers"), @("build_mast.py", "ultrasonics"),
+  @("build_fittings.py"),
   @("build_assembly.py"),
   @("check_part.py", "all"),
   @("audit_cad.py")

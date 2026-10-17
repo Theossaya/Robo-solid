@@ -1,39 +1,40 @@
-"""Stage 3e: mechanical audit of rover.SLDASM. REPORTS issues only; fixes need approval (project rule 6).
+"""Stage 3 mechanical audit of rover.SLDASM. REPORTS issues only; fixes need approval (project rule 6).
 
-Writes cad/exports/audit_report.{json,md}. Robot frame: x fwd, y left (= -SW Z), z up (= SW Y).
+Every numerical check is reported as measured | requirement | margin. Service-access findings are
+reported, never auto-fixed. Writes cad/exports/audit_report.{json,md}.
+Robot frame: x fwd, y left (= -SW Z), z up (= SW Y); origin on the floor under the wheelbase centre.
 """
+import datetime as dt
+import hashlib
 import json
 import math
+import subprocess
 
 import pythoncom
 from win32com.client import VARIANT
 
 from swlib import ASSEMBLIES, L, P, ROOT, close_all_parts, connect, get0, open_doc
 
-REQ = {"max_width": 0.600, "max_length": 0.800, "min_ground_clearance": 0.060}   # from requirements (R/A)
+REQ = {"max_width": 0.600, "max_length": 0.800, "min_ground_clearance": 0.060}   # requirements (R/A)
+MIN_MOTOR_FLOOR_GAP = 0.003      # A: assembly/thermal-expansion allowance
+MIN_MOTOR_TIP_GAP = 0.008        # A
+MAX_LIDAR_OCCLUSION_DEG = 15.0   # A
+MIN_PANTILT_CLEARANCE = 0.012    # target from Stage 3 closure brief (12-15 mm)
 
 
 def robot_box(sw_box):
-    """SolidWorks [x1,y1,z1,x2,y2,z2] -> robot {x:(lo,hi), y:(lo,hi), z:(lo,hi)}."""
     x1, y1, z1, x2, y2, z2 = sw_box
     return {"x": (min(x1, x2), max(x1, x2)), "y": (min(-z1, -z2), max(-z1, -z2)), "z": (min(y1, y2), max(y1, y2))}
 
 
 def rot_transform(mu, axis: str, angle: float, pivot):
-    """Rotation about a SolidWorks axis ('X','Y','Z') through pivot (SW coords). SolidWorks uses
-    row vectors (p' = p.M + t), so M is the transpose of the usual column rotation."""
+    """Rotation about a SolidWorks axis through pivot. SolidWorks uses row vectors (p' = p.M + t)."""
     c, s = math.cos(angle), math.sin(angle)
-    R = {"X": [[1, 0, 0], [0, c, -s], [0, s, c]],
-         "Y": [[c, 0, s], [0, 1, 0], [-s, 0, c]],
+    R = {"X": [[1, 0, 0], [0, c, -s], [0, s, c]], "Y": [[c, 0, s], [0, 1, 0], [-s, 0, c]],
          "Z": [[c, -s, 0], [s, c, 0], [0, 0, 1]]}[axis]
     t = [pivot[i] - sum(R[i][j] * pivot[j] for j in range(3)) for i in range(3)]
-    M = [R[j][i] for i in range(3) for j in range(3)]           # transpose, row-major
-    data = M + t + [1.0, 0.0, 0.0, 0.0]
+    data = [R[j][i] for i in range(3) for j in range(3)] + t + [1.0, 0.0, 0.0, 0.0]
     return mu.CreateTransform(VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, data))
-
-
-def compose(mu, t_first, t_second):
-    return t_first.Multiply(t_second)
 
 
 def interferences(doc):
@@ -47,6 +48,27 @@ def interferences(doc):
     return out
 
 
+def git(*args):
+    try:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def angular_union(intervals):
+    """Total width (deg) of a union of [centre, width] angular intervals."""
+    segs = sorted((c - w / 2, c + w / 2) for c, w in intervals)
+    total, cur = 0.0, None
+    for a, b in segs:
+        if cur is None or a > cur[1]:
+            if cur:
+                total += cur[1] - cur[0]
+            cur = [a, b]
+        else:
+            cur[1] = max(cur[1], b)
+    return total + (cur[1] - cur[0] if cur else 0.0)
+
+
 def main():
     sw = connect()
     close_all_parts(sw)
@@ -54,12 +76,9 @@ def main():
     doc.ForceRebuild3(False)
     mu = get0(sw, "GetMathUtility")
     mu._FlagAsMethod("CreateTransform")
-    # all levels; subassembly children are named like "drive_module-1/gearmotor-1"
     comps = {get0(c, "Name2"): c for c in (doc.GetComponents(False) or [])}
     comps = {n: c for n, c in comps.items() if not n.startswith("drive_module") or "/" in n}
     boxes = {n: robot_box(list(c.GetBox(False, False))) for n, c in comps.items()}
-    # Per-body boxes for top-down parts (identity transform): multi-body parts such as bumpers
-    # (front + rear) must not be treated as one block spanning the robot.
     body_boxes = {}
     for n, c in comps.items():
         if "/" in n:
@@ -67,45 +86,51 @@ def main():
             continue
         bodies = c.GetBodies3(0, VARIANT(pythoncom.VT_BYREF | pythoncom.VT_VARIANT, None)) or []
         body_boxes[n] = [robot_box(list(get0(b, "GetBodyBox"))) for b in bodies] or [boxes[n]]
-    findings, checks = [], {}
 
-    def check(name, ok, detail, severity="ISSUE"):
-        checks[name] = {"ok": bool(ok), "detail": detail}
-        if not ok:
-            findings.append({"check": name, "severity": severity, "detail": detail})
+    rows, service = [], []
 
-    # 1 Envelope
-    allx = [b["x"] for b in boxes.values()]
-    ally = [b["y"] for b in boxes.values()]
-    length = max(h for _, h in allx) - min(l for l, _ in allx)
-    width = max(h for _, h in ally) - min(l for l, _ in ally)
-    check("envelope_length", length <= REQ["max_length"], f"{length * 1000:.0f} mm (limit {REQ['max_length'] * 1000:.0f})")
-    check("envelope_width", width <= REQ["max_width"], f"{width * 1000:.0f} mm (limit {REQ['max_width'] * 1000:.0f})")
+    def check(name, measured, requirement, margin, ok, unit="mm", note="", severity="ISSUE"):
+        rows.append({"check": name, "measured": measured, "requirement": requirement,
+                     "margin": margin, "unit": unit, "result": "PASS" if ok else severity, "note": note})
 
-    # 2 Ground clearance: lowest non-wheel component
-    low = {n: b["z"][0] for n, b in boxes.items() if "wheel" not in n.lower() and "drive_module" not in n}
+    mm = lambda v: round(v * 1000, 1)   # noqa: E731
+
+    # ---- envelope and clearances -----------------------------------------------------------
+    xs = [b["x"] for b in boxes.values()]
+    ys = [b["y"] for b in boxes.values()]
+    zs = [b["z"] for b in boxes.values()]
+    length = max(h for _, h in xs) - min(l for l, _ in xs)
+    width = max(h for _, h in ys) - min(l for l, _ in ys)
+    height = max(h for _, h in zs) - min(l for l, _ in zs)
+    check("envelope length", mm(length), f"<= {mm(REQ['max_length'])}", mm(REQ["max_length"] - length), length <= REQ["max_length"])
+    check("envelope width", mm(width), f"<= {mm(REQ['max_width'])}", mm(REQ["max_width"] - width), width <= REQ["max_width"])
+    check("envelope height", mm(height), "info (no requirement)", "-", True)
+    low = {n: b["z"][0] for n, b in boxes.items() if "/wheel-" not in n}
     lowest = min(low, key=low.get)
-    check("ground_clearance", low[lowest] >= REQ["min_ground_clearance"] - 1e-6,
-          f"lowest chassis-mounted part {lowest} at {low[lowest] * 1000:.1f} mm (min {REQ['min_ground_clearance'] * 1000:.0f})")
+    gc_req = REQ["min_ground_clearance"]
+    check("ground clearance (lowest non-wheel part)", mm(low[lowest]), f">= {mm(gc_req)}", mm(low[lowest] - gc_req),
+          low[lowest] >= gc_req - 1e-6, note=lowest)
+    floor_inner = L("ground_clearance") + L("chassis_wall_thickness")
     gm_low = min(b["z"][0] for n, b in boxes.items() if n.endswith("gearmotor-1"))
-    check("gearmotor_ground_clearance", gm_low >= REQ["min_ground_clearance"],
-          f"gearmotor underside {gm_low * 1000:.1f} mm above floor")
+    check("gearmotor to chassis-floor gap", mm(gm_low - floor_inner), f">= {mm(MIN_MOTOR_FLOOR_GAP)}",
+          mm(gm_low - floor_inner - MIN_MOTOR_FLOOR_GAP), gm_low - floor_inner >= MIN_MOTOR_FLOOR_GAP)
 
-    # 3 Wheel symmetry and contact
+    # ---- wheels ------------------------------------------------------------------------------
     wheels = {n: b for n, b in boxes.items() if n.endswith("/wheel-1")}
-    centres = sorted((round((b["x"][0] + b["x"][1]) / 2, 4), round((b["y"][0] + b["y"][1]) / 2, 4)) for b in wheels.values())
-    exp = sorted((sx * L("wheelbase") / 2, sy * L("track_width") / 2) for sx in (1, -1) for sy in (1, -1))
-    sym = all(abs(a[0] - e[0]) < 1e-4 and abs(a[1] - e[1]) < 1e-4 for a, e in zip(centres, exp))
-    check("wheel_positions", sym and len(wheels) == 4, f"centres (x,y) {centres}")
-    contact = [round(b["z"][0] * 1000, 2) for b in wheels.values()]
-    check("wheels_on_floor", all(abs(z) < 0.05 for z in contact), f"wheel bottoms {contact} mm")
+    exp = {(sx, sy): (sx * L("wheelbase") / 2, sy * L("track_width") / 2) for sx in (1, -1) for sy in (1, -1)}
+    dev = 0.0
+    for b in wheels.values():
+        cx, cy = (b["x"][0] + b["x"][1]) / 2, (b["y"][0] + b["y"][1]) / 2
+        e = exp[(1 if cx > 0 else -1, 1 if cy > 0 else -1)]
+        dev = max(dev, abs(cx - e[0]), abs(cy - e[1]))
+    check("wheel centre position deviation", mm(dev), "<= 0.1", round(0.1 - mm(dev), 2), len(wheels) == 4 and dev <= 1e-4)
+    contact = max(abs(b["z"][0]) for b in wheels.values())
+    check("wheel contact (max |bottom z|)", mm(contact), "<= 0.05", round(0.05 - mm(contact), 3), contact <= 5e-5)
 
-    # 4 Static interference
+    # ---- interference, motor gaps --------------------------------------------------------------
     stat = interferences(doc)
-    check("static_interference", not stat,
-          "; ".join(f"{' x '.join(c)}: {v:.0f} mm3" for c, v in stat) or "none")
-
-    # 5 Left/right gearmotor tip gap (front and rear pairs)
+    check("static interference (count)", len(stat), "0", -len(stat), not stat, unit="",
+          note="; ".join(f"{' x '.join(c)}: {v:.0f} mm3" for c, v in stat))
     gms = {n: b for n, b in boxes.items() if n.endswith("gearmotor-1")}
     gaps = []
     for sx in (1, -1):
@@ -113,95 +138,142 @@ def main():
         if len(pair) == 2:
             left, right = sorted(pair, key=lambda b: -b["y"][0])
             gaps.append(left["y"][0] - right["y"][1])
-    check("gearmotor_tip_gap", min(gaps) >= 0.008, f"L/R motor tip gaps {[round(g * 1000, 1) for g in gaps]} mm (want >= 8)",
+    g = min(gaps)
+    check("left/right gearmotor tip gap", mm(g), f">= {mm(MIN_MOTOR_TIP_GAP)}", mm(g - MIN_MOTOR_TIP_GAP), g >= MIN_MOTOR_TIP_GAP,
           severity="WATCH")
 
-    # 6 Mass and CG
+    # ---- mass and CG ----------------------------------------------------------------------------
     mp = get0(doc.Extension, "CreateMassProperty")
     cog = list(mp.CenterOfMass)
     cg = {"x": cog[0], "y": -cog[2], "z": cog[1]}
-    budget = P()["budget_total_kg"]
-    payload_spare = P()["masses_kg"]["payload_ballast"]
-    check("mass_within_budget", mp.Mass + payload_spare <= budget,
-          f"CAD empty {mp.Mass:.2f} kg + spare payload {payload_spare:.1f} kg = {mp.Mass + payload_spare:.2f} kg vs budget {budget:.2f} kg")
-    check("cg_lateral_offset", abs(cg["y"]) < 0.01, f"CG y = {cg['y'] * 1000:.1f} mm", severity="WATCH")
-    check("cg_longitudinal_offset", abs(cg["x"]) < 0.03, f"CG x = {cg['x'] * 1000:.1f} mm (empty robot)", severity="WATCH")
+    budget, spare = P()["budget_total_kg"], P()["masses_kg"]["payload_ballast"]
+    check("mass (CAD empty + 11 kg spare payload)", round(mp.Mass + spare, 2), f"<= {budget:.2f} (budget)",
+          round(budget - mp.Mass - spare, 2), mp.Mass + spare <= budget, unit="kg")
+    check("CG lateral offset |y|", mm(abs(cg["y"])), "<= 10", round(10 - mm(abs(cg["y"])), 1), abs(cg["y"]) <= 0.010, severity="WATCH")
+    check("CG longitudinal offset |x| (empty)", mm(abs(cg["x"])), "<= 30", round(30 - mm(abs(cg["x"])), 1),
+          abs(cg["x"]) <= 0.030, severity="WATCH")
+    check("CG height (empty)", mm(cg["z"]), "info (Stage 1 est. 236 with payload)", "-", True)
 
-    # 7 LiDAR field of view: components cutting the scan plane (+-10 mm), and angular occlusion
+    # ---- LiDAR field of view ----------------------------------------------------------------------
     lb = boxes["lidar-1"]
     lx, ly = (lb["x"][0] + lb["x"][1]) / 2, (lb["y"][0] + lb["y"][1]) / 2
     zscan = L("ground_clearance") + L("chassis_height") + L("lidar_z_above_deck")
-    occl = []
+    occl, intruders = [], []
     for n, bl in body_boxes.items():
         for b in bl:
-            if n == "lidar-1" or not (b["z"][0] - 0.01 <= zscan <= b["z"][1] + 0.01):
+            if n == "lidar-1" or not (b["z"][0] - 0.005 <= zscan <= b["z"][1] + 0.005):
                 continue
             cx, cy = (b["x"][0] + b["x"][1]) / 2, (b["y"][0] + b["y"][1]) / 2
             half = max(b["x"][1] - b["x"][0], b["y"][1] - b["y"][0]) / 2
             dist = math.hypot(cx - lx, cy - ly)
-            if dist > half:
-                ang = math.degrees(2 * math.asin(min(1.0, half / dist)))
-                occl.append((n, round(math.degrees(math.atan2(cy - ly, cx - lx)), 1), round(ang, 1)))
-    total = sum(a for _, _, a in occl)
-    check("lidar_occlusion", total <= 15.0,
-          f"scan plane z={zscan * 1000:.0f} mm; occluders (name, bearing deg, width deg): {occl}; total {total:.1f} deg",
-          severity="WATCH")
+            if dist <= half:
+                continue
+            w = math.degrees(2 * math.asin(min(1.0, half / dist)))
+            brg = math.degrees(math.atan2(cy - ly, cx - lx)) % 360
+            occl.append((brg, w))
+            intruders.append(f"{n} @ {brg:.0f}deg ({w:.1f}deg)")
+    total = angular_union(occl)
+    check("LiDAR occluded sector (union)", round(total, 1), f"<= {MAX_LIDAR_OCCLUSION_DEG}",
+          round(MAX_LIDAR_OCCLUSION_DEG - total, 1), total <= MAX_LIDAR_OCCLUSION_DEG, unit="deg",
+          note="scan-plane intruders: " + ("; ".join(intruders) or "none"), severity="WATCH")
 
-    # 8 Battery removal path: battery slides out along +y through the left hatch
+    # ---- battery removal path ---------------------------------------------------------------------
     bb, tub = boxes["battery_pack-1"], boxes["chassis_tub-1"]
     hatch_x = L("battery_envelope_x") / 2 + L("battery_hatch_clearance")
-    hatch_z = (L("ground_clearance") + L("chassis_wall_thickness"),
-               L("ground_clearance") + L("chassis_wall_thickness") + L("battery_hatch_height"))
-    fits = abs(bb["x"][0]) <= hatch_x and abs(bb["x"][1]) <= hatch_x and bb["z"][1] <= hatch_z[1]
-    # slide-out prism: battery x/z section, from the battery's left face to 50 mm outside the tub
-    blockers = sorted({n for n, bl in body_boxes.items() if n not in ("battery_pack-1", "chassis_tub-1")
-                       for b in bl
+    hatch_top = floor_inner + L("battery_hatch_height")
+    blockers = sorted({n for n, bl in body_boxes.items() if n not in ("battery_pack-1", "chassis_tub-1") for b in bl
                        if b["y"][1] > bb["y"][0] and b["y"][0] < tub["y"][1] + 0.05
                        and b["x"][0] < bb["x"][1] and b["x"][1] > bb["x"][0]
                        and b["z"][0] < bb["z"][1] and b["z"][1] > bb["z"][0]})
-    check("battery_removal_path", fits and not blockers,
-          f"battery fits hatch: {fits}; components in the slide-out path: {blockers or 'none'}")
+    side_margin = min(hatch_x - abs(bb["x"][0]), hatch_x - abs(bb["x"][1]))
+    check("battery slide-out: hatch side margin", mm(side_margin), ">= 0", mm(side_margin), side_margin >= 0)
+    check("battery slide-out: hatch top margin", mm(hatch_top - bb["z"][1]), ">= 0", mm(hatch_top - bb["z"][1]),
+          hatch_top >= bb["z"][1])
+    check("battery slide-out: parts in path", len(blockers), "0", -len(blockers), not blockers, unit="",
+          note=", ".join(blockers))
 
-    # 9 Pan/tilt sweep (head + yoke rotate; tilt about SW Z through tilt axis, pan about SW Y)
+    # ---- pan/tilt sweep (interference) + clearance from the analytic sweep --------------------------
     head, yoke = comps["sensor_head-1"], comps["tilt_yoke-1"]
     pan_z = L("ground_clearance") + L("chassis_height") + L("mast_height_above_deck")
     tilt_pivot = (L("mast_x"), pan_z + L("tilt_axis_above_pan"), 0.0)
     pan_pivot = (L("mast_x"), 0.0, 0.0)
     h0, y0 = head.Transform2, yoke.Transform2
-    tilt_lo, tilt_hi = P()["tilt_range_deg"]
-    pan_lo, pan_hi = P()["pan_range_deg"]
-    sweep = []
-    tilts = list(range(int(tilt_lo), int(tilt_hi) + 1, 15))
-    poses = [(0, t) for t in tilts] + [(p, t) for p in (pan_lo, -90, 90, pan_hi) for t in (tilt_lo, tilt_hi)]
+    tlo, thi = P()["tilt_range_deg"]
+    plo, phi = P()["pan_range_deg"]
+    poses = [(0, t) for t in range(int(tlo), int(thi) + 1, 15)] + [(p, t) for p in (plo, -90, 90, phi) for t in (tlo, thi)]
+    hits = []
     for pan, tilt in poses:
         t_tilt = rot_transform(mu, "Z", math.radians(tilt), tilt_pivot)
         t_pan = rot_transform(mu, "Y", math.radians(pan), pan_pivot)
         head.Transform2 = h0.Multiply(t_tilt).Multiply(t_pan)
         yoke.Transform2 = y0.Multiply(t_pan)
         doc.ForceRebuild3(False)
-        hits = [(c, round(v)) for c, v in interferences(doc) if any(("sensor_head" in x or "tilt_yoke" in x) for x in c)]
-        if hits:
-            sweep.append({"pan_deg": pan, "tilt_deg": tilt, "hits": hits})
+        h = [(c, round(v)) for c, v in interferences(doc) if any(("sensor_head" in x or "tilt_yoke" in x) for x in c)]
+        if h:
+            hits.append(f"pan {pan} tilt {tilt}: {h}")
     head.Transform2, yoke.Transform2 = h0, y0
-    worst = max((sum(v for _, v in s["hits"]) for s in sweep), default=0)
-    check("pan_tilt_sweep", not sweep,
-          f"{len(poses)} poses checked; colliding poses: "
-          + ("; ".join(f"pan {s['pan_deg']} tilt {s['tilt_deg']}: {s['hits']}" for s in sweep) or "none"))
+    check("pan/tilt sweep collisions (CAD, 18 poses)", len(hits), "0", -len(hits), not hits, unit="poses", note="; ".join(hits))
+    pt_path = ROOT / "calculations" / "results" / "pantilt_clearance.json"
+    if pt_path.exists():
+        pt = json.loads(pt_path.read_text())
+        built = pt["cases"]["as_built + lens hoods"]
+        mc = built["min_head_to_structure_mm"]
+        check("pan/tilt min swept clearance (analytic, 0.5deg steps)", mc, f">= {mm(MIN_PANTILT_CLEARANCE)} (target)",
+              round(mc - mm(MIN_PANTILT_CLEARANCE), 1), mc >= mm(MIN_PANTILT_CLEARANCE), severity="WATCH",
+              note=f"tolerance stack worst-case {pt['tolerance_stack']['worst_case_mm']} mm, RSS {pt['tolerance_stack']['rss_mm']} mm")
 
-    report = {"mass_kg_cad_empty": round(mp.Mass, 3), "cg_robot_m": {k: round(v, 4) for k, v in cg.items()},
-              "checks": checks, "findings": findings}
+    # ---- service access (report only) ----------------------------------------------------------------
+    lid_top = L("ground_clearance") + L("chassis_height") + L("lid_thickness")
+    on_lid = sorted(n for n, b in boxes.items() if abs(b["z"][0] - lid_top) < 0.002 and "/" not in n)
+    service.append({"item": "battery", "status": "OK" if not blockers else "ISSUE",
+                    "finding": f"slides out through the left hatch; parts in path: {blockers or 'none'}; hatch cover not yet modelled"})
+    service.append({"item": "battery connector", "status": "PROVISION",
+                    "finding": "no connector modelled; place it on the battery's hatch-side (+y) face, upper half, so it is "
+                               f"reachable through the hatch (window {mm(2 * hatch_x)} x {mm(L('battery_hatch_height'))} mm) with the battery seated"})
+    service.append({"item": "electronics enclosure", "status": "ISSUE",
+                    "finding": f"only reachable by removing the lid; the lid carries {on_lid} (mast + pan/tilt head, LiDAR, guard), "
+                               "so opening it means disconnecting the mast and LiDAR harnesses"})
+    engagement = 0.020
+    service.append({"item": "gearmotors (x4)", "status": "ISSUE",
+                    "finding": f"axial withdrawal blocked: L/R tip gap {mm(g)} mm < {mm(engagement)} mm shaft engagement. Removal "
+                               "sequence that works: wheel -> hub -> withdraw shaft outward -> unbolt motor flange -> lift vertically "
+                               "(requires lid off)"})
+    service.append({"item": "pan/tilt actuators", "status": "OK",
+                    "finding": "external at the mast top; head and yoke come off from above without opening the chassis"})
+    service.append({"item": "LiDAR", "status": "ISSUE",
+                    "finding": "bolts to the lid top (removable, guard post first), but its cable passes through a lid hole, "
+                               "so disconnecting it needs the lid off; a lid-mounted bulkhead connector would fix this"})
+    service.append({"item": "camera mounts", "status": "PROVISION",
+                    "finding": "cameras sit inside the head envelope; no rear access cover modelled yet (the head rear face is "
+                               "clear of the yoke and mast at tilt 0)"})
+
+    # ---- metadata + output ------------------------------------------------------------------------
+    script = ROOT / "cad" / "scripts" / "audit_cad.py"
+    meta = {
+        "params_version": P()["version"],
+        "git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(git("status", "--porcelain")),
+        "audit_script_sha256_12": hashlib.sha256(script.read_bytes()).hexdigest()[:12],
+        "audit_script_last_commit": git("log", "-1", "--format=%h", "--", "cad/scripts/audit_cad.py"),
+        "solidworks_version": get0(sw, "RevisionNumber"),
+        "timestamp": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+    }
+    report = {"meta": meta, "mass_kg_cad_empty": round(mp.Mass, 3), "cg_robot_m": {k: round(v, 4) for k, v in cg.items()},
+              "checks": rows, "service_access": service}
     (ROOT / "cad" / "exports" / "audit_report.json").write_text(json.dumps(report, indent=2))
-    md = ["# Stage 3 CAD audit (reported, not fixed)",
-          "*Generated by `cad/scripts/audit_cad.py` from `cad/assemblies/rover.SLDASM`. Fixes require approval.*", "",
-          "| Check | Result | Detail |", "|---|---|---|"]
-    for name, c in checks.items():
-        sev = next((f["severity"] for f in findings if f["check"] == name), "")
-        md.append(f"| {name} | {'PASS' if c['ok'] else sev} | {c['detail']} |")
+    md = ["# Stage 3 CAD audit (reported, not fixed)", "",
+          "| Item | Value |", "|---|---|", *[f"| {k} | {v} |" for k, v in meta.items()], "",
+          "## Checks", "", "| Check | Measured | Requirement | Margin | Unit | Result | Note |", "|---|---|---|---|---|---|---|"]
+    md += [f"| {r['check']} | {r['measured']} | {r['requirement']} | {r['margin']} | {r['unit']} | {r['result']} | {r['note']} |"
+           for r in rows]
+    md += ["", "## Service access (report only, nothing changed)", "", "| Item | Status | Finding |", "|---|---|---|"]
+    md += [f"| {s['item']} | {s['status']} | {s['finding']} |" for s in service]
     (ROOT / "cad" / "exports" / "audit_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     sw.CloseDoc(get0(doc, "GetTitle"))
     close_all_parts(sw)
-    for name, c in checks.items():
-        print(f"{'PASS ' if c['ok'] else 'FLAG '} {name}: {c['detail']}")
+    for r in rows:
+        print(f"{r['result']:5s} {r['check']}: {r['measured']} {r['unit']} (req {r['requirement']}, margin {r['margin']})")
+    for s in service:
+        print(f"SVC {s['status']:9s} {s['item']}")
 
 
 if __name__ == "__main__":

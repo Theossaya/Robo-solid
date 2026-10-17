@@ -1,0 +1,6 @@
+"lens_hood_length" = 15.000mm
+"lens_hood_wall" = 2.000mm
+"head_size_x" = 120.000mm
+"head_size_y" = 160.000mm
+"head_size_z" = 90.000mm
+"thermal_y_on_head" = -50.000mm

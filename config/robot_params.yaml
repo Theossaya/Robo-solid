@@ -60,6 +60,7 @@ drivetrain:
   driven_wheels: 4
   wheel_mass_reference: {diameter: 0.150, mass: 0.60}   # A: semi-pneumatic 150x60 mm wheel; scaled by (D/D_ref)^2
   hub_shaft_bearing_mass: 0.40
+  tyre_radial_stiffness: 40000.0     # N/m, A: semi-pneumatic 200x60 tyre, typical 20-80 N/mm (sensitivity run)
   gear_ratio: 25.0            # standard planetary; top speed 1.26 m/s at rated rpm
   gearbox_efficiency: 0.81    # two-stage planetary
   motor_efficiency: 0.85
@@ -165,6 +166,19 @@ packaging:
   mast_tube: {od: 0.050, wall: 0.002, base_flange_diameter: 0.110, base_flange_thickness: 0.006}
   pan_housing: {diameter: 0.090, height: 0.045}   # 45 mm keeps 14 mm static clearance under the head
   lidar_spacer: {diameter: 0.050}                 # puck lifting the lidar scan plane to sensors.lidar height
+  # --- Stage 3 closure additions (2026-10-17, approved list; all inside the existing envelope) ---
+  bumper_wall: 0.003                               # hollow ABS bumpers, open towards the chassis
+  rubber_strip: {height: 0.015, thickness: 0.006}  # impact strip along the bumper bottom edge
+  estop: {base_depth: 0.035, base_size: 0.060, mushroom_diameter: 0.040, mushroom_height: 0.022, y: -0.120, z_below_deck: 0.050}   # rear wall
+  status_light: {diameter: 0.064, height: 0.025, z_above_deck: 0.250}   # LED ring on the mast, 360 deg visible
+  handle: {length: 0.140, standoff: 0.028, bar_diameter: 0.012, z_below_deck: 0.045, rear_y: 0.060}   # lift handles on tub end walls
+  antenna: {z_above_deck: 0.430, radial_offset: 0.060, length: 0.120, diameter: 0.012}   # bracket on mast, above scan plane
+  charging_contacts: {width: 0.020, height: 0.015, protrusion: 0.006, y: 0.050, z_above_floor: 0.140}   # rear bumper face, docking
+  lidar_guard: {cap_diameter: 0.090, cap_thickness: 0.003, cap_gap: 0.008, post_diameter: 0.008, post_radius: 0.060}   # single post on the rear bearing (inside mast shadow)
+  lens_hood: {length: 0.015, wall: 0.002}
+  tyre_groove: {width: 0.005, depth: 0.003}        # two circumferential grooves (water shedding)
+  cable_gland: {diameter: 0.028, length: 0.020}    # M20 gland under the lid at the mast base
+  lid_corner_radius: 0.015
   tilt_yoke: {width: 0.190, thickness: 0.006, arm_height: 0.105}   # arms reach 20 mm above the tilt axis
 
 # --- Sensors (mounting relative to chassis-top centre unless stated) ----------
