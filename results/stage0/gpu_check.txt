@@ -1,0 +1,4 @@
+renderer: D3D12 (Intel(R) Iris(R) Xe Graphics)
+PASS  gpu_lidar (/lidar): 20 msgs in 8.815837863s
+PASS  thermal (/thermal_camera): 20 msgs in 5.465566906s
+PASS  rgb_camera (/camera): 20 msgs in 5.482330042s

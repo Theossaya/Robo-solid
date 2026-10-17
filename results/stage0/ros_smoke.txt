@@ -1,0 +1,23 @@
+date: 2026-10-17T09:35:57+01:00
+ROS_DISTRO=jazzy
+gz: 8.15.0
+renderer: llvmpipe (LLVM 20.1.2, 256 bits)
+PASS  pkg ros_gz_sim
+PASS  pkg ros_gz_bridge
+PASS  pkg gz_ros2_control
+PASS  pkg controller_manager
+PASS  pkg diff_drive_controller
+PASS  pkg nav2_bringup
+PASS  pkg nav2_simple_commander
+PASS  pkg slam_toolbox
+PASS  pkg robot_localization
+PASS  pkg xacro
+PASS  pkg opennav_docking
+PASS  pkg nav2_collision_monitor
+PASS  pkg nav2_route
+PASS  pkg foxglove_bridge
+PASS  pkg rosbridge_server
+PASS  talker/listener
+PASS  gz headless gpu_lidar
+PASS  ros_gz_bridge LaserScan
+summary: 18 passed, 0 failed

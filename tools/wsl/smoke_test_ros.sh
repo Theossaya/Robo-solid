@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Stage 0 smoke tests for ROS 2 Jazzy + Gazebo Harmonic in WSL2.
 # Usage: bash tools/wsl/smoke_test_ros.sh   (writes results/stage0/ros_smoke.txt)
-set -uo pipefail
-source /opt/ros/jazzy/setup.bash
+set -o pipefail
+source /opt/ros/jazzy/setup.bash   # not -u safe
+set -u
 REPO=/mnt/c/Users/Blue/Robo-solid
 OUT=$REPO/results/stage0
 mkdir -p "$OUT"
