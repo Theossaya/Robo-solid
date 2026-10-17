@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rover_localization</name>
+  <version>0.2.0</version>
+  <description>robot_localization EKF fusing wheel odometry and IMU</description>
+  <maintainer email="93135496+Theossaya@users.noreply.github.com">Eric Favour</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

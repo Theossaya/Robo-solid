@@ -1,0 +1,17 @@
+' GENERATED from config/robot_params.yaml by tools/gen_params.py - DO NOT EDIT
+"wheel_diameter" = 200.000mm
+"wheel_width" = 60.000mm
+"track_width" = 480.000mm
+"wheelbase" = 420.000mm
+"ground_clearance" = 70.000mm
+"chassis_length" = 600.000mm
+"chassis_width" = 380.000mm
+"chassis_height" = 200.000mm
+"bumper_length" = 40.000mm
+"mast_x" = -120.000mm
+"mast_height_above_deck" = 620.000mm
+"tilt_axis_above_pan" = 110.000mm
+"pan_min" = -170.0deg
+"pan_max" = 170.0deg
+"tilt_min" = -45.0deg
+"tilt_max" = 90.0deg

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rover_control</name>
+  <version>0.2.0</version>
+  <description>ros2_control configuration for the inspection rover (controllers.yaml is generated)</description>
+  <maintainer email="93135496+Theossaya@users.noreply.github.com">Eric Favour</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>diff_drive_controller</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>position_controllers</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

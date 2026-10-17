@@ -20,6 +20,7 @@ perception/models/*_openvino_model/
 perception/datasets/
 results/**/*.mcap
 results/**/*.db3
+results/**/*.log
 
 # Local tools
 tools/vendor/

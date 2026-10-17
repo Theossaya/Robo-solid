@@ -51,6 +51,7 @@ geometry:
   chassis_width: 0.380        # body between the wheels: 20 mm running gap each side
   chassis_height: 0.200
   bumper_length: 0.040        # each end
+  mast_x: -0.12                 # mast position behind chassis centre (keeps LiDAR front arc clear)
   mast_height_above_deck: 0.62  # deck top to pan axis
   tilt_axis_above_pan: 0.11     # pan axis to tilt/camera axis -> camera axis 1.00 m
 
@@ -138,3 +139,22 @@ cg_estimate:
 
 stability:
   max_braking_deceleration: 1.0   # m/s^2, emergency stop (A)
+
+# --- Sensors (mounting relative to chassis-top centre unless stated) ----------
+sensors:
+  lidar:  {x: 0.24, y: 0.0, z_above_deck: 0.05, samples: 720, fov_deg: 360, range_min: 0.12, range_max: 12.0, rate: 10, noise_std: 0.01}
+  imu:    {x: 0.0, y: 0.0, z_above_chassis_bottom: 0.05, rate: 100, gyro_noise_std: 0.0005, accel_noise_std: 0.01}
+  camera: {x_on_head: 0.06, width: 640, height: 480, hfov_deg: 70, rate: 10}
+  thermal: {x_on_head: 0.06, y_on_head: -0.05, width: 160, height: 120, hfov_deg: 57, rate: 9}
+  head_size: [0.12, 0.16, 0.09]   # pan/tilt head envelope (x, y, z)
+  mast_radius: 0.025
+
+# --- Simulation (Gazebo) parameters. Calibrated values are SIM-ONLY. ----------
+simulation:
+  controller_update_rate: 100
+  # wheel contact friction comes from environment.{longitudinal,lateral}_friction_coeff
+  wheel_separation_multiplier: 1.125  # SIM-calibrated 2026-10-17: w_gt/w_cmd = 0.889 at 0.5 rad/s (results/stage2/drive_test_baseline.json)
+  wheel_radius_multiplier: 1.0
+  max_angular_speed: 1.0          # rad/s, controller limit
+  max_angular_acceleration: 1.5   # rad/s^2
+  cmd_vel_timeout: 0.5
