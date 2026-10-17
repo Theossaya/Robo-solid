@@ -1,0 +1,42 @@
+{
+  "part": "rover_layout",
+  "sketches": [
+    "Sketch1",
+    "Sketch2"
+  ],
+  "bbox_mm_XYZ": [
+    620.0,
+    890.0,
+    480.0
+  ],
+  "equations": [
+    "\"D1@Sketch1\" = \"wheelbase\"",
+    "\"D2@Sketch1\" = \"track_width\"",
+    "\"D3@Sketch1\" = \"chassis_length\"",
+    "\"D4@Sketch1\" = \"chassis_width\"",
+    "\"D1@Sketch2\" = \"wheel_diameter\"",
+    "\"D2@Sketch2\" = \"wheelbase\" / 2",
+    "\"D3@Sketch2\" = \"wheel_radius\"",
+    "\"D4@Sketch2\" = \"wheel_diameter\"",
+    "\"D5@Sketch2\" = \"wheelbase\" / 2",
+    "\"D6@Sketch2\" = \"wheel_radius\"",
+    "\"D7@Sketch2\" = \"chassis_length\"",
+    "\"D8@Sketch2\" = \"chassis_height\"",
+    "\"D1@Sketch3\" = \"battery_envelope_x\"",
+    "\"D2@Sketch3\" = \"battery_envelope_y\"",
+    "\"D1@Boss-Extrude1\" = \"battery_envelope_z\"",
+    "\"D1@Sketch4\" = \"electronics_envelope_x\"",
+    "\"D2@Sketch4\" = \"electronics_envelope_y\"",
+    "\"D1@Boss-Extrude2\" = \"electronics_envelope_z\"",
+    "\"D1@Sketch5\" = \"mast_tube_od\"",
+    "\"D1@Boss-Extrude3\" = \"mast_height_above_deck\"",
+    "\"D1@Sketch6\" = \"lidar_envelope_diameter\"",
+    "\"D1@Boss-Extrude4\" = \"lidar_envelope_height\""
+  ],
+  "screenshots": [
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\layout_isometric.png",
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\layout_top.png",
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\layout_front.png",
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\layout_right.png"
+  ]
+}

@@ -1,0 +1,119 @@
+"""Stage 3b: chassis tub, lid, electronics tray, battery and electronics envelopes.
+
+Modelled top-down in robot coordinates (SolidWorks X fwd, Y up, Z = -robot y; origin on the floor
+under the wheelbase centre), so every part is inserted into the top assembly at the origin.
+Run: .venv\\Scripts\\python cad\\scripts\\build_chassis.py
+"""
+import json
+
+from swlib import L, P, Part, ROOT, connect, screenshot
+
+M = P()["masses_kg"]
+
+
+def tub(sw):
+    p = Part(sw, "chassis_tub")
+    cl, cw, ch, gc, t = L("chassis_length"), L("chassis_width"), L("chassis_height"), L("ground_clearance"), L("chassis_wall_thickness")
+    wb, r = L("wheelbase"), L("wheel_radius")
+    base = p.plane("Top Plane", gc, "ChassisUnderside")
+    p.block(base, 0, 0, cl, cw, ch, '"chassis_length"', '"chassis_width"', '"chassis_height"')
+    p.shell_open_top(t, (0.0, gc + ch, 0.0))
+    p.drive("D1@Shell1", '"chassis_wall_thickness"')
+
+    # Bearing-housing bores in both side walls at each axle
+    p.sketch_on("Front Plane")
+    for sx in (1, -1):
+        c = p.circle(sx * wb / 2, r, L("bearing_housing_boss_diameter") / 2)
+        p.dim_circle(c, (sx * wb / 2, r), L("bearing_housing_boss_diameter") / 2, '"bearing_housing_boss_diameter"')
+    p.close_sketch()
+    p.cut(two_sided=True)
+
+    # Battery hatch in the LEFT wall (robot +y = SolidWorks -Z): battery slides out sideways
+    hw = L("battery_envelope_x") + 2 * L("battery_hatch_clearance")
+    hh = L("battery_hatch_height")
+    p.sketch_on("Front Plane")
+    segs = p.rect(0, gc + t + hh / 2, hw, hh)
+    p.dim_rect(segs, '"battery_envelope_x" + 2 * "battery_hatch_clearance"', '"battery_hatch_height"')
+    p.close_sketch()
+    # NB: a Front-Plane cut with reverse=False goes towards -Z (robot left); verified by
+    # check_tub_hatch.py (left outer wall loses the hatch area).
+    p.cut(through_all=True, reverse=False)
+    p.material("5052-H32")
+    return p
+
+
+def lid(sw):
+    p = Part(sw, "chassis_lid")
+    cl, cw, ch, gc = L("chassis_length"), L("chassis_width"), L("chassis_height"), L("ground_clearance")
+    lip, lt = L("lid_lip"), L("lid_thickness")
+    deck = p.plane("Top Plane", gc + ch, "Deck")
+    p.block(deck, 0, 0, cl + 2 * lip, cw + 2 * lip, lt,
+            '"chassis_length" + 2 * "lid_lip"', '"chassis_width" + 2 * "lid_lip"', '"lid_thickness"')
+    # Cable pass-throughs: mast base and LiDAR
+    p.sketch_on(deck)
+    p.circle(L("mast_x"), 0, 0.015)
+    p.circle(0.24, 0, 0.010)
+    # M5 clearance holes into the tub wall flange line, 10 around the edge
+    hx, hy = cl / 2 - 0.012, cw / 2 - 0.012
+    for x in (-hx, -hx / 2, 0, hx / 2, hx):
+        for y in (-hy, hy):
+            p.circle(x, y, 0.00275)
+    p.close_sketch()
+    p.cut(two_sided=True)
+    p.material("5052-H32")
+    return p
+
+
+def tray(sw):
+    p = Part(sw, "electronics_tray")
+    gc, t = L("ground_clearance"), L("chassis_wall_thickness")
+    cw = L("chassis_width")
+    th = 0.003
+    top = gc + L("electronics_tray_height")
+    pl = p.plane("Top Plane", top - th, "TrayUnderside")
+    p.block(pl, 0, 0, L("electronics_envelope_x") + 0.04, cw - 2 * t - 0.004, th,
+            '"electronics_envelope_x" + 40mm', '"chassis_width" - 2 * "chassis_wall_thickness" - 4mm')
+    p.material("5052-H32")
+    return p
+
+
+def battery(sw):
+    p = Part(sw, "battery_pack")
+    gc, t = L("ground_clearance"), L("chassis_wall_thickness")
+    pl = p.plane("Top Plane", gc + t, "ChassisFloor")
+    p.block(pl, 0, 0, L("battery_envelope_x"), L("battery_envelope_y"), L("battery_envelope_z"),
+            '"battery_envelope_x"', '"battery_envelope_y"', '"battery_envelope_z"')
+    p.envelope_mass(M["battery_pack"])
+    return p
+
+
+def electronics(sw):
+    p = Part(sw, "electronics_box")
+    gc = L("ground_clearance")
+    pl = p.plane("Top Plane", gc + L("electronics_tray_height"), "TrayTop")
+    p.block(pl, 0, 0, L("electronics_envelope_x"), L("electronics_envelope_y"), L("electronics_envelope_z"),
+            '"electronics_envelope_x"', '"electronics_envelope_y"', '"electronics_envelope_z"')
+    p.envelope_mass(M["electronics"])
+    return p
+
+
+def main(only=None):
+    sw = connect()
+    out = ROOT / "cad" / "exports" / "chassis_report.json"
+    report = json.loads(out.read_text()) if out.exists() else {}
+    for build in (tub, lid, tray, battery, electronics):
+        if only and build.__name__ not in only:
+            continue
+        p = build(sw)
+        p.rebuild()
+        if build is tub:
+            report["screenshots_tub"] = screenshot(p.doc, "chassis_tub", ("*Isometric", "*Left"))
+        mp = p.save()
+        report[p.name] = {"mass_kg": round(mp["mass_kg"], 3), "driven_dims": len(p.links)}
+        print(p.name, report[p.name])
+    out.write_text(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+    main(sys.argv[1:] or None)

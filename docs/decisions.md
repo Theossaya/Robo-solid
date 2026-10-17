@@ -65,3 +65,18 @@ Extra checks:
 - Real-time factor on this machine: about 0.45 without cameras and 0.25 with RGB camera rendering. Use `cameras:=false` for drive and navigation work.
 
 **Gate: PASSED** (automated tests).
+
+## Stage 3 (2026-10-17): SolidWorks CAD, pending review
+
+| # | Date | Decision | Reason | Alternatives |
+|---|---|---|---|---|
+| D-017 | 2026-10-17 | CAD is script-built (pywin32) from `cad_params.json`; each part links `equations.txt`, and key sketch/feature dimensions are equation-driven (`"D1@Sketch1" = "chassis_length"`) | Reproducible and diff-able; one source of truth. Positions are set by the scripts from the same values | Hand-modelled CAD; MCP-only |
+| D-018 | 2026-10-17 | Top-down modelling in robot coordinates; drive module is one subassembly placed ×4 (right side rotated 180°) | Parts drop in at the origin with no mates to manage; module reuse | Bottom-up mates |
+| D-019 | 2026-10-17 | Battery turned 90° and removed sideways through a left-wall hatch between the wheels | Rear removal is blocked by the rear gearmotors | Top removal (needs lid and tray off) |
+| D-020 | 2026-10-17 | IMU on the electronics tray at y = +135 mm; pan housing 45 mm tall | Packaging clashes with the electronics box and head found before build | — |
+| D-021 | 2026-10-17 | Envelope parts carry budget masses through a per-part document density | The mass-override API isn't settable from pywin32; custom material libraries need a global settings change | Mass override; .sldmat library |
+
+**Audit (`cad/exports/audit_report.md`): 13 checks, 11 PASS, 2 ISSUES, reported but not fixed:**
+1. Gearmotor vs chassis floor: 581 mm³ each, all four modules (Ø56 motor on a 100 mm axle that is 30 mm above the chassis underside).
+2. Pan/tilt sweep: the head hits the yoke base plate and pan housing at |tilt| ≥ 30° (tilt axis 59 mm above the base plate; head half-diagonal 75 mm).
+Passes: envelope 720 × 540 mm, clearance 70 mm, wheel positions and contact, L/R motor gap 10 mm, mass 40.3/45.7 kg, CG y −0.7 mm, LiDAR blind sector 8° (mast, rear), battery path clear.

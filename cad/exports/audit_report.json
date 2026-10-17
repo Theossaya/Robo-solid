@@ -1,0 +1,78 @@
+{
+  "mass_kg_cad_empty": 29.294,
+  "cg_robot_m": {
+    "x": -0.0134,
+    "y": -0.0007,
+    "z": 0.2304
+  },
+  "checks": {
+    "envelope_length": {
+      "ok": true,
+      "detail": "720 mm (limit 800)"
+    },
+    "envelope_width": {
+      "ok": true,
+      "detail": "540 mm (limit 600)"
+    },
+    "ground_clearance": {
+      "ok": true,
+      "detail": "lowest chassis-mounted part chassis_tub-1 at 70.0 mm (min 60)"
+    },
+    "gearmotor_ground_clearance": {
+      "ok": true,
+      "detail": "gearmotor underside 72.0 mm above floor"
+    },
+    "wheel_positions": {
+      "ok": true,
+      "detail": "centres (x,y) [(-0.21, -0.24), (-0.21, 0.24), (0.21, -0.24), (0.21, 0.24)]"
+    },
+    "wheels_on_floor": {
+      "ok": true,
+      "detail": "wheel bottoms [0.0, 0.0, 0.0, 0.0] mm"
+    },
+    "static_interference": {
+      "ok": false,
+      "detail": "chassis_tub-1 x drive_module-4/gearmotor-1: 581 mm3; chassis_tub-1 x drive_module-3/gearmotor-1: 581 mm3; chassis_tub-1 x drive_module-1/gearmotor-1: 581 mm3; chassis_tub-1 x drive_module-2/gearmotor-1: 581 mm3"
+    },
+    "gearmotor_tip_gap": {
+      "ok": true,
+      "detail": "L/R motor tip gaps [10.0, 10.0] mm (want >= 8)"
+    },
+    "mass_within_budget": {
+      "ok": true,
+      "detail": "CAD empty 29.29 kg + spare payload 11.0 kg = 40.29 kg vs budget 45.70 kg"
+    },
+    "cg_lateral_offset": {
+      "ok": true,
+      "detail": "CG y = -0.7 mm"
+    },
+    "cg_longitudinal_offset": {
+      "ok": true,
+      "detail": "CG x = -13.4 mm (empty robot)"
+    },
+    "lidar_occlusion": {
+      "ok": true,
+      "detail": "scan plane z=320 mm; occluders (name, bearing deg, width deg): [('mast_tube-1', 180.0, 8.0)]; total 8.0 deg"
+    },
+    "battery_removal_path": {
+      "ok": true,
+      "detail": "battery fits hatch: True; components in the slide-out path: none"
+    },
+    "pan_tilt_sweep": {
+      "ok": false,
+      "detail": "18 poses checked; colliding poses: pan 0 tilt -45: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan 0 tilt -30: [(['tilt_yoke-1', 'sensor_head-1'], 15449), (['pan_housing-1', 'sensor_head-1'], 1282)]; pan 0 tilt 30: [(['tilt_yoke-1', 'sensor_head-1'], 15449), (['pan_housing-1', 'sensor_head-1'], 1282)]; pan 0 tilt 45: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan 0 tilt 60: [(['tilt_yoke-1', 'sensor_head-1'], 27628), (['pan_housing-1', 'sensor_head-1'], 9187)]; pan 0 tilt 75: [(['tilt_yoke-1', 'sensor_head-1'], 29193), (['pan_housing-1', 'sensor_head-1'], 3271)]; pan 0 tilt 90: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]; pan -170.0 tilt -45.0: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan -170.0 tilt 90.0: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]; pan -90 tilt -45.0: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan -90 tilt 90.0: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]; pan 90 tilt -45.0: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan 90 tilt 90.0: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]; pan 170.0 tilt -45.0: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan 170.0 tilt 90.0: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]"
+    }
+  },
+  "findings": [
+    {
+      "check": "static_interference",
+      "severity": "ISSUE",
+      "detail": "chassis_tub-1 x drive_module-4/gearmotor-1: 581 mm3; chassis_tub-1 x drive_module-3/gearmotor-1: 581 mm3; chassis_tub-1 x drive_module-1/gearmotor-1: 581 mm3; chassis_tub-1 x drive_module-2/gearmotor-1: 581 mm3"
+    },
+    {
+      "check": "pan_tilt_sweep",
+      "severity": "ISSUE",
+      "detail": "18 poses checked; colliding poses: pan 0 tilt -45: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan 0 tilt -30: [(['tilt_yoke-1', 'sensor_head-1'], 15449), (['pan_housing-1', 'sensor_head-1'], 1282)]; pan 0 tilt 30: [(['tilt_yoke-1', 'sensor_head-1'], 15449), (['pan_housing-1', 'sensor_head-1'], 1282)]; pan 0 tilt 45: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan 0 tilt 60: [(['tilt_yoke-1', 'sensor_head-1'], 27628), (['pan_housing-1', 'sensor_head-1'], 9187)]; pan 0 tilt 75: [(['tilt_yoke-1', 'sensor_head-1'], 29193), (['pan_housing-1', 'sensor_head-1'], 3271)]; pan 0 tilt 90: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]; pan -170.0 tilt -45.0: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan -170.0 tilt 90.0: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]; pan -90 tilt -45.0: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan -90 tilt 90.0: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]; pan 90 tilt -45.0: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan 90 tilt 90.0: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]; pan 170.0 tilt -45.0: [(['tilt_yoke-1', 'sensor_head-1'], 23513), (['pan_housing-1', 'sensor_head-1'], 7448)]; pan 170.0 tilt 90.0: [(['tilt_yoke-1', 'sensor_head-1'], 11200)]"
+    }
+  ]
+}

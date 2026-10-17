@@ -21,6 +21,7 @@ HEADER = "GENERATED from config/robot_params.yaml by tools/gen_params.py - DO NO
 OUT_XACRO = ROOT / "ros2_ws/src/rover_description/urdf/generated_params.xacro"
 OUT_CONTROLLERS = ROOT / "ros2_ws/src/rover_control/config/controllers.yaml"
 OUT_EQUATIONS = ROOT / "cad/params/equations.txt"
+OUT_CAD_JSON = ROOT / "cad/params/cad_params.json"
 
 # Mass items carried by links other than the chassis (fractions of each item).
 LINK_SHARES = {
@@ -171,22 +172,76 @@ pan_tilt_controller:
 """
 
 
-def equations(p: dict) -> str:
-    """SolidWorks external equations file: "name" = value (mm / deg)."""
+def flat_lengths(p: dict) -> dict:
+    """Geometry + packaging + sensor envelopes flattened to {name: metres} (lists -> _x/_y/_z)."""
+    out = {}
+
+    def add(prefix, v):
+        if isinstance(v, bool) or isinstance(v, str):
+            return
+        if isinstance(v, (int, float)):
+            out[prefix] = float(v)
+        elif isinstance(v, list) and len(v) == 3:
+            for axis, x in zip("xyz", v):
+                add(f"{prefix}_{axis}", x)
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                add(f"{prefix}_{k}", x)
+
+    for k, v in p["geometry"].items():
+        add(k, v)
+    for k, v in p["packaging"].items():
+        add(k, v)
+    add("head_size", p["sensors"]["head_size"])
+    s = p["sensors"]
+    add("lidar_x", s["lidar"]["x"]); add("lidar_z_above_deck", s["lidar"]["z_above_deck"])
+    add("imu_x", s["imu"]["x"]); add("imu_y", s["imu"]["y"])
+    add("imu_z_above_chassis_bottom", s["imu"]["z_above_chassis_bottom"])
+    add("camera_x_on_head", s["camera"]["x_on_head"])
+    add("thermal_x_on_head", s["thermal"]["x_on_head"]); add("thermal_y_on_head", s["thermal"]["y_on_head"])
     g = p["geometry"]
-    mm = {k: v * 1000 for k, v in g.items() if isinstance(v, (int, float))}
-    lines = [f"' {HEADER}"]
-    lines += [f'"{k}" = {v:.3f}mm' for k, v in mm.items()]
+    out["wheel_radius"] = g["wheel_diameter"] / 2
+    out["wheel_running_gap"] = (g["track_width"] - g["wheel_width"] - g["chassis_width"]) / 2
+    out["deck_height"] = g["ground_clearance"] + g["chassis_height"]
+    return out
+
+
+def equations(p: dict) -> str:
+    """SolidWorks external equations file: "name" = value (mm / deg). Global variables only."""
+    lines = [f'"{k}" = {v * 1000:.3f}mm' for k, v in flat_lengths(p).items()]
     pan = val(p["requirements"], "pan_range_deg")
     tilt = val(p["requirements"], "tilt_range_deg")
     lines += [f'"pan_min" = {pan[0]}deg', f'"pan_max" = {pan[1]}deg',
               f'"tilt_min" = {tilt[0]}deg', f'"tilt_max" = {tilt[1]}deg']
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n"   # no comment line: SolidWorks external files are bare equations
+
+
+def cad_params_json(p: dict) -> str:
+    """Same values in metres for the CAD build scripts (cad/scripts read this, never the YAML)."""
+    import json
+    d, mb = p["drivetrain"], p["mass_budget"]
+    # Physical (un-margined) masses for envelope parts; growth margin is a budget allowance, not hardware.
+    masses = {
+        "battery_pack": mass.battery_mass(p),
+        "gearmotor": d["motor"]["mass"],
+        "wheel": mass.wheel_mass(p),          # semi-pneumatic tyre + rim (envelope)
+        "electronics": mb["items"]["electronics"],
+        "lidar": 0.20, "imu": 0.02, "ultrasonic": 0.01,           # A: typical datasheet class
+        "pan_tilt_drive": 1.5,                                    # A: pan + tilt servos, slew bearing, slip-free cable wrap
+        "cameras_and_light": mb["payload_allocation"]["cameras_and_light"],
+        "payload_ballast": mb["payload_allocation"]["spare_capacity"],
+    }
+    return json.dumps({"_header": HEADER, "version": p["meta"]["version"],
+                       "lengths_m": flat_lengths(p), "masses_kg": masses,
+                       "budget_total_kg": mass.total(p),
+                       "pan_range_deg": val(p["requirements"], "pan_range_deg"),
+                       "tilt_range_deg": val(p["requirements"], "tilt_range_deg")}, indent=2) + "\n"
 
 
 def main() -> int:
     p = load()
-    outputs = {OUT_XACRO: xacro(p), OUT_CONTROLLERS: controllers(p), OUT_EQUATIONS: equations(p)}
+    outputs = {OUT_XACRO: xacro(p), OUT_CONTROLLERS: controllers(p), OUT_EQUATIONS: equations(p),
+               OUT_CAD_JSON: cad_params_json(p)}
     check = "--check" in sys.argv
     stale = []
     for path, text in outputs.items():
