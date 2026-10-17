@@ -4,9 +4,12 @@ Simulated inspection rover for industrial (oil & gas) facilities. The full plan 
 
 ## Environment
 - **Windows side:** SolidWorks 2026 (Premium, incl. Simulation/Motion), Python 3.12, venv at `.venv/` (pywin32). CAD scripts live in `cad/scripts/` and run with `.venv\Scripts\python`.
-- **Linux side:** WSL2 distro `Ubuntu-24.04`, ROS 2 Jazzy + Gazebo Harmonic. Run ROS commands with:
-  `wsl -d Ubuntu-24.04 -- bash -lc "source /opt/ros/jazzy/setup.bash && <cmd>"`
-  From WSL, the repo is at `/mnt/c/Users/Blue/Robo-solid`. Build the ROS workspace in `~/rover_ws` (a symlink to `ros2_ws/src`), not on `/mnt/c`, because colcon is slow there.
+- **Linux side:** WSL2 distro `Ubuntu-24.04`, ROS 2 Jazzy + Gazebo Harmonic. `~/.bashrc` is skipped in non-interactive shells, so always source `tools/wsl/env.sh` (ROS, workspace, `GALLIUM_DRIVER=d3d12` for the Iris Xe GPU):
+  `wsl -d Ubuntu-24.04 -- bash -c "source /mnt/c/Users/Blue/Robo-solid/tools/wsl/env.sh && <cmd>"`
+  From Git Bash, prefix with `MSYS_NO_PATHCONV=1` so `/mnt/c/...` paths aren't rewritten. Put multi-step WSL work in a script under `tools/wsl/` rather than inline (PowerShell mangles nested quoting).
+  From WSL, the repo is at `/mnt/c/Users/Blue/Robo-solid`. The ROS workspace is `~/rover_ws` (its `src` symlinks to `ros2_ws/src`). Build with `tools/wsl/build.sh`; colcon is slow on `/mnt/c`.
+- **Key commands:** `python tools/gen_params.py` (regenerate from YAML), `python -m calculations.run_all` (sizing report), `tools/wsl/stage2_suite.sh` (drive tests), `ros2 launch rover_bringup sim.launch.py [gui:=true rviz:=true cameras:=false]`.
+- **Simulation speed:** about 0.45× real time headless without cameras, 0.25× with cameras. Tests run on sim time, so results are valid, just slower.
 - **Machine limits:** 16 GB RAM and an Intel Iris Xe iGPU. Don't run heavy SolidWorks work and Gazebo at the same time. Keep Gazebo worlds lightweight.
 
 ## Rules

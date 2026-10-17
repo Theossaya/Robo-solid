@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rover_bringup</name>
+  <version>0.2.0</version>
+  <description>Top-level launch files and drive tests for the inspection rover</description>
+  <maintainer email="93135496+Theossaya@users.noreply.github.com">Eric Favour</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>rover_description</exec_depend>
+  <exec_depend>rover_control</exec_depend>
+  <exec_depend>rover_gazebo</exec_depend>
+  <exec_depend>rover_localization</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

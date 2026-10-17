@@ -1,0 +1,46 @@
+# GENERATED from config/robot_params.yaml by tools/gen_params.py - DO NOT EDIT
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+    pan_tilt_controller:
+      type: position_controllers/JointGroupPositionController
+
+diff_drive_controller:
+  ros__parameters:
+    use_sim_time: true
+    left_wheel_names: [left_front_wheel_joint, left_rear_wheel_joint]
+    right_wheel_names: [right_front_wheel_joint, right_rear_wheel_joint]
+    wheel_separation: 0.48
+    wheel_radius: 0.1
+    wheel_separation_multiplier: 1.125
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
+    publish_rate: 50.0
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    enable_odom_tf: false          # robot_localization EKF owns odom -> base_footprint
+    open_loop: false
+    # Velocity-based odometry: in gz_ros2_control the position-difference twist read ~2.4 % high
+    # (results/stage2/ekf_diag notes in docs/decisions.md D-014), which biased the EKF.
+    position_feedback: false
+    cmd_vel_timeout: 0.5
+    pose_covariance_diagonal: [0.001, 0.001, 1000000.0, 1000000.0, 1000000.0, 0.03]
+    twist_covariance_diagonal: [0.002, 0.002, 1000000.0, 1000000.0, 1000000.0, 0.03]
+    linear.x.max_velocity: 1.0
+    linear.x.min_velocity: -1.0
+    linear.x.max_acceleration: 0.5
+    linear.x.max_deceleration: -1.0
+    angular.z.max_velocity: 1.0
+    angular.z.min_velocity: -1.0
+    angular.z.max_acceleration: 1.5
+    angular.z.max_deceleration: -1.5
+
+pan_tilt_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints: [pan_joint, tilt_joint]

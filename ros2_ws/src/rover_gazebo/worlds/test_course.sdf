@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!-- Stage 2 drive-test course: open flat area at the origin, a 10 deg ramp at y = +5,
+     and a +/-10 mm uneven patch at y = -4 (checks wheel unloading, decision D-010). -->
+<sdf version="1.9">
+  <world name="test_course">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.4 0.2 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 10 deg ramp rising toward +x. Box 4 x 1.6 x 0.2 m, top surface meets the floor at x = 0.5. -->
+    <model name="ramp_10deg">
+      <static>true</static>
+      <pose>2.0 5.0 0.162 0 -0.17453 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>4 1.6 0.2</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>4 1.6 0.2</size></box></geometry>
+          <material><ambient>0.3 0.4 0.6 1</ambient><diffuse>0.3 0.4 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Uneven patch: checkerboard of 0.3 m tiles, alternating 0 / 10 mm high. -->
+    <model name="uneven_patch">
+      <static>true</static>
+      <pose>0 -4 0 0 0 0</pose>
+      <link name="link">
+        <collision name="t1"><pose>-0.45 -0.45 0.005 0 0 0</pose><geometry><box><size>0.3 0.3 0.01</size></box></geometry></collision>
+        <collision name="t2"><pose>0.15 -0.45 0.005 0 0 0</pose><geometry><box><size>0.3 0.3 0.01</size></box></geometry></collision>
+        <collision name="t3"><pose>-0.15 -0.15 0.005 0 0 0</pose><geometry><box><size>0.3 0.3 0.01</size></box></geometry></collision>
+        <collision name="t4"><pose>0.45 -0.15 0.005 0 0 0</pose><geometry><box><size>0.3 0.3 0.01</size></box></geometry></collision>
+        <collision name="t5"><pose>-0.45 0.15 0.005 0 0 0</pose><geometry><box><size>0.3 0.3 0.01</size></box></geometry></collision>
+        <collision name="t6"><pose>0.15 0.15 0.005 0 0 0</pose><geometry><box><size>0.3 0.3 0.01</size></box></geometry></collision>
+        <collision name="t7"><pose>-0.15 0.45 0.005 0 0 0</pose><geometry><box><size>0.3 0.3 0.01</size></box></geometry></collision>
+        <collision name="t8"><pose>0.45 0.45 0.005 0 0 0</pose><geometry><box><size>0.3 0.3 0.01</size></box></geometry></collision>
+        <visual name="v"><pose>0 0 0.005 0 0 0</pose><geometry><box><size>1.2 1.2 0.01</size></box></geometry>
+          <material><ambient>0.6 0.45 0.3 1</ambient><diffuse>0.6 0.45 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

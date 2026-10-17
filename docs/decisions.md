@@ -15,6 +15,10 @@
 | D-010 | 2026-10-17 | **Approved by user.** Baseline: rigid 4WD skid-steer + semi-pneumatic tyres, with provision for elastomer drive-module mounts | Trade: A 4.00 vs C 3.95, A wins 12/14 sensitivity variants. Wheel unloading to be checked in Stage 2 | Passive compliance from the start; rocker-bogie (2.45) |
 | D-011 | 2026-10-17 | Pan range ±170° with cable wrap | ±180° needs a slip ring (cost, noise on camera signals) | Slip ring |
 | D-012 | 2026-10-17 | Point turns only on level floors; arc turns (R ≥ 1 m) on slopes | Rough check: turn 52 N + slope 23 N ≈ 75 N per wheel vs ≈ 77 N traction available on average on 10°, before uphill wheels unload, so no usable margin | Size for pivot-on-slope (much larger motors) |
+| D-013 | 2026-10-17 | SIM `wheel_separation_multiplier` = 1.125 (effective track 0.540 m) | Measured w_gt/w_cmd = 0.889 at 0.5 rad/s point turn (skid-steer scrub). After calibration the ratio is 1.000. **Sim-only**; a real robot must be recalibrated on its own floor | Leave at 1.0 and rely on IMU yaw only |
+| D-014 | 2026-10-17 | diff_drive odometry from wheel velocity states (`position_feedback: false`) | With position feedback, the reported twist was about 2.4% high (0.4095 vs 0.4000 m/s) while pose stayed exact; the EKF fused the bias (+2.7% distance). Velocity feedback: EKF within 0.1% of ground truth. Lag (1–4 ms) and /clock were ruled out (`tools/wsl/ekf_diag.*`, `clock_check.sh`) | Fuse wheel pose instead of twist; tune covariances |
+| D-015 | 2026-10-17 | EKF fuses wheel vx/vy + gyro yaw rate only (no absolute IMU heading) | Skid-steer wheel yaw is wrong by about 12% uncalibrated; a real low-cost IMU has no drift-free heading, so using sim's perfect orientation would hide drift | Fuse IMU orientation |
+| D-016 | 2026-10-17 | D-010 confirmed: rigid chassis is adequate, so elastomer mounts are not needed for odometry | Uneven ±10 mm patch: distance +0.06%, yaw drift 0.07°, lateral 4 mm (results/stage2/drive_test_uneven.json). Caveat: rigid-body sim with ideal velocity joints | Switch to Option C mounts |
 
 ## Stage 0 environment log (2026-10-17)
 
@@ -37,3 +41,27 @@
 
 ## Stage 1 gate
 **PASSED 2026-10-17**: requirements, sizing and architecture (Option A) approved by the user. Baseline frozen as robot_params.yaml v1.0.0.
+
+## Stage 2 log (2026-10-17): box-model robot in simulation
+
+Evidence: `results/stage2/drive_test_{calibrated,calibrated_cameras,uneven,ramp10}.json` (final), `drive_test_baseline.json` (pre-calibration). URDF tests: `colcon test --packages-select rover_description` → 6/6.
+
+| Gate check | Target | Result (cameras off / on) |
+|---|---|---|
+| Drive until EKF says 2 m | ground truth within 5 % | **+0.30 % / +0.28 %** |
+| Turn until EKF says 90° | ground truth within 5° | **+0.30° / +0.45°** |
+| cmd_vel timeout stop | < 2 s | **0.86 s** (coasts 0.27 m from 0.4 m/s) |
+| TF tree | clean, sensors at design positions | LiDAR 0.320 m, camera axis 1.000 m above floor |
+| URDF consistency | geometry/mass/limits = YAML | 6/6 tests pass |
+
+Extra checks:
+- **Uneven ±10 mm patch:** +0.06 % distance, 0.07° yaw drift, so a rigid chassis is fine (D-016).
+- **10° ramp:** climbs (z gain 0.347 m over 2.5 m); −0.98 % horizontal distance, as expected because 2D odometry counts along-slope distance.
+- **Arc v=0.4, w=0.3:** EKF vs ground truth −0.044 m over 2.1 m and 0.01° yaw. Some residual arc slip; Nav2/SLAM will correct it in Stage 5.
+
+**Known simulation limitations (do not claim as physical performance):**
+- Wheel joints are velocity-commanded, so motor torque limits aren't modelled. The ramp and turn tests check traction and kinematics, not motor sizing (motor sizing is covered by Stage 1 calculations).
+- Rigid wheels and floor: no tyre deflection. The calibrated separation multiplier is valid for the sim only.
+- Real-time factor on this machine: about 0.45 without cameras and 0.25 with RGB camera rendering. Use `cameras:=false` for drive and navigation work.
+
+**Gate: PASSED** (automated tests).
