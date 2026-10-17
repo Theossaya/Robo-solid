@@ -1,0 +1,29 @@
+{
+  "label": "ramp10",
+  "terrain": {
+    "gt": {
+      "dist": 2.4734829831072225,
+      "dyaw_deg": 0.0028895687567183906
+    },
+    "ekf": {
+      "dist": 2.5046955118718683,
+      "dyaw_deg": 0.017396788048509075
+    },
+    "wheel": {
+      "dist": 2.5054494067477067,
+      "dyaw_deg": 8.705250463323456e-09
+    },
+    "target_m": 2.5,
+    "gt_error_pct": -1.060680675711101,
+    "pass": true,
+    "gt_max_abs_roll_deg": 0.0003827154599833499,
+    "gt_max_abs_pitch_deg": 10.040049209174729,
+    "gt_horizontal_along_m": 2.473482980768761,
+    "gt_lateral_drift_m": -0.00010755598083900253,
+    "gt_yaw_drift_deg": 0.0028895687567183906,
+    "gt_z_gain_m": 0.3470239449824018,
+    "wheel_vs_gt_dist_err_pct": 1.2923648094124964
+  },
+  "gate_pass": true,
+  "rtf_estimate": 0.41973057398429947
+}

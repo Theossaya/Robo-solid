@@ -1,0 +1,29 @@
+{
+  "label": "uneven",
+  "terrain": {
+    "gt": {
+      "dist": 2.501354489169925,
+      "dyaw_deg": 0.0368291412211245
+    },
+    "ekf": {
+      "dist": 2.5053603890226928,
+      "dyaw_deg": -0.04074371911156565
+    },
+    "wheel": {
+      "dist": 2.506038360666928,
+      "dyaw_deg": 1.8217520962806754e-08
+    },
+    "target_m": 2.5,
+    "gt_error_pct": 0.054179566797003524,
+    "pass": true,
+    "gt_max_abs_roll_deg": 1.2133042146506898,
+    "gt_max_abs_pitch_deg": 1.454008963046401,
+    "gt_horizontal_along_m": 2.5013533380885073,
+    "gt_lateral_drift_m": 0.0023996924842513145,
+    "gt_yaw_drift_deg": 0.0368291412211245,
+    "gt_z_gain_m": -2.0039620702460567e-07,
+    "wheel_vs_gt_dist_err_pct": 0.1872534067955056
+  },
+  "gate_pass": true,
+  "rtf_estimate": 0.3691742554654173
+}

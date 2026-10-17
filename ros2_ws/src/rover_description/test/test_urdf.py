@@ -1,4 +1,5 @@
 """URDF consistency tests: xacro expands, check_urdf passes, and the model matches robot_params.yaml."""
+import json
 import math
 import os
 import subprocess
@@ -57,11 +58,20 @@ def test_wheel_geometry_matches_params(tree):
             assert base_z + z == pytest.approx(radius, abs=1e-6)
 
 
-def test_total_mass_matches_budget(tree):
+def test_total_mass_is_cad_mass(tree):
+    """Stage 4: URDF inertials come from the CAD export (empty robot, no payload ballast)."""
     total = sum(float(m.get("value")) for m in tree.iter("mass"))
-    # Expected design mass from the Stage 1 report
-    report = yaml.safe_load((REPO / "calculations" / "results" / "stage1_results.json").read_text())
-    assert total == pytest.approx(report["mass_total_kg"], rel=1e-3)
+    cad = json.loads((REPO / "cad" / "exports" / "urdf_links.json").read_text())
+    assert total == pytest.approx(cad["total_mass"], rel=1e-5)
+
+
+def test_loaded_mass_within_budget():
+    """payload:=true (Stage 1 spare payload) must not exceed the Stage 1 design mass budget."""
+    xml = subprocess.run(["xacro", str(PKG / "urdf" / "rover.urdf.xacro"), "controllers_file:=/dev/null", "payload:=true"],
+                         check=True, capture_output=True, text=True).stdout
+    total = sum(float(m.get("value")) for m in ET.fromstring(xml).iter("mass"))
+    budget = json.loads((REPO / "calculations" / "results" / "stage1_results.json").read_text())["mass_total_kg"]
+    assert total <= budget, f"loaded URDF {total:.2f} kg > budget {budget:.2f} kg"
 
 
 def test_pan_tilt_limits_match_requirements(tree):

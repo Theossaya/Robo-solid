@@ -19,6 +19,8 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
+import pythoncom
+from win32com.client import VARIANT
 
 from swlib import ASSEMBLIES, L, P, ROOT, close_all_parts, connect, get0, open_doc, set_pref
 
@@ -114,7 +116,12 @@ def main():
         path = get0(mdoc, "GetPathName")
         if path not in stl_cache:
             stl = tmp / f"{Path(path).stem}.STL"
-            mdoc.SaveAs3(str(stl), 0, 1)
+            # STL export only works from the active document
+            err = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
+            sw.ActivateDoc3(get0(mdoc, "GetTitle"), False, 0, err)
+            rc = mdoc.SaveAs3(str(stl), 0, 1)
+            if rc != 0 or not stl.exists():
+                raise RuntimeError(f"STL export failed for {path} (code {rc})")
             stl_cache[path] = read_stl(stl)
         tris = stl_cache[path]
         t = np.array(list(comp.Transform2.ArrayData))
@@ -192,6 +199,7 @@ def main():
                            "parts": e["parts"]}
         total += e["mass"]
     amp = get0(asm.Extension, "CreateMassProperty")
+    amp_mass = amp.Mass
     if abs(total - amp.Mass) > 1e-6 * max(1.0, amp.Mass):
         problems.append(f"sum of link masses {total:.4f} != assembly mass {amp.Mass:.4f}")
     data = {"meta": {"params_version": P()["version"], "solidworks_version": get0(sw, "RevisionNumber"),
@@ -207,7 +215,7 @@ def main():
     close_all_parts(sw)
     for n, l in out_links.items():
         print(f"{n:20s} m={l['mass']:7.3f} kg com={np.round(l['com'], 4)} tris={l['triangles']}")
-    print(f"total {total:.3f} kg (assembly {amp.Mass:.3f}); offdiag sign {sign} (err {errs[sign]:.2e}, other "
+    print(f"total {total:.3f} kg (assembly {amp_mass:.3f}); offdiag sign {sign} (err {errs[sign]:.2e}, other "
           f"{errs[-sign]:.2e}); diag rel err vs mesh {diag_err:.3%}; problems: {problems or 'none'}")
 
 

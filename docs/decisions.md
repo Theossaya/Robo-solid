@@ -139,3 +139,23 @@ Incident: SolidWorks went down mid-rebuild (Windows RADAR_PRE_LEAK event for SLD
 
 ## Stage 3 gate
 **PASSED 2026-10-17**: CAD approved by the user (params v1.3.0; evidence `docs/stage3_gate.md`, audit 25/25 PASS on clean commit b6b16c2). Carried forward: lid ligament at its 25 mm minimum (Stage 8 FEA), cross-axle operating limit, hatch-cover bottom seal, URDF inertials (Stage 4).
+
+**Erratum (2026-10-17):** `docs/stage3_gate.md` quoted the empty-robot CG as x −20.6 / z 238 mm. Those numbers came from the incomplete rebuild run (before the A1 access panel was built). The committed audit evidence (88b6b1c, clean commit b6b16c2) shows x −18.2, y +0.1, z 238.9 mm. All checks were PASS either way; the gate pack is corrected and marked.
+
+## Stage 4: CAD into the robot model (2026-10-17)
+
+| # | Date | Decision | Reason | Alternatives |
+|---|---|---|---|---|
+| D-039 | 2026-10-17 | URDF link inertials (mass, COM, full tensor) and visual meshes come from the CAD (`export_urdf_links.py` → `urdf_links.json` + `meshes/*.stl`); collisions stay primitives | One traceable source for the simulated dynamics; primitives keep Gazebo fast on the iGPU. Links: base (all chassis-fixed parts incl. fixed drive parts), 4 wheels (wheel + hub + shaft), mast (tube, fixed pan stage, light, antenna), pan (rotor, yoke, harness), head | Keep budget estimates; mesh collisions (slow) |
+| D-040 | 2026-10-17 | SolidWorks products of inertia are +∫xy dm, so the off-diagonal terms are negated for URDF (tensor convention). Verified every export against a mesh-integrated tensor (agreement 4 × 10⁻⁶ kg·m² off-diagonal, 0.008 % diagonal) | The Stage 3 `mass_properties.json` had copied the raw SolidWorks sign; the new hard inertia check caught the mismatch (18.9 %); the exporter is fixed and labels the convention | — |
+| D-041 | 2026-10-17 | URDF = empty CAD robot (28.83 kg) by default; `payload:=true` adds the 11 kg Stage 1 spare payload (deck, Stage 1 CG reference; visual + inertial, no collision) | Separates the as-designed robot from the loaded test case; loaded mass 39.83 kg ≤ 45.70 kg budget (hard test) | Always loaded |
+| D-042 | 2026-10-17 | CAD↔Xacro mass, CG and inertia comparisons are **hard checks** (mass ≤ 0.1 %, CG ≤ 1 mm, inertia ≤ 1 % Frobenius), plus a mesh-envelope check (≤ 2 mm) and an export-freshness check | Stage 4 gate requirement | — |
+| D-043 | 2026-10-17 | Coarse STL quality for visual meshes (18,910 triangles total, ~0.95 MB) | Rendering budget on the Iris Xe iGPU | Fine STL |
+
+## Stage 4 gate (automated: all tests green, rollover margins positive)
+**PASSED 2026-10-17** (params v1.3.0):
+- CAD → URDF export: 8 links, link masses sum = assembly 28.831 kg, part boxes match SolidWorks, inertia agrees with the mesh-integrated tensor (4 × 10⁻⁶ kg·m², 0.008 %).
+- ROS tests: 31/31 hard checks (mass ≤ 0.1 %, CG ≤ 1 mm, inertia ≤ 1 %, meshes ≤ 2 mm, all frames), colcon 33 tests, 0 failures, no xfails.
+- Stability with CAD CG (`calculations/results/stability_cad.json`): empty 28.8° / 35.1° and loaded 26.8° / 32.4° margins (long / lat) on the 10° slope; braking ratio 0.35 / 0.37.
+- Gazebo with CAD inertials (`results/stage4/summary.md`): 2 m +0.31…+0.37 %, 90° +0.33…+0.39° (empty, cameras, loaded); turn ratio 1.000, so the separation multiplier is unchanged; uneven +0.05 %; ramp 10° empty/loaded climbed; cross-axle 20/30 mm traversed.
+- Note: the first 30 mm cross-axle attempt failed to start because of leftover sim processes (RTF dropped 0.46 → 0.17). `tools/wsl/clean_sim.sh` now runs before every drive test.

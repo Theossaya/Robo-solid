@@ -5,8 +5,9 @@ build_assembly.py exports from SolidWorks:
   * frames_csys        named coordinate systems in the assembly (CSYS_*)
   * measured_geometry  positions/sizes measured from CAD bodies, independent of the CSYS
 Tolerances: 0.5 mm for frames vs CSYS, 1.0 mm for frames vs measured bodies.
-Mass/CG: the URDF still uses Stage 1 budget inertials (with growth margin and spare payload);
-Stage 4 replaces them with CAD values, so those comparisons are xfail until then.
+Mass / CG / inertia (Stage 4, hard checks): the URDF carries the CAD mass properties per link
+(cad/exports/urdf_links.json); its composite mass, CG and inertia tensor must match the whole-assembly
+values SolidWorks reports in mass_properties.json. Visual meshes must reproduce the CAD bounding box.
 """
 import json
 import math
@@ -132,18 +133,74 @@ def urdf_mass_cg(urdf, fk):
     return total, mom / total
 
 
-@pytest.mark.xfail(reason="URDF uses Stage 1 budget inertials (growth margin + spare payload); Stage 4 swaps in CAD values",
-                   strict=False)
+def urdf_inertia(urdf, fk):
+    """Composite inertia tensor about the composite CG (world/ROS axes) from the URDF link inertials."""
+    m_tot, cg = urdf_mass_cg(urdf, fk)
+    I = np.zeros((3, 3))
+    for link in urdf.findall("link"):
+        inert = link.find("inertial")
+        if inert is None:
+            continue
+        m = float(inert.find("mass").get("value"))
+        o = inert.find("origin")
+        xyz = np.array([float(v) for v in (o.get("xyz") or "0 0 0").split()]) if o is not None else np.zeros(3)
+        a = inert.find("inertia").attrib
+        Il = np.array([[float(a["ixx"]), float(a["ixy"]), float(a["ixz"])],
+                       [float(a["ixy"]), float(a["iyy"]), float(a["iyz"])],
+                       [float(a["ixz"]), float(a["iyz"]), float(a["izz"])]])
+        R, p = fk[link.get("name")]
+        d = p + R @ xyz - cg
+        I += R @ Il @ R.T + m * (d @ d * np.eye(3) - np.outer(d, d))
+    return I
+
+
 def test_total_mass_matches_cad(urdf, fk):
     m_urdf, _ = urdf_mass_cg(urdf, fk)
-    assert abs(m_urdf - CAD["mass_kg"]) / CAD["mass_kg"] <= 0.01, f"URDF {m_urdf:.2f} kg vs CAD {CAD['mass_kg']:.2f} kg"
+    assert abs(m_urdf - CAD["mass_kg"]) <= 0.001 * CAD["mass_kg"], f"URDF {m_urdf:.3f} kg vs CAD {CAD['mass_kg']:.3f} kg"
 
 
-@pytest.mark.xfail(reason="URDF uses Stage 1 budget inertials; Stage 4 swaps in CAD values", strict=False)
 def test_cg_matches_cad(urdf, fk):
     _, cg = urdf_mass_cg(urdf, fk)
     cad = np.array([CAD["cg_m"][k] for k in "xyz"])
-    assert np.linalg.norm(cg - cad) <= 0.005, f"URDF CG {mm(cg)} vs CAD CG {mm(cad)} mm"
+    assert np.linalg.norm(cg - cad) <= 0.001, f"URDF CG {mm(cg)} vs CAD CG {mm(cad)} mm"
+
+
+def test_inertia_matches_cad(urdf, fk):
+    I = urdf_inertia(urdf, fk)
+    c = CAD["inertia_about_cg_kgm2"]
+    Icad = np.array([[c["ixx"], c["ixy"], c["ixz"]], [c["ixy"], c["iyy"], c["iyz"]], [c["ixz"], c["iyz"], c["izz"]]])
+    rel = np.linalg.norm(I - Icad) / np.linalg.norm(Icad)
+    assert rel <= 0.01, f"URDF inertia\n{np.round(I, 4)}\nvs CAD (SolidWorks, about CG, ROS axes)\n{np.round(Icad, 4)}\nrel {rel:.2%}"
+
+
+def test_meshes_reproduce_cad_bbox(urdf, fk):
+    """Union of all link meshes placed by FK must match the CAD assembly bounding box (2 mm, coarse STL)."""
+    import struct
+    lo, hi = np.full(3, np.inf), np.full(3, -np.inf)
+    for link in urdf.findall("link"):
+        m = link.find("visual/geometry/mesh")
+        if m is None:
+            continue
+        path = PKG / "meshes" / m.get("filename").split("/")[-1]
+        assert path.exists(), f"missing mesh {path}"
+        data = path.read_bytes()
+        n = struct.unpack_from("<I", data, 80)[0]
+        v = np.frombuffer(data, dtype=np.dtype([("n", "<3f4"), ("v", "<9f4"), ("a", "<u2")]), count=n, offset=84)["v"]
+        R, p = fk[link.get("name")]
+        w = v.reshape(-1, 3).astype(float) @ R.T + p
+        lo, hi = np.minimum(lo, w.min(0)), np.maximum(hi, w.max(0))
+    b = CAD["bbox_m"]
+    cad_lo = np.array([b["x"][0], b["y"][0], b["z"][0]])
+    cad_hi = np.array([b["x"][1], b["y"][1], b["z"][1]])
+    assert np.abs(lo - cad_lo).max() <= 0.002 and np.abs(hi - cad_hi).max() <= 0.002, \
+        f"mesh bbox {mm(lo)}..{mm(hi)} vs CAD {mm(cad_lo)}..{mm(cad_hi)} mm"
+
+
+def test_urdf_links_export_is_current():
+    links = json.loads((REPO / "cad" / "exports" / "urdf_links.json").read_text())
+    assert links["meta"]["params_version"] == PARAMS["meta"]["version"], "urdf_links.json stale vs robot_params.yaml"
+    assert not links["meta"]["problems"], links["meta"]["problems"]
+    assert abs(links["total_mass"] - CAD["mass_kg"]) <= 1e-6 * CAD["mass_kg"]
 
 
 def test_cad_export_metadata():
