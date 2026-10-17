@@ -112,3 +112,18 @@ Incident: SolidWorks went down mid-rebuild (Windows RADAR_PRE_LEAK event for SLD
 - **P-002** camera cable route R2 (radial port, outside left arm, axial entry; 17–22.5 mm clearance vs 1.0 mm for R1): needs a Ø16 left-arm bore and a pan-housing port (§2).
 - **S-001…S-003** service access: electronics behind the lid, gearmotors not axially removable, LiDAR cable through the lid (§3).
 - **X-001** cross-axle: a rigid chassis lifts a wheel above 11.2 mm warp; 0 % minimum load at +20/+30 mm. Reopen D-010 or accept an operating limitation (§7).
+
+## Stage 3 closure: approved changes (2026-10-17, params v1.2.0)
+
+| # | Date | Decision | Reason | Alternatives |
+|---|---|---|---|---|
+| D-030 | 2026-10-17 | **Approved by user (P-001).** Head edges parallel to the tilt axis chamfered 10 mm; yoke width 190 → 200 mm | Minimum swept head clearance 9.0 → 14.0 mm (plate 14.2, arms 14.0, housing 14.5); 12.5 mm worst-case after the 1.5 mm tolerance stack. Camera height, ranges, frames and envelope unchanged | Chamfer only (arms stay at 9 mm); keep 9 mm |
+| D-031 | 2026-10-17 | **Approved by user (P-002).** Camera harness route R2: pan stage split into a fixed body + 12 mm rotating ring with an Ø10 radial grommet port; under the yoke plate; up the outside of the left arm (3 clips); axial entry through an Ø16 left-arm bore into a head gland; tilt actuator on the right arm | Route R1 (inside the arm) had 1.0 mm clearance (pinch). R2: 22.2 mm min to the moving head; CAD sweep incl. harness collision-free. Port reduced Ø14 → Ø10 after the audit found a 1 mm overlap with the yoke plate | R1; slip ring |
+| D-032 | 2026-10-17 | **Approved by user (X-001).** Keep the rigid chassis (D-010 stands); requirement `cross_axle_limit` = 10 mm: cross diagonal obstacles > 10 mm at ≤ 0.2 m/s, square-on | Wheel lift-off from 11.2 mm warp (40 N/mm tyres); elastomer mounts can't fix 20–30 mm warp; a pivot axle is an architecture change | Reopen D-010 (pivoting front axle) |
+| D-033 | 2026-10-17 | Battery connector on the battery's hatch-side face; gasketed 2 mm battery-hatch cover with 6× captive M4; 3 mm camera-head rear service cover with 4× M3 | Approved provisions; reachable without opening the lid. Flags: hatch-cover bottom seal relies on the 2.5 mm floor strip; use rivet/clinch nuts, not threads in 2.5 mm aluminium | — |
+| D-034 | 2026-10-17 | Pan/tilt analysis reports the head-gland axial gap (8.0 mm, constant at all tilts) separately from the swept clearances | The gland is on the tilt axis and is the harness termination; mixing it into sweep metrics gave misleading 8.0 / 3.1 mm values | — |
+
+### Service-access proposals waiting for approval (`docs/service_access_proposals.md`)
+- **A1** top access panel in the lid (recommended over A2, the right-side slide-out tray).
+- **B0** keep the wheel-side gearmotor removal sequence with design aids (recommended over B1, a flange coupling: +0.5 kg and it would cut the 10 mm motor tip gap to ~2 mm).
+- **C** IP67 M12 bulkhead for the LiDAR (recommended).

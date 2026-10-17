@@ -181,7 +181,9 @@ def main():
     bb, tub = boxes["battery_pack-1"], boxes["chassis_tub-1"]
     hatch_x = L("battery_envelope_x") / 2 + L("battery_hatch_clearance")
     hatch_top = floor_inner + L("battery_hatch_height")
-    blockers = sorted({n for n, bl in body_boxes.items() if n not in ("battery_pack-1", "chassis_tub-1") for b in bl
+    # the connector leaves with the battery; the hatch cover is removed first
+    exempt = ("battery_pack-1", "chassis_tub-1", "battery_connector-1", "battery_hatch_cover-1")
+    blockers = sorted({n for n, bl in body_boxes.items() if n not in exempt for b in bl
                        if b["y"][1] > bb["y"][0] and b["y"][0] < tub["y"][1] + 0.05
                        and b["x"][0] < bb["x"][1] and b["x"][1] > bb["x"][0]
                        and b["z"][0] < bb["z"][1] and b["z"][1] > bb["z"][0]})
@@ -193,11 +195,14 @@ def main():
           note=", ".join(blockers))
 
     # ---- pan/tilt sweep (interference) + clearance from the analytic sweep --------------------------
-    head, yoke = comps["sensor_head-1"], comps["tilt_yoke-1"]
+    head = comps["sensor_head-1"]
+    pan_only = [comps[n] for n in ("tilt_yoke-1", "pan_rotor-1", "pt_cable-1") if n in comps]   # pan with the yoke
+    moving = ("sensor_head", "tilt_yoke", "pan_rotor", "pt_cable")
     pan_z = L("ground_clearance") + L("chassis_height") + L("mast_height_above_deck")
     tilt_pivot = (L("mast_x"), pan_z + L("tilt_axis_above_pan"), 0.0)
     pan_pivot = (L("mast_x"), 0.0, 0.0)
-    h0, y0 = head.Transform2, yoke.Transform2
+    h0 = head.Transform2
+    p0 = [c.Transform2 for c in pan_only]
     tlo, thi = P()["tilt_range_deg"]
     plo, phi = P()["pan_range_deg"]
     poses = [(0, t) for t in range(int(tlo), int(thi) + 1, 15)] + [(p, t) for p in (plo, -90, 90, phi) for t in (tlo, thi)]
@@ -206,30 +211,42 @@ def main():
         t_tilt = rot_transform(mu, "Z", math.radians(tilt), tilt_pivot)
         t_pan = rot_transform(mu, "Y", math.radians(pan), pan_pivot)
         head.Transform2 = h0.Multiply(t_tilt).Multiply(t_pan)
-        yoke.Transform2 = y0.Multiply(t_pan)
+        for c, t0 in zip(pan_only, p0):
+            c.Transform2 = t0.Multiply(t_pan)
         doc.ForceRebuild3(False)
-        h = [(c, round(v)) for c, v in interferences(doc) if any(("sensor_head" in x or "tilt_yoke" in x) for x in c)]
+        h = [(c, round(v)) for c, v in interferences(doc) if any(m in x for x in c for m in moving)]
         if h:
             hits.append(f"pan {pan} tilt {tilt}: {h}")
-    head.Transform2, yoke.Transform2 = h0, y0
-    check("pan/tilt sweep collisions (CAD, 18 poses)", len(hits), "0", -len(hits), not hits, unit="poses", note="; ".join(hits))
+    head.Transform2 = h0
+    for c, t0 in zip(pan_only, p0):
+        c.Transform2 = t0
+    check(f"pan/tilt sweep collisions incl. harness (CAD, {len(poses)} poses)", len(hits), "0", -len(hits), not hits,
+          unit="poses", note="; ".join(hits))
     pt_path = ROOT / "calculations" / "results" / "pantilt_clearance.json"
     if pt_path.exists():
         pt = json.loads(pt_path.read_text())
-        built = pt["cases"]["as_built + lens hoods"]
+        built = pt["cases"]["as_built"]
         mc = built["min_head_to_structure_mm"]
         check("pan/tilt min swept clearance (analytic, 0.5deg steps)", mc, f">= {mm(MIN_PANTILT_CLEARANCE)} (target)",
               round(mc - mm(MIN_PANTILT_CLEARANCE), 1), mc >= mm(MIN_PANTILT_CLEARANCE), severity="WATCH",
               note=f"tolerance stack worst-case {pt['tolerance_stack']['worst_case_mm']} mm, RSS {pt['tolerance_stack']['rss_mm']} mm")
+        r2 = built["sweep"]["R2_radial_port_under_plate_outside_arm"]["min_clearance_mm"]
+        check("harness (route R2) min clearance to moving head", r2, ">= 5 (no pinch)", round(r2 - 5, 1), r2 >= 5)
 
     # ---- service access (report only) ----------------------------------------------------------------
     lid_top = L("ground_clearance") + L("chassis_height") + L("lid_thickness")
     on_lid = sorted(n for n, b in boxes.items() if abs(b["z"][0] - lid_top) < 0.002 and "/" not in n)
     service.append({"item": "battery", "status": "OK" if not blockers else "ISSUE",
                     "finding": f"slides out through the left hatch; parts in path: {blockers or 'none'}; hatch cover not yet modelled"})
-    service.append({"item": "battery connector", "status": "PROVISION",
-                    "finding": "no connector modelled; place it on the battery's hatch-side (+y) face, upper half, so it is "
-                               f"reachable through the hatch (window {mm(2 * hatch_x)} x {mm(L('battery_hatch_height'))} mm) with the battery seated"})
+    conn = boxes.get("battery_connector-1")
+    reach = conn is not None and abs(conn["x"][0]) <= hatch_x and abs(conn["x"][1]) <= hatch_x and conn["z"][1] <= hatch_top
+    service.append({"item": "battery connector", "status": "OK" if reach else "ISSUE",
+                    "finding": (f"on the battery's hatch-side face, inside the hatch window ({mm(2 * hatch_x)} x "
+                                f"{mm(L('battery_hatch_height'))} mm); {mm(tub['y'][1] - conn['y'][1]) if conn else '?'} mm "
+                                "plug clearance to the wall opening") if conn else "not modelled"})
+    service.append({"item": "battery hatch cover", "status": "OK" if "battery_hatch_cover-1" in boxes else "PROVISION",
+                    "finding": "2 mm cover + 1 mm EPDM gasket, 6x captive M4 (2 top, 2 per side); bottom edge has only the "
+                               "2.5 mm floor strip, so sealing there relies on gasket compression from the side screws"})
     service.append({"item": "electronics enclosure", "status": "ISSUE",
                     "finding": f"only reachable by removing the lid; the lid carries {on_lid} (mast + pan/tilt head, LiDAR, guard), "
                                "so opening it means disconnecting the mast and LiDAR harnesses"})
@@ -243,9 +260,8 @@ def main():
     service.append({"item": "LiDAR", "status": "ISSUE",
                     "finding": "bolts to the lid top (removable, guard post first), but its cable passes through a lid hole, "
                                "so disconnecting it needs the lid off; a lid-mounted bulkhead connector would fix this"})
-    service.append({"item": "camera mounts", "status": "PROVISION",
-                    "finding": "cameras sit inside the head envelope; no rear access cover modelled yet (the head rear face is "
-                               "clear of the yoke and mast at tilt 0)"})
+    service.append({"item": "camera mounts", "status": "OK",
+                    "finding": "3 mm rear service cover on the head, 4x M3; included in the pan/tilt sweep"})
 
     # ---- metadata + output ------------------------------------------------------------------------
     script = ROOT / "cad" / "scripts" / "audit_cad.py"

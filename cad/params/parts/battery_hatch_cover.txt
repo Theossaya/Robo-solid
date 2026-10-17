@@ -1,0 +1,6 @@
+"ground_clearance" = 65.000mm
+"chassis_width" = 380.000mm
+"battery_hatch_cover_thickness" = 2.000mm
+"battery_hatch_cover_flange" = 20.000mm
+"battery_hatch_cover_screw_hole" = 4.500mm
+"battery_hatch_cover_gasket" = 1.000mm

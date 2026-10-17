@@ -1,18 +1,18 @@
 {
   "meta": {
-    "params_version": "1.1.0",
-    "git_commit": "b28b00aa02123b031475cd2b47db2311d093d0ee",
+    "params_version": "1.2.0",
+    "git_commit": "b2cdd79509fcddeaff60cc1bf7edf8c40a406417",
     "git_dirty": true,
-    "audit_script_sha256_12": "20470497e596",
-    "audit_script_last_commit": "57e5f70",
+    "audit_script_sha256_12": "e98ebcb77acd",
+    "audit_script_last_commit": "b2cdd79",
     "solidworks_version": "34.0.0",
-    "timestamp": "2026-10-17T16:23:53+01:00"
+    "timestamp": "2026-10-17T17:26:51+01:00"
   },
-  "mass_kg_cad_empty": 28.169,
+  "mass_kg_cad_empty": 28.454,
   "cg_robot_m": {
-    "x": -0.0194,
-    "y": -0.0016,
-    "z": 0.2377
+    "x": -0.0195,
+    "y": -0.0,
+    "z": 0.2385
   },
   "checks": [
     {
@@ -49,7 +49,7 @@
       "margin": 5.0,
       "unit": "mm",
       "result": "PASS",
-      "note": "drive_module-1/bearing_housing-1"
+      "note": "chassis_tub-1"
     },
     {
       "check": "gearmotor to chassis-floor gap",
@@ -98,34 +98,34 @@
     },
     {
       "check": "mass (CAD empty + 11 kg spare payload)",
-      "measured": 39.17,
+      "measured": 39.45,
       "requirement": "<= 45.70 (budget)",
-      "margin": 6.53,
+      "margin": 6.24,
       "unit": "kg",
       "result": "PASS",
       "note": ""
     },
     {
       "check": "CG lateral offset |y|",
-      "measured": 1.6,
+      "measured": 0.0,
       "requirement": "<= 10",
-      "margin": 8.4,
+      "margin": 10.0,
       "unit": "mm",
       "result": "PASS",
       "note": ""
     },
     {
       "check": "CG longitudinal offset |x| (empty)",
-      "measured": 19.4,
+      "measured": 19.5,
       "requirement": "<= 30",
-      "margin": 10.6,
+      "margin": 10.5,
       "unit": "mm",
       "result": "PASS",
       "note": ""
     },
     {
       "check": "CG height (empty)",
-      "measured": 237.7,
+      "measured": 238.5,
       "requirement": "info (Stage 1 est. 236 with payload)",
       "margin": "-",
       "unit": "mm",
@@ -139,7 +139,7 @@
       "margin": 7.0,
       "unit": "deg",
       "result": "PASS",
-      "note": "scan-plane intruders: lidar_guard-1 @ 180deg (7.6deg); mast_tube-1 @ 180deg (8.0deg)"
+      "note": "scan-plane intruders: mast_tube-1 @ 180deg (8.0deg); lidar_guard-1 @ 180deg (7.6deg)"
     },
     {
       "check": "battery slide-out: hatch side margin",
@@ -169,7 +169,7 @@
       "note": ""
     },
     {
-      "check": "pan/tilt sweep collisions (CAD, 18 poses)",
+      "check": "pan/tilt sweep collisions incl. harness (CAD, 18 poses)",
       "measured": 0,
       "requirement": "0",
       "margin": 0,
@@ -179,12 +179,21 @@
     },
     {
       "check": "pan/tilt min swept clearance (analytic, 0.5deg steps)",
-      "measured": 9.0,
+      "measured": 14.0,
       "requirement": ">= 12.0 (target)",
-      "margin": -3.0,
+      "margin": 2.0,
       "unit": "mm",
-      "result": "WATCH",
+      "result": "PASS",
       "note": "tolerance stack worst-case 1.5 mm, RSS 0.69 mm"
+    },
+    {
+      "check": "harness (route R2) min clearance to moving head",
+      "measured": 22.22,
+      "requirement": ">= 5 (no pinch)",
+      "margin": 17.2,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
     }
   ],
   "service_access": [
@@ -195,8 +204,13 @@
     },
     {
       "item": "battery connector",
-      "status": "PROVISION",
-      "finding": "no connector modelled; place it on the battery's hatch-side (+y) face, upper half, so it is reachable through the hatch (window 170.0 x 105.0 mm) with the battery seated"
+      "status": "OK",
+      "finding": "on the battery's hatch-side face, inside the hatch window (170.0 x 105.0 mm); 55.0 mm plug clearance to the wall opening"
+    },
+    {
+      "item": "battery hatch cover",
+      "status": "OK",
+      "finding": "2 mm cover + 1 mm EPDM gasket, 6x captive M4 (2 top, 2 per side); bottom edge has only the 2.5 mm floor strip, so sealing there relies on gasket compression from the side screws"
     },
     {
       "item": "electronics enclosure",
@@ -220,8 +234,8 @@
     },
     {
       "item": "camera mounts",
-      "status": "PROVISION",
-      "finding": "cameras sit inside the head envelope; no rear access cover modelled yet (the head rear face is clear of the yoke and mast at tilt 0)"
+      "status": "OK",
+      "finding": "3 mm rear service cover on the head, 4x M3; included in the pan/tilt sweep"
     }
   ]
 }

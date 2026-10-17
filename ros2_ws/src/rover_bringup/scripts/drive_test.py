@@ -45,6 +45,11 @@ class Track:
         self._last_yaw = None
 
     def update(self, msg: Odometry):
+        q = msg.pose.pose.orientation
+        roll = math.degrees(math.atan2(2 * (q.w * q.x + q.y * q.z), 1 - 2 * (q.x * q.x + q.y * q.y)))
+        pitch = math.degrees(math.asin(max(-1.0, min(1.0, 2 * (q.w * q.y - q.z * q.x)))))
+        self.max_abs_roll = max(getattr(self, "max_abs_roll", 0.0), abs(roll))
+        self.max_abs_pitch = max(getattr(self, "max_abs_pitch", 0.0), abs(pitch))
         y = yaw_of(msg)
         if self._last_yaw is not None:
             self.yaw_unwrapped += wrap(y - self._last_yaw)
@@ -179,7 +184,10 @@ class DriveTest(Node):
         """Closed-loop straight run on EKF over a terrain feature; report ground-truth tracking."""
         p0 = self.gt.msg.pose.pose.position
         yaw0 = self.gt.yaw_unwrapped
+        self.gt.max_abs_roll = self.gt.max_abs_pitch = 0.0
         res = self.gate_forward(target)
+        res["gt_max_abs_roll_deg"] = self.gt.max_abs_roll
+        res["gt_max_abs_pitch_deg"] = self.gt.max_abs_pitch
         p1 = self.gt.msg.pose.pose.position
         dx, dy = p1.x - p0.x, p1.y - p0.y
         along = dx * math.cos(yaw0) + dy * math.sin(yaw0)
@@ -203,7 +211,10 @@ class DriveTest(Node):
             res["gate_pass"] = res["terrain"]["pass"]
             return self.save(res, f"terrain err {res['terrain']['gt_error_pct']:+.2f}% "
                                   f"yaw drift {res['terrain']['gt_yaw_drift_deg']:+.2f} deg "
-                                  f"z gain {res['terrain']['gt_z_gain_m']:.3f} m")
+                                  f"z gain {res['terrain']['gt_z_gain_m']:.3f} m "
+                                  f"max roll {res['terrain']['gt_max_abs_roll_deg']:.1f} deg "
+                                  f"max pitch {res['terrain']['gt_max_abs_pitch_deg']:.1f} deg "
+                                  f"lateral {res['terrain']['gt_lateral_drift_m'] * 1000:+.0f} mm")
 
         res["open_forward"] = self.run_open("open_forward", 0.4, 0.0, 5.0)
         of = res["open_forward"]

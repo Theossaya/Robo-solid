@@ -4,12 +4,12 @@
     "driven_dims": 4
   },
   "pan_housing": {
-    "mass_kg": 1.5,
+    "mass_kg": 1.2,
     "driven_dims": 2
   },
   "tilt_yoke": {
-    "mass_kg": 0.408,
-    "driven_dims": 1
+    "mass_kg": 0.416,
+    "driven_dims": 2
   },
   "sensor_head": {
     "mass_kg": 1.2,
@@ -30,5 +30,13 @@
   "imu": {
     "mass_kg": 0.02,
     "driven_dims": 2
+  },
+  "pan_rotor": {
+    "mass_kg": 0.3,
+    "driven_dims": 4
+  },
+  "pt_cable": {
+    "mass_kg": 0.06,
+    "driven_dims": 1
   }
 }

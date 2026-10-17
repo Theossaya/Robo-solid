@@ -29,12 +29,33 @@ def mast(sw):
     return p
 
 
+ROTOR_H = L("pan_housing_rotor_height")
+CABLE_Z = PAN_Z + L("pan_housing_height") - L("pt_cable_diameter") / 2 - 0.002   # route R2: under the yoke plate
+CABLE_Y_OUT = L("tilt_yoke_width") / 2 + L("pt_cable_diameter") / 2 + 0.004       # outside the left arm
+PORT_Y = L("pan_housing_diameter") / 2 + L("pt_cable_port_length")                 # radial port face
+
+
 def pan_housing(sw):
+    """Fixed part of the pan stage (pan motor, slew bearing). The top ring rotates: see pan_rotor."""
     p = Part(sw, "pan_housing")
     pl = p.plane("Top Plane", PAN_Z, "PanAxis")
-    p.disc(pl, MX, 0, L("pan_housing_diameter") / 2, L("pan_housing_height"),
-           d_out_expr='"pan_housing_diameter"', depth_expr='"pan_housing_height"')
+    p.disc(pl, MX, 0, L("pan_housing_diameter") / 2, L("pan_housing_height") - ROTOR_H,
+           d_out_expr='"pan_housing_diameter"', depth_expr='"pan_housing_height" - "pan_housing_rotor_height"')
     p.envelope_mass(M["pan_tilt_drive"])
+    return p
+
+
+def pan_rotor(sw):
+    """Rotating top ring of the pan stage (pans with the yoke) with the radial cable port on the left (P-002)."""
+    p = Part(sw, "pan_rotor")
+    pl = p.plane("Top Plane", PAN_Z + L("pan_housing_height") - ROTOR_H, "RotorBase")
+    p.disc(pl, MX, 0, L("pan_housing_diameter") / 2, ROTOR_H, d_out_expr='"pan_housing_diameter"',
+           depth_expr='"pan_housing_rotor_height"')
+    # radial port: cylinder along +y from the ring surface (Front Plane normal = SW +Z = robot -y)
+    pp = p.plane("Front Plane", -PORT_Y, "PortFace")
+    p.disc(pp, MX, CABLE_Z, L("pt_cable_port_diameter") / 2, L("pt_cable_port_length"),
+           d_out_expr='"pt_cable_port_diameter"', depth_expr='"pt_cable_port_length"')
+    p.envelope_mass(M["pan_rotor"])
     return p
 
 
@@ -46,6 +67,13 @@ def tilt_yoke(sw):
     p.block(pl, MX, 0, 0.070, w, t, depth_expr='"tilt_yoke_thickness"')
     for sy in (1, -1):
         p.block(pl, MX, sy * (w / 2 - t / 2), 0.060, t, ah)
+    # P-002: cable bore on the tilt axis through the LEFT arm only (midplane cut centred on the arm)
+    arm = p.plane("Front Plane", -(w / 2 - t / 2), "LeftArmMid")
+    p.sketch_on(arm)
+    c = p.circle(MX, TILT_Z, L("tilt_yoke_cable_bore") / 2)
+    p.dim_circle(c, (MX, TILT_Z), L("tilt_yoke_cable_bore") / 2, '"tilt_yoke_cable_bore"')
+    p.close_sketch()
+    p.cut(t + 0.004, both=True)
     p.material("6061 Alloy")
     return p
 
@@ -53,8 +81,21 @@ def tilt_yoke(sw):
 def head(sw):
     p = Part(sw, "sensor_head")
     hx, hy, hz = L("head_size_x"), L("head_size_y"), L("head_size_z")
-    pl = p.plane("Top Plane", TILT_Z - hz / 2, "HeadBottom")
-    p.block(pl, MX, 0, hx, hy, hz, '"head_size_x"', '"head_size_y"', '"head_size_z"')
+    c = L("head_edge_chamfer")
+    # P-001: x-z cross-section with the four tilt-axis-parallel edges chamfered, extruded symmetrically in y
+    p.sketch_on("Front Plane")                       # Front Plane sketch (u, v) = robot (x, z)
+    ax, az = hx / 2, hz / 2
+    poly = [(ax, -az + c), (ax, az - c), (ax - c, az), (-ax + c, az), (-ax, az - c), (-ax, -az + c),
+            (-ax + c, -az), (ax - c, -az)]
+    for (u0, v0), (u1, v1) in zip(poly, poly[1:] + poly[:1]):
+        p.sk.CreateLine(MX + u0, TILT_Z + v0, 0, MX + u1, TILT_Z + v1, 0)
+    p.close_sketch()
+    p.extrude(hy, '"head_size_y"', both=True)
+    # P-002: axial cable gland on the left face, on the tilt axis
+    gl = L("head_cable_gland_length")
+    gp = p.plane("Front Plane", -(hy / 2 + gl), "GlandFace")
+    p.disc(gp, MX, TILT_Z, L("head_cable_gland_diameter") / 2, gl, d_out_expr='"head_cable_gland_diameter"',
+           depth_expr='"head_cable_gland_length"')
     # lens bosses: RGB on the centreline, thermal offset to the robot's right (sensors.thermal.y_on_head)
     fr = p.plane("Right Plane", MX + hx / 2, "HeadFront")
     hood_len, hood_wall = L("lens_hood_length"), L("lens_hood_wall")
@@ -71,7 +112,47 @@ def head(sw):
         p.circle(u, TILT_Z, r + 0.002)
         p.close_sketch()
         p.extrude(hood_len, '"lens_hood_length"')
+    # camera service cover on the rear face (separate body), 4x M3 clearance holes
+    ct, ins, sh = L("head_rear_cover_thickness"), L("head_rear_cover_inset"), L("head_rear_cover_screw_hole")
+    cw_, chh = hy - 2 * ins, hz - 2 * c - 2 * ins
+    cp = p.plane("Right Plane", MX - hx / 2 - ct, "RearCover")
+    p.block(cp, 0.0, TILT_Z, cw_, chh, ct, merge=False)
+    p.sketch_on(p.plane("Right Plane", MX - hx / 2 - ct / 2, "RearCoverMid"))
+    for su in (1, -1):
+        for sv in (1, -1):
+            p.circle(su * (cw_ / 2 - 0.008), TILT_Z + sv * (chh / 2 - 0.008), sh / 2)
+    p.close_sketch()
+    p.cut(ct, both=True)
     p.envelope_mass(M["cameras_and_light"])
+    return p
+
+
+def pt_cable(sw):
+    """Camera-head harness, route R2 (P-002), modelled in the yoke frame at pan 0 / tilt 0:
+    radial port -> under the yoke plate -> up the OUTSIDE of the left arm -> axial entry through the
+    arm bore into the head gland. Clips: one under the plate, two on the arm. The >= 150 mm service
+    loop outside the arm is flexible and is not modelled."""
+    p = Part(sw, "pt_cable")
+    r = L("pt_cable_diameter") / 2
+    y_gland = L("head_size_y") / 2 + L("head_cable_gland_length")
+    # S1: along +y under the plate, port face -> outside the arm
+    s1 = p.plane("Front Plane", -CABLE_Y_OUT, "S1")
+    p.disc(s1, MX, CABLE_Z, r, CABLE_Y_OUT - PORT_Y, d_out_expr='"pt_cable_diameter"')
+    # S2: vertical up the outside of the left arm to the tilt axis
+    s2 = p.plane("Top Plane", CABLE_Z, "S2")
+    p.disc(s2, MX, CABLE_Y_OUT, r, TILT_Z - CABLE_Z)
+    # S3: axial entry along the tilt axis, through the arm bore, to the head gland
+    p.disc(s1, MX, TILT_Z, r, CABLE_Y_OUT - y_gland)
+    # clips (separate bodies): under the plate at the arm root, and two on the arm's outer face
+    cs, ctk = L("pt_cable_clip_size"), L("pt_cable_clip_thickness")
+    plate_bottom = PAN_Z + L("pan_housing_height")
+    under = p.plane("Top Plane", CABLE_Z + r, "ClipUnder")
+    p.block(under, MX, L("tilt_yoke_width") / 2 - 0.006, cs, cs, plate_bottom - CABLE_Z - r, merge=False)
+    arm_face = L("tilt_yoke_width") / 2
+    for z in (TILT_Z - 0.060, TILT_Z - 0.025):
+        cpl = p.plane("Top Plane", z - cs / 2, f"ClipArm{int(z * 1000)}")
+        p.block(cpl, MX, arm_face + (CABLE_Y_OUT - r - arm_face) / 2, cs, CABLE_Y_OUT - r - arm_face, cs, merge=False)
+    p.envelope_mass(M["pt_cable"])
     return p
 
 
@@ -132,7 +213,7 @@ def ultrasonics(sw):
     return p
 
 
-BUILDERS = (mast, pan_housing, tilt_yoke, head, lidar, imu, bumpers, ultrasonics)
+BUILDERS = (mast, pan_housing, pan_rotor, tilt_yoke, head, pt_cable, lidar, imu, bumpers, ultrasonics)
 
 
 def main(only=None):

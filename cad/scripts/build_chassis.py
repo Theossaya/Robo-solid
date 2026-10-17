@@ -38,7 +38,67 @@ def tub(sw):
     # NB: a Front-Plane cut with reverse=False goes towards -Z (robot left); verified by
     # check_tub_hatch.py (left outer wall loses the hatch area).
     p.cut(through_all=True, reverse=False)
+    # 6x M4 tapping holes for the hatch cover (left wall only; Front-Plane through-all cut goes -Z = left)
+    p.sketch_on("Front Plane")
+    for x, z in hatch_screw_positions():
+        p.circle(x, z, 0.00165)                     # M4 tap drill 3.3 mm
+    p.close_sketch()
+    p.cut(through_all=True, reverse=False)
     p.material("5052-H32")
+    return p
+
+
+def hatch_geometry():
+    gc, t = L("ground_clearance"), L("chassis_wall_thickness")
+    hw = L("battery_envelope_x") + 2 * L("battery_hatch_clearance")
+    z0 = gc + t
+    return hw, z0, z0 + L("battery_hatch_height")
+
+
+def hatch_screw_positions():
+    """2 along the top flange, 2 on each side flange; the bottom edge is only the 2.5 mm floor strip."""
+    hw, z0, z1 = hatch_geometry()
+    f = L("battery_hatch_cover_flange")
+    top = [(sx * 0.060, z1 + f / 2) for sx in (1, -1)]
+    sides = [(sx * (hw / 2 + f / 2), z) for sx in (1, -1) for z in (z0 + 0.035, z1 - 0.015)]
+    return top + sides
+
+
+def hatch_cover(sw):
+    """2 mm 5052 cover + 1 mm EPDM gasket frame over the left battery hatch; 6x captive M4.
+    Bottom edge stops at the tub underside so ground clearance is unchanged."""
+    p = Part(sw, "battery_hatch_cover")
+    hw, z0, z1 = hatch_geometry()
+    f, ct, gk = L("battery_hatch_cover_flange"), L("battery_hatch_cover_thickness"), L("battery_hatch_cover_gasket")
+    cw = L("chassis_width")
+    bottom, top = L("ground_clearance"), z1 + f
+    w, h, zc = hw + 2 * f, top - bottom, (top + bottom) / 2
+    cover = p.plane("Front Plane", -(cw / 2 + gk + ct), "CoverOuter")
+    p.block(cover, 0.0, zc, w, h, ct, depth_expr='"battery_hatch_cover_thickness"')
+    gasket = p.plane("Front Plane", -(cw / 2 + gk), "GasketOuter")
+    p.sketch_on(gasket)
+    p.rect(0.0, zc, w, h)
+    p.rect(0.0, (z0 + z1) / 2, hw, z1 - z0)
+    p.close_sketch()
+    p.extrude(gk, merge=False)
+    p.sketch_on("Front Plane")
+    for x, z in hatch_screw_positions():
+        p.circle(x, z, L("battery_hatch_cover_screw_hole") / 2)
+    p.close_sketch()
+    p.cut(two_sided=True)
+    p.material("5052-H32")
+    return p
+
+
+def battery_connector(sw):
+    """Main power connector on the battery's hatch-side face (+y), plug facing the hatch."""
+    p = Part(sw, "battery_connector")
+    sx, sy, sz = L("battery_connector_size_x"), L("battery_connector_size_y"), L("battery_connector_size_z")
+    top = L("ground_clearance") + L("chassis_wall_thickness") + L("battery_envelope_z")
+    z0 = top - L("battery_connector_z_below_battery_top") - sz
+    pl = p.plane("Top Plane", z0, "ConnBase")
+    p.block(pl, 0.0, L("battery_envelope_y") / 2 + sy / 2, sx, sy, sz)
+    p.envelope_mass(P()["masses_kg"]["battery_connector"])
     return p
 
 
@@ -105,7 +165,7 @@ def main(only=None):
     sw = connect()
     out = ROOT / "cad" / "exports" / "chassis_report.json"
     report = json.loads(out.read_text()) if out.exists() else {}
-    for build in (tub, lid, tray, battery, electronics):
+    for build in (tub, lid, tray, battery, electronics, hatch_cover, battery_connector):
         if only and build.__name__ not in only:
             continue
         p = build(sw)

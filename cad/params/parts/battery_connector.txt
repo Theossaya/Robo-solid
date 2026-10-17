@@ -1,0 +1,8 @@
+"ground_clearance" = 65.000mm
+"chassis_wall_thickness" = 2.500mm
+"battery_envelope_y" = 230.000mm
+"battery_envelope_z" = 85.000mm
+"battery_connector_size_x" = 30.000mm
+"battery_connector_size_y" = 20.000mm
+"battery_connector_size_z" = 22.000mm
+"battery_connector_z_below_battery_top" = 16.000mm

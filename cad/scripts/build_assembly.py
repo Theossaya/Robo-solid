@@ -15,8 +15,8 @@ import numpy as np
 from swlib import ASSEMBLIES, L, P, PARTS, ROOT, Assembly, close_all_parts, connect, get0, screenshot
 
 TOP_DOWN = ("chassis_tub", "chassis_lid", "electronics_tray", "battery_pack", "electronics_box",
-            "mast_tube", "pan_housing", "tilt_yoke", "sensor_head", "lidar", "imu", "bumpers",
-            "ultrasonic_array",
+            "mast_tube", "pan_housing", "pan_rotor", "tilt_yoke", "sensor_head", "pt_cable", "lidar", "imu",
+            "bumpers", "ultrasonic_array", "battery_hatch_cover", "battery_connector",
             # Stage 3 closure fittings
             "bumper_strips", "estop", "status_light", "handles", "antenna_mount", "charging_contacts",
             "lidar_guard", "cable_gland")
@@ -68,8 +68,12 @@ def measured_geometry(a) -> dict:
     bodies = comps["lidar-1"].GetBodies3(0, VARIANT(pythoncom.VT_BYREF | pythoncom.VT_VARIANT, None)) or []
     lidar_bodies = [robot_box(list(get0(bd, "GetBodyBox"))) for bd in bodies]   # part space = assembly (fixed at origin)
     lidar_body = max(lidar_bodies, key=lambda b: b["x"][1] - b["x"][0])        # widest body = sensor, not spacer
-    head, yoke, pan = box["sensor_head-1"], box["tilt_yoke-1"], box["pan_housing-1"]
+    yoke, pan = box["tilt_yoke-1"], box["pan_housing-1"]
     tub = box["chassis_tub-1"]
+    # head main body (the rear service cover is a separate body; the left gland makes the bbox asymmetric in y,
+    # so the tilt-axis y comes from the symmetric yoke)
+    hb = comps["sensor_head-1"].GetBodies3(0, VARIANT(pythoncom.VT_BYREF | pythoncom.VT_VARIANT, None)) or []
+    head = max((robot_box(list(get0(b, "GetBodyBox"))) for b in hb), key=lambda b: b["x"][1] - b["x"][0])
     return {
         "wheels": wheels,
         "ground_clearance": tub["z"][0],
@@ -77,8 +81,8 @@ def measured_geometry(a) -> dict:
         "lidar": centre(lidar_body),
         "imu": centre(box["imu-1"]),
         "pan": [centre(pan)[0], centre(pan)[1], pan["z"][0]],
-        "tilt": [centre(yoke)[0], centre(head)[1], centre(head)[2]],
-        "camera": [head["x"][0] + L("head_size_x"), centre(head)[1], centre(head)[2]],
+        "tilt": [centre(yoke)[0], centre(yoke)[1], centre(head)[2]],
+        "camera": [head["x"][0] + L("head_size_x"), centre(yoke)[1], centre(head)[2]],
     }
 
 

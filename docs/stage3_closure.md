@@ -6,6 +6,16 @@
 Status key: **DONE** = implemented and verified · **PROPOSAL** = waiting for your approval (changes validated geometry) ·
 **REPORT** = finding only, nothing changed.
 
+## Update: v1.2.0 decisions applied (2026-10-17)
+
+| Item | Decision | Result |
+|---|---|---|
+| P-001 pan/tilt clearance | **Approved → done** (D-030) | Swept minimum **14.0 mm** (plate 14.2, arms 14.0, housing 14.5); CAD sweep of 18 poses collision-free |
+| P-002 cable route R2 | **Approved → done** (D-031) | Harness modelled (port, 3 clips, Ø16 arm bore, head gland) and included in the CAD sweep: no collisions; **22.2 mm** min to the moving head; gland axial gap 8.0 mm (constant) |
+| X-001 cross-axle | **Keep rigid + operating limit** (D-032) | Requirement `cross_axle_limit` = 10 mm. Gazebo diagonal FL+RR plates at 0.4 m/s (2× the limit speed): 20 mm: roll 2.4°, pitch 2.8°, lateral +4 mm, distance −0.49 %; 30 mm: roll 2.1°, pitch 4.1°, lateral −17 mm, distance −0.84 %. Traversed both. *Sim tyres are rigid; real wheel loads follow the analytic model (0 % on the unloaded diagonal)* |
+| Service access | Proposals A1 / B0 / C in `docs/service_access_proposals.md` (**waiting for approval**); battery connector, hatch cover and head rear cover **modelled** (D-033) | Audit service table: battery, connector, hatch cover, pan/tilt actuators, camera mounts OK; electronics, gearmotors, LiDAR = open proposals |
+| Verification (item 8) | Full regeneration from source | 33/33 parts rebuild cleanly; assembly 28.45 kg; **CAD audit 20/20 PASS**; ROS tests 29, 0 failures (2 intentional Stage 4 xfails) |
+
 ## 1. Pan/tilt clearance: PROPOSAL
 
 Swept analysis (0.5° steps over tilt −45…+90°; pan does not change head-to-yoke distances because the head and yoke

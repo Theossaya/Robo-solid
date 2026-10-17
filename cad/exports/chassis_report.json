@@ -20,7 +20,15 @@
     "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\chassis_tub_left.png"
   ],
   "chassis_tub": {
-    "mass_kg": 3.946,
+    "mass_kg": 3.945,
     "driven_dims": 8
+  },
+  "battery_hatch_cover": {
+    "mass_kg": 0.167,
+    "driven_dims": 1
+  },
+  "battery_connector": {
+    "mass_kg": 0.05,
+    "driven_dims": 0
   }
 }
