@@ -3,12 +3,12 @@
 | Item | Value |
 |---|---|
 | params_version | 1.2.0 |
-| git_commit | b2cdd79509fcddeaff60cc1bf7edf8c40a406417 |
-| git_dirty | True |
+| git_commit | e63761dbe956648ca19d85b842d137d0757ab39f |
+| git_dirty | False |
 | audit_script_sha256_12 | e98ebcb77acd |
-| audit_script_last_commit | b2cdd79 |
+| audit_script_last_commit | e63761d |
 | solidworks_version | 34.0.0 |
-| timestamp | 2026-10-17T17:26:51+01:00 |
+| timestamp | 2026-10-17T17:38:29+01:00 |
 
 ## Checks
 
