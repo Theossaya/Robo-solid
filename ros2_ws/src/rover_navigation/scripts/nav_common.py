@@ -5,9 +5,9 @@ from pathlib import Path
 
 import yaml
 from ament_index_python.packages import get_package_share_directory
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
 from nav_msgs.msg import Odometry
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 
 REPO = Path(os.environ.get("ROVER_REPO", "/mnt/c/Users/Blue/Robo-solid"))
 FOOTPRINT_HALF = (0.36, 0.27)    # CAD bounding box half-extents (x, y), without padding
@@ -52,6 +52,26 @@ class GroundTruth:
         p, q = self.msg.pose.pose.position, self.msg.pose.pose.orientation
         yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
         return (p.x, p.y, wrap(yaw))
+
+
+class AmclPose:
+    """Latest /amcl_pose converted to world coordinates (map = world - home, home yaw 0)."""
+
+    def __init__(self, node, home_world):
+        self.home = home_world
+        self.msg = None
+        qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL, reliability=ReliabilityPolicy.RELIABLE)
+        node.create_subscription(PoseWithCovarianceStamped, "/amcl_pose", self._cb, qos)
+
+    def _cb(self, m):
+        self.msg = m
+
+    def world(self):
+        if self.msg is None:
+            return None
+        p, q = self.msg.pose.pose.position, self.msg.pose.pose.orientation
+        yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        return (p.x + self.home["x"], p.y + self.home["y"], wrap(yaw + self.home["yaw"]))
 
 
 def footprint_points(x, y, yaw, n=12):

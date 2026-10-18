@@ -1,0 +1,33 @@
+{
+  "label": "baseline",
+  "tests": [
+    {
+      "cmd_rad_s": 0.6,
+      "turned_deg": 385.5,
+      "end_displacement_m": 0.1234,
+      "max_displacement_m": 0.42,
+      "cor_offset_m": 0.21
+    },
+    {
+      "cmd_rad_s": -0.6,
+      "turned_deg": -385.5,
+      "end_displacement_m": 0.1198,
+      "max_displacement_m": 0.42,
+      "cor_offset_m": 0.21
+    },
+    {
+      "cmd_rad_s": 0.3,
+      "turned_deg": 375.0,
+      "end_displacement_m": 0.0632,
+      "max_displacement_m": 0.42,
+      "cor_offset_m": 0.21
+    },
+    {
+      "cmd_rad_s": -0.3,
+      "turned_deg": -374.8,
+      "end_displacement_m": 0.0624,
+      "max_displacement_m": 0.42,
+      "cor_offset_m": 0.21
+    }
+  ]
+}

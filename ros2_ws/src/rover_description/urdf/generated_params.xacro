@@ -43,8 +43,8 @@
   <xacro:property name="lidar_x" value="0.24"/>
   <xacro:property name="lidar_y" value="0"/>
   <xacro:property name="lidar_z" value="0.15"/>
-  <xacro:property name="lidar_samples" value="704"/>
-  <xacro:property name="lidar_fov" value="6.14356"/>
+  <xacro:property name="lidar_samples" value="700"/>
+  <xacro:property name="lidar_fov" value="6.10865"/>
   <xacro:property name="lidar_range_min" value="0.12"/>
   <xacro:property name="lidar_range_max" value="12"/>
   <xacro:property name="lidar_rate" value="10"/>

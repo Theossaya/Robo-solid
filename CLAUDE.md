@@ -10,7 +10,10 @@ Simulated inspection rover for industrial (oil & gas) facilities. The full plan 
   From WSL, the repo is at `/mnt/c/Users/Blue/Robo-solid`. The ROS workspace is `~/rover_ws` (its `src` symlinks to `ros2_ws/src`). Build with `tools/wsl/build.sh`; colcon is slow on `/mnt/c`.
 - **Key commands:** `python tools/gen_params.py` (regenerate from YAML), `python -m calculations.run_all` (sizing report), `tools/wsl/stage2_suite.sh` (drive tests), `ros2 launch rover_bringup sim.launch.py [gui:=true rviz:=true cameras:=false]`.
 - **Simulation speed:** about 0.45× real time headless without cameras, 0.25× with cameras. Tests run on sim time, so results are valid, just slower.
+- **Long sim jobs (> ~20 min, e.g. the Stage 5 gate):** start them from PowerShell with `Start-Process wsl.exe ... -WindowStyle Hidden` and log to a file. WSL stops the distro when its last `wsl.exe` client exits, so a job started as a child of the agent session dies with the session. Nav2 missions: `tools/wsl/run_mission.sh <label> [--runs N --block --dock --dock-cycles N]`.
 - **Machine limits:** 16 GB RAM and an Intel Iris Xe iGPU. Don't run heavy SolidWorks work and Gazebo at the same time. Keep Gazebo worlds lightweight.
+- **Line endings:** files edited from Windows Python must be written with `newline="
+"` (or `write_bytes`); CRLF breaks shebangs in WSL. `tools/wsl/build.sh` normalises `ros2_ws/src` before every build.
 - **SolidWorks scripting:** run CAD scripts through `cad/scripts/run_sw.ps1` (watchdog for modal dialogs and timeouts). Full rebuild: `cad/scripts/rebuild_all.ps1` (all parts → assembly → `check_part.py all` → `audit_cad.py`). SolidWorks leaked memory and went down after several hours of scripted builds (2026-10-17). Before a long rebuild, ask the user to save and close their own SolidWorks documents.
 
 ## Rules

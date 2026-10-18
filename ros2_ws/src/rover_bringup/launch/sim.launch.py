@@ -3,7 +3,7 @@
 ros2 launch rover_bringup sim.launch.py [gui:=true] [rviz:=true] [world:=test_course.sdf] [thermal:=true]
 """
 from launch import LaunchDescription
-from launch.actions import (DeclareLaunchArgument, IncludeLaunchDescription, RegisterEventHandler,
+from launch.actions import (AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription, RegisterEventHandler,
                             SetEnvironmentVariable)
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
@@ -31,7 +31,9 @@ def generate_launch_description():
         PathJoinSubstitution([gz, "worlds", world]), "'"])
 
     spawner = lambda name: Node(package="controller_manager", executable="spawner",  # noqa: E731
-                                arguments=[name, "--controller-manager-timeout", "60"], output="screen")
+                                arguments=[name, "--controller-manager-timeout", "60",
+                                       # 5 s default switch timeout expired during slow sim start-up (Stage 4 + 5 logs)
+                                       "--switch-timeout", "30"], output="screen")
     spawn_robot = Node(package="ros_gz_sim", executable="create", output="screen",
                        arguments=["-topic", "robot_description", "-name", "inspection_rover",
                                   "-x", LaunchConfiguration("x"), "-y", LaunchConfiguration("y"),
@@ -51,6 +53,9 @@ def generate_launch_description():
         DeclareLaunchArgument("cameras", default_value="true",
                               description="false disables RGB + thermal rendering (faster drive/nav runs)"),
         SetEnvironmentVariable("GALLIUM_DRIVER", "d3d12"),
+        # ros_gz_sim turns package://rover_description/... into model://rover_description/...; Gazebo resolves
+        # that against GZ_SIM_RESOURCE_PATH (without it the CAD visual meshes failed to load, Stage 4-5 logs)
+        AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", PathJoinSubstitution([desc, ".."])),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(PathJoinSubstitution(
                 [FindPackageShare("ros_gz_sim"), "launch", "gz_sim.launch.py"])),
@@ -65,6 +70,8 @@ def generate_launch_description():
         RegisterEventHandler(OnProcessExit(target_action=jsb, on_exit=[
             Node(package="controller_manager", executable="spawner", output="screen",
                  arguments=["diff_drive_controller", "--controller-manager-timeout", "60",
+                                       # 5 s default switch timeout expired during slow sim start-up (Stage 4 + 5 logs)
+                                       "--switch-timeout", "30",
                             # Nav2 (collision monitor, docking) publishes stamped commands on /cmd_vel
                             "--controller-ros-args", "-r /diff_drive_controller/cmd_vel:=/cmd_vel"]),
             spawner("pan_tilt_controller")])),

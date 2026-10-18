@@ -73,13 +73,22 @@ def build():
         box(f"dock_plate_{'l' if sy > 0 else 'r'}", plate_face - 0.01, HOME[1] + sy * 0.05, 0.14, 0.02, 0.03, 0.03, (0.8, 0.6, 0.1))
 
 
-STATIONS_W = {   # id: (x, y, yaw, asset, note)
-    "IP-01": (7.0, 3.55, -math.pi / 2, "PIPE-RACK-R1", "corridor, facing the rack (0.27 m stand-off)"),
-    "IP-02": (6.0, 5.45, math.pi / 2, "PUMP-P101", "pump skid south face (0.39 m)"),
-    "IP-03": (8.0, 6.10, math.pi / 2, "VESSEL-V201", "vessel shell (0.44 m)"),
-    "IP-04": (12.2, 5.0, 0.0, "PIPE-RACK-R2", "rack west face (0.36 m)"),
-    "IP-05": (15.05, 1.35, -math.pi / 2, "VALVE-XV305", "dead-end valve (0.41 m)"),
+STATIONS_W = {   # id: (x, y, yaw, asset, note, camera pan deg, camera tilt deg)
+    # IP-01: the corridor (1.275 m) is too narrow to rotate the body safely (0.96 m sweep + stop margins), so the robot
+    # stops centred, facing along the corridor, and the pan/tilt head aims at the rack (-90 deg = robot's right).
+    "IP-01": (7.0, 3.575, 0.0, "PIPE-RACK-R1", "corridor centre, heading east; camera aims right at the rack", -90.0, 0.0),
+    # IP-02/IP-03: same approach as IP-01. Turning in place 0.4 m from the asset was refused by the RPP collision check
+    # (corner sweep 0.48 m, and sim point turns pivot about the rear axle, D-061), so the robot stops heading west
+    # (its direction of travel from IP-05) and the camera pans right (north) to the asset.
+    "IP-02": (6.0, 5.45, math.pi, "PUMP-P101", "heading west, pump skid south face 0.48 m to the right; camera pans right", -90.0, -20.0),
+    "IP-03": (8.0, 6.10, math.pi, "VESSEL-V201", "heading west, vessel shell 0.53 m to the right; camera pans right", -90.0, 10.0),
+    "IP-04": (12.2, 5.0, 0.0, "PIPE-RACK-R2", "rack west face (0.36 m)", 0.0, 0.0),
+    "IP-05": (15.05, 1.35, -math.pi / 2, "VALVE-XV305", "dead-end valve (0.41 m); turn-around inside the 1.7 m dead-end", 0.0, -10.0),
 }
+# Mission order: never reverse direction inside the corridor (enter from the west, leave to the east); the north
+# stations are visited westbound (IP-03 then IP-02) so each stop is in the direction of travel
+MISSION_ORDER = ["IP-01", "IP-04", "IP-05", "IP-03", "IP-02"]
+BLOCKED_PATH_GOAL = "IP-04"      # reroute around the blocked corridor arrives facing the right way
 
 
 def to_map(x, y, yaw):
@@ -106,7 +115,7 @@ def sdf_model(p):
 def main():
     build()
     markers = []
-    for sid, (x, y, yaw, asset, note) in STATIONS_W.items():
+    for sid, (x, y, yaw, asset, note, _pan, _tilt) in STATIONS_W.items():
         markers.append(f"    <model name='marker_{sid}'><static>true</static><pose>{x} {y} 0.001 0 0 0</pose><link name='l'>"
                        f"<visual name='v'><geometry><cylinder><radius>0.12</radius><length>0.002</length></cylinder></geometry>"
                        f"<material><ambient>0.1 0.6 0.9 1</ambient><diffuse>0.1 0.6 0.9 1</diffuse></material></visual></link></model>")
@@ -138,8 +147,10 @@ def main():
           "home": {"world": {"x": HOME[0], "y": HOME[1], "yaw": HOME[2]}, "map": to_map(*HOME)},
           "home_dock": {"world": {"x": HOME[0], "y": HOME[1], "yaw": HOME[2]}, "map": to_map(*HOME),
                         "note": "dock pose = robot base pose when docked; staging 0.7 m ahead (+x); robot reverses in"},
+          "mission_order": MISSION_ORDER, "blocked_path_goal": BLOCKED_PATH_GOAL,
           "stations": {sid: {"asset": asset, "note": note, "world": {"x": x, "y": y, "yaw": round(yaw, 6)},
-                             "map": to_map(x, y, yaw)} for sid, (x, y, yaw, asset, note) in STATIONS_W.items()}}
+                             "map": to_map(x, y, yaw), "camera_aim_deg": {"pan": pan, "tilt": tilt}}
+                       for sid, (x, y, yaw, asset, note, pan, tilt) in STATIONS_W.items()}}
     STATIONS.parent.mkdir(parents=True, exist_ok=True)
     STATIONS.write_text(yaml.safe_dump(st, sort_keys=False), encoding="utf-8", newline="\n")
     print(f"wrote {WORLD.name} ({len(prims)} primitives, {len(markers)} markers), {SPEC.name}, {STATIONS.name}")
