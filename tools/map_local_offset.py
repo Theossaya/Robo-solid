@@ -57,7 +57,7 @@ def main():
                      "best_shift_m": [round(best[1], 3), round(best[2], 3)], "mean_dist_shifted_m": round(best[0], 4)}
         print(f"{name:34s} cells {sel.sum():5d}  mean d {out[name]['mean_dist_unshifted_m']:.3f} m -> "
               f"shift ({best[1]:+.3f}, {best[2]:+.3f}) m gives {best[0]:.3f} m")
-    (OUT / "map_local_offset.json").write_text(json.dumps(out, indent=2))
+    (OUT / "map_local_offset.json").write_bytes(json.dumps(out, indent=2).encode())
 
 
 if __name__ == "__main__":
