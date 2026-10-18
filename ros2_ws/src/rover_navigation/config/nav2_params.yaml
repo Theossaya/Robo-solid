@@ -2,11 +2,11 @@
 # Template: templates/nav2_params_jazzy_1.3.13.yaml (ROS 2 Jazzy). Changes are in tools/gen_nav.py.
 amcl:
   ros__parameters:
-    alpha1: 0.1
+    alpha1: 0.09
     alpha2: 0.1
     alpha3: 0.1
     alpha4: 0.1
-    alpha5: 0.2
+    alpha5: 0.05
     base_frame_id: base_footprint
     beam_skip_distance: 0.5
     beam_skip_error_threshold: 0.9
@@ -27,16 +27,16 @@ amcl:
     recovery_alpha_fast: 0.0
     recovery_alpha_slow: 0.0
     resample_interval: 1
-    robot_model_type: nav2_amcl::DifferentialMotionModel
+    robot_model_type: nav2_amcl::OmniMotionModel
     save_pose_rate: 0.5
-    sigma_hit: 0.2
+    sigma_hit: 0.1
     tf_broadcast: true
     transform_tolerance: 1.0
     update_min_a: 0.1
     update_min_d: 0.1
-    z_hit: 0.5
+    z_hit: 0.8
     z_max: 0.05
-    z_rand: 0.5
+    z_rand: 0.2
     z_short: 0.05
     scan_topic: scan
     use_sim_time: true
@@ -48,7 +48,7 @@ bt_navigator:
     robot_base_frame: base_footprint
     odom_topic: /odometry/filtered
     bt_loop_duration: 10
-    default_server_timeout: 20
+    default_server_timeout: 500
     wait_for_service_timeout: 1000
     action_server_result_timeout: 900.0
     navigators: [navigate_to_pose, navigate_through_poses]
@@ -79,6 +79,7 @@ controller_server:
       cost_scaling_dist: 0.6, cost_scaling_gain: 1.0, inflation_cost_scaling_factor: 3.0}
     use_sim_time: true
     enable_stamped_cmd_vel: true
+    odom_topic: /odometry/filtered
 local_costmap:
   local_costmap:
     ros__parameters:
@@ -237,9 +238,10 @@ docking_server:
     dock_backwards: true
     dock_prestaging_tolerance: 0.5
     dock_plugins: [simple_charging_dock]
-    simple_charging_dock: {plugin: 'opennav_docking::SimpleChargingDock', docking_threshold: 0.05, staging_x_offset: 0.7, use_external_detection_pose: false,
+    simple_charging_dock: {plugin: 'opennav_docking::SimpleChargingDock', docking_threshold: 0.05, staging_x_offset: -0.7, use_external_detection_pose: false,
       use_battery_status: false, use_stall_detection: false, external_detection_timeout: 1.0, external_detection_translation_x: -0.18, external_detection_translation_y: 0.0,
-      external_detection_rotation_roll: -1.57, external_detection_rotation_pitch: -1.57, external_detection_rotation_yaw: 0.0, filter_coef: 0.1}
+      external_detection_rotation_roll: -1.57, external_detection_rotation_pitch: -1.57, external_detection_rotation_yaw: 0.0, filter_coef: 0.1,
+      staging_yaw_offset: 3.141592653589793}
     controller: {k_phi: 3.0, k_delta: 2.0, v_linear_min: 0.08, v_linear_max: 0.15, use_collision_detection: true, costmap_topic: local_costmap/costmap_raw,
       footprint_topic: local_costmap/published_footprint, transform_tolerance: 0.1, projection_time: 5.0, simulation_step: 0.1, dock_collision_threshold: 0.3}
     use_sim_time: true
@@ -248,10 +250,14 @@ docking_server:
     home_dock:
       type: simple_charging_dock
       frame: map
-      pose: [0.0, 0.0, 0.0]
+      pose: [0.0, 0.0, 3.141593]
 loopback_simulator:
   ros__parameters: {base_frame_id: base_footprint, odom_frame_id: odom, map_frame_id: map, scan_frame_id: base_scan, update_duration: 0.02, scan_range_min: 0.05,
     scan_range_max: 30.0, scan_angle_min: -3.1415, scan_angle_max: 3.1415, scan_angle_increment: 0.02617, scan_use_inf: true, use_sim_time: true}
+lifecycle_manager_navigation:
+  ros__parameters: {use_sim_time: true, bond_timeout: 30.0}
+lifecycle_manager_localization:
+  ros__parameters: {use_sim_time: true, bond_timeout: 30.0}
 slam_toolbox:
   ros__parameters: {solver_plugin: 'solver_plugins::CeresSolver', ceres_linear_solver: SPARSE_NORMAL_CHOLESKY, ceres_preconditioner: SCHUR_JACOBI,
     ceres_trust_strategy: LEVENBERG_MARQUARDT, ceres_dogleg_type: TRADITIONAL_DOGLEG, ceres_loss_function: None, odom_frame: odom, map_frame: map,

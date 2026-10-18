@@ -25,3 +25,5 @@ results/**/*.log
 # Local tools
 tools/vendor/
 results/**/sim_*.log
+results/**/*_failed_bringup_*.log
+results/**/gate_console.log

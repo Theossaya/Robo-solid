@@ -1,0 +1,10 @@
+Nav2 active (bring-up attempt 1)
+run 1 IP-01: SUCCEEDED err 0.0957 m / -0.76 deg (58.0 s) amcl err 0.112 m, max 0.2214 m
+run 1 IP-04: SUCCEEDED err 0.2076 m / 4.72 deg (183.8 s) amcl err 0.0925 m, max 0.2411 m
+run 1 IP-05: SUCCEEDED err 0.1289 m / 3.54 deg (236.9 s) amcl err 0.0598 m, max 0.2651 m
+run 1 IP-03: SUCCEEDED err 0.1334 m / 1.88 deg (486.1 s) amcl err 0.0594 m, max 0.3802 m
+run 1 IP-02: SUCCEEDED err 0.1318 m / 5.28 deg (70.6 s) amcl err 0.048 m, max 0.1482 m
+run 2 IP-01: SUCCEEDED err 0.0841 m / 2.79 deg (101.7 s) amcl err 0.0527 m, max 0.2779 m
+run 2 IP-04: SUCCEEDED err 0.2145 m / 4.85 deg (125.7 s) amcl err 0.1137 m, max 0.2035 m
+run 2 IP-05: SUCCEEDED err 0.0989 m / 4.65 deg (241.5 s) amcl err 0.0165 m, max 0.252 m
+run 2 IP-03: FAILED err 0.2027 m / 16.53 deg (383.7 s) amcl err 0.1859 m, max 0.4486 m

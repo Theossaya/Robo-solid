@@ -20,40 +20,56 @@ home_dock:
     yaw: 0.0
   note: dock pose = robot base pose when docked; staging 0.7 m ahead (+x); robot reverses
     in
+mission_order:
+- IP-01
+- IP-04
+- IP-05
+- IP-03
+- IP-02
+blocked_path_goal: IP-04
 stations:
   IP-01:
     asset: PIPE-RACK-R1
-    note: corridor, facing the rack (0.27 m stand-off)
+    note: corridor centre, heading east; camera aims right at the rack
     world:
       x: 7.0
-      y: 3.55
-      yaw: -1.570796
+      y: 3.575
+      yaw: 0.0
     map:
       x: 5.8
-      y: 1.55
-      yaw: -1.570796
+      y: 1.575
+      yaw: 0.0
+    camera_aim_deg:
+      pan: -90.0
+      tilt: 0.0
   IP-02:
     asset: PUMP-P101
-    note: pump skid south face (0.39 m)
+    note: heading west, pump skid south face 0.48 m to the right; camera pans right
     world:
       x: 6.0
       y: 5.45
-      yaw: 1.570796
+      yaw: 3.141593
     map:
       x: 4.8
       y: 3.45
-      yaw: 1.570796
+      yaw: 3.141593
+    camera_aim_deg:
+      pan: -90.0
+      tilt: -20.0
   IP-03:
     asset: VESSEL-V201
-    note: vessel shell (0.44 m)
+    note: heading west, vessel shell 0.53 m to the right; camera pans right
     world:
       x: 8.0
       y: 6.1
-      yaw: 1.570796
+      yaw: 3.141593
     map:
       x: 6.8
       y: 4.1
-      yaw: 1.570796
+      yaw: 3.141593
+    camera_aim_deg:
+      pan: -90.0
+      tilt: 10.0
   IP-04:
     asset: PIPE-RACK-R2
     note: rack west face (0.36 m)
@@ -65,9 +81,12 @@ stations:
       x: 11.0
       y: 3.0
       yaw: 0.0
+    camera_aim_deg:
+      pan: 0.0
+      tilt: 0.0
   IP-05:
     asset: VALVE-XV305
-    note: dead-end valve (0.41 m)
+    note: dead-end valve (0.41 m); turn-around inside the 1.7 m dead-end
     world:
       x: 15.05
       y: 1.35
@@ -76,3 +95,6 @@ stations:
       x: 13.85
       y: -0.65
       yaw: -1.570796
+    camera_aim_deg:
+      pan: 0.0
+      tilt: -10.0

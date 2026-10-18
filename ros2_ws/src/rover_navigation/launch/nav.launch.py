@@ -6,9 +6,10 @@
 ros2 launch rover_navigation nav.launch.py [mode:=amcl] [map:=<yaml>] [rviz:=false] [gui:=false] [payload:=false]
 """
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
+from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
+from launch_ros.actions import SetParameter
 from launch_ros.substitutions import FindPackageShare
 
 import yaml
@@ -23,6 +24,10 @@ def generate_launch_description():
     home = stations["home"]["world"]
     mode = LaunchConfiguration("mode")
     params = PathJoinSubstitution([nav, "config", "nav2_params.yaml"])
+    # nav2_bringup starts the lifecycle managers without the params file; apply the generated bond timeout to every
+    # node in the Nav2 group (nodes that do not declare it ignore it)
+    nav2_yaml = yaml.safe_load((Path(get_package_share_directory("rover_navigation")) / "config" / "nav2_params.yaml").read_text())
+    bond_timeout = float(nav2_yaml["lifecycle_manager_navigation"]["ros__parameters"]["bond_timeout"])
 
     sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(PathJoinSubstitution([FindPackageShare("rover_bringup"), "launch", "sim.launch.py"])),
@@ -44,5 +49,5 @@ def generate_launch_description():
         DeclareLaunchArgument("cameras", default_value="false"),
         DeclareLaunchArgument("payload", default_value="false"),
         sim,
-        TimerAction(period=20.0, actions=[nav2]),     # let Gazebo, controllers and the EKF come up first
+        TimerAction(period=20.0, actions=[GroupAction([SetParameter("bond_timeout", bond_timeout), nav2])]),  # after Gazebo/EKF
     ])

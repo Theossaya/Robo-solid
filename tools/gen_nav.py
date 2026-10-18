@@ -6,6 +6,7 @@ Called from tools/gen_params.py.
 """
 import copy
 import json
+import math
 from pathlib import Path
 
 import yaml
@@ -48,8 +49,17 @@ def nav2_params(p: dict, header: str) -> str:
               "laser_min_range": p["sensors"]["lidar"]["range_min"], "max_beams": n["amcl_max_beams"],
               "update_min_d": 0.10, "update_min_a": 0.10, "set_initial_pose": True,
               "initial_pose": {"x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0}})    # map origin = home pose (SLAM started there)
+    a.update({k: n["amcl_laser"][k] for k in ("sigma_hit", "z_hit", "z_rand")})
+    if n["amcl_motion_model"] == "omni":
+        # Omni model: alpha1 sets translation AND strafe noise from rotation, the diff model has no strafe term.
+        # A skid-steer turning about an offset centre moves sideways by ~offset per radian (Stage 5 spin test).
+        a.update({"robot_model_type": "nav2_amcl::OmniMotionModel", "alpha1": round(n["amcl_rot_to_trans_sd_per_rad"] ** 2, 4),
+                  "alpha2": 0.1, "alpha3": 0.1, "alpha4": 0.1, "alpha5": 0.05})
 
     c = d["controller_server"]["ros__parameters"]
+    # Not in the Jazzy template, so it defaulted to "odom" (no publisher): RPP then saw zero speed and its
+    # accel-limited rotate-to-heading stayed at max_angular_accel * dt = 0.075 rad/s (smoke mission 3)
+    c["odom_topic"] = "/odometry/filtered"
     # PoseProgressChecker also counts rotation: SimpleProgressChecker aborted legs that had arrived and were
     # rotating to the final heading (first Stage 5 mapping run)
     c["progress_checker"] = {"plugin": "nav2_controller::PoseProgressChecker", "required_movement_radius": 0.25,
@@ -96,6 +106,13 @@ def nav2_params(p: dict, header: str) -> str:
     d["planner_server"]["ros__parameters"]["GridBased"].update({"allow_unknown": True, "tolerance": 0.25})
     d["bt_navigator"]["ros__parameters"]["robot_base_frame"] = "base_footprint"
     d["bt_navigator"]["ros__parameters"]["odom_topic"] = "/odometry/filtered"
+    # 20 ms (template) expired while the planner acknowledged a replanning goal under load: IP-01 aborted (smoke 6)
+    d["bt_navigator"]["ros__parameters"]["default_server_timeout"] = n["bt_server_timeout_ms"]
+    # Lifecycle-manager bonds use the wall clock; a CPU stall of > 4 s (default) made both managers shut Nav2 down
+    # (gate attempt 2). nav2_bringup does not pass this file to the managers, so nav.launch.py reads the value from
+    # here and sets it with a scoped SetParameter.
+    for lm in ("lifecycle_manager_navigation", "lifecycle_manager_localization"):
+        d.setdefault(lm, {})["ros__parameters"] = {"use_sim_time": True, "bond_timeout": n["lifecycle_bond_timeout_s"]}
 
     vs = d["velocity_smoother"]["ros__parameters"]
     vs.update({"max_velocity": [n["max_linear_vel"], 0.0, n["max_angular_vel"]],
@@ -119,12 +136,17 @@ def nav2_params(p: dict, header: str) -> str:
     st = yaml.safe_load(STATIONS.read_text()) if STATIONS.exists() else None
     dk.update({"base_frame": "base_footprint", "dock_backwards": True,     # charging contacts are on the rear bumper
                "dock_approach_timeout": 60.0})
-    dk["simple_charging_dock"].update({"use_external_detection_pose": False, "staging_x_offset": 0.7,
-                                       "docking_threshold": 0.05})
+    # Backward-docking convention (opennav_docking 1.3.13): the dock pose points from staging INTO the dock (robot
+    # docked heading + pi). The server projects its control target 0.25 m along that yaw (past the plates) and flips the
+    # target yaw back by pi. With the dock yaw = robot heading, the target landed 0.25 m in front of the dock and the
+    # robot spun at the control-law singularity (isolated dock test, 3/3 failed). Staging stays 0.7 m out, robot facing out.
+    dk["simple_charging_dock"].update({"use_external_detection_pose": False, "staging_x_offset": -0.7,
+                                       "staging_yaw_offset": math.pi, "docking_threshold": 0.05})
     if st:
         h = st["home_dock"]["map"]
         dk["docks"] = ["home_dock"]
-        dk["home_dock"] = {"type": "simple_charging_dock", "frame": "map", "pose": [h["x"], h["y"], h["yaw"]]}
+        dk["home_dock"] = {"type": "simple_charging_dock", "frame": "map",
+                           "pose": [h["x"], h["y"], round(math.atan2(math.sin(h["yaw"] + math.pi), math.cos(h["yaw"] + math.pi)), 6)]}
     dk["controller"].update({"v_linear_min": 0.08, "v_linear_max": 0.15})
 
     # SLAM Toolbox reads its block from this same file (nav2_bringup slam_launch.py passes params_file through)

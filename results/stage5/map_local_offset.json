@@ -1,0 +1,47 @@
+{
+  "home (world x 0-4, y 0-4.3)": {
+    "cells": 185,
+    "mean_dist_unshifted_m": 0.038,
+    "best_shift_m": [
+      -0.025,
+      -0.05
+    ],
+    "mean_dist_shifted_m": 0.0118
+  },
+  "corridor R1 (x 4-11, y 2.9-4.3)": {
+    "cells": 422,
+    "mean_dist_unshifted_m": 0.0307,
+    "best_shift_m": [
+      -0.025,
+      -0.025
+    ],
+    "mean_dist_shifted_m": 0.0217
+  },
+  "north area (x 4-11, y 4.3-10)": {
+    "cells": 845,
+    "mean_dist_unshifted_m": 0.022,
+    "best_shift_m": [
+      0.0,
+      0.0
+    ],
+    "mean_dist_shifted_m": 0.022
+  },
+  "east R2 / dead-end (x 11-16)": {
+    "cells": 989,
+    "mean_dist_unshifted_m": 0.0209,
+    "best_shift_m": [
+      0.0,
+      -0.025
+    ],
+    "mean_dist_shifted_m": 0.0207
+  },
+  "south (x 4-11, y 0-2.85)": {
+    "cells": 233,
+    "mean_dist_unshifted_m": 0.0446,
+    "best_shift_m": [
+      -0.225,
+      -0.05
+    ],
+    "mean_dist_shifted_m": 0.018
+  }
+}
