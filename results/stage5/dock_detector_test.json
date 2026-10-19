@@ -1,0 +1,109 @@
+{
+  "true_dock_world": [
+    1.2,
+    2.0,
+    3.141592653589793
+  ],
+  "poses": [
+    {
+      "pose": "docked",
+      "robot_world": [
+        1.2,
+        2.0,
+        -0.0
+      ],
+      "detections": 17,
+      "rate_hz": 4.2,
+      "pos_err_mean_m": 0.0031,
+      "pos_err_max_m": 0.0092,
+      "yaw_err_mean_deg": 0.01,
+      "yaw_err_maxabs_deg": 0.53
+    },
+    {
+      "pose": "staging",
+      "robot_world": [
+        1.814,
+        1.998,
+        -0.036
+      ],
+      "detections": 17,
+      "rate_hz": 4.2,
+      "pos_err_mean_m": 0.0052,
+      "pos_err_max_m": 0.0137,
+      "yaw_err_mean_deg": 0.07,
+      "yaw_err_maxabs_deg": 0.98
+    },
+    {
+      "pose": "left_15cm_+9deg",
+      "robot_world": [
+        1.871,
+        2.054,
+        0.056
+      ],
+      "detections": 9,
+      "rate_hz": 2.2,
+      "pos_err_mean_m": 0.0072,
+      "pos_err_max_m": 0.0129,
+      "yaw_err_mean_deg": -0.0,
+      "yaw_err_maxabs_deg": 1.07
+    },
+    {
+      "pose": "right_15cm_-9deg",
+      "robot_world": [
+        1.914,
+        1.971,
+        -0.081
+      ],
+      "detections": 17,
+      "rate_hz": 4.2,
+      "pos_err_mean_m": 0.0059,
+      "pos_err_max_m": 0.0157,
+      "yaw_err_mean_deg": 0.23,
+      "yaw_err_maxabs_deg": 1.58
+    },
+    {
+      "pose": "left_35cm",
+      "robot_world": [
+        1.971,
+        2.119,
+        -0.071
+      ],
+      "detections": 16,
+      "rate_hz": 4.0,
+      "pos_err_mean_m": 0.0071,
+      "pos_err_max_m": 0.0153,
+      "yaw_err_mean_deg": -0.23,
+      "yaw_err_maxabs_deg": 1.2
+    },
+    {
+      "pose": "right_35cm",
+      "robot_world": [
+        2.031,
+        1.922,
+        0.039
+      ],
+      "detections": 16,
+      "rate_hz": 4.0,
+      "pos_err_mean_m": 0.0061,
+      "pos_err_max_m": 0.0112,
+      "yaw_err_mean_deg": 0.36,
+      "yaw_err_maxabs_deg": 1.66
+    },
+    {
+      "pose": "far_1.0m_+17deg",
+      "robot_world": [
+        2.152,
+        2.001,
+        0.21
+      ],
+      "detections": 15,
+      "rate_hz": 3.8,
+      "pos_err_mean_m": 0.0123,
+      "pos_err_max_m": 0.0263,
+      "yaw_err_mean_deg": 0.34,
+      "yaw_err_maxabs_deg": 1.67
+    }
+  ],
+  "pass": false,
+  "criteria": ">= 5 detections received in 4 s, position error <= 0.025 m, yaw error <= 2 deg at every pose"
+}

@@ -510,12 +510,12 @@
    "kind": "box",
    "name": "dock_body",
    "pose": [
-    0.6659999999999999,
+    0.659,
     2.0,
     0.125
    ],
    "size": [
-    0.33199999999999996,
+    0.31799999999999995,
     0.3,
     0.25
    ],
@@ -530,7 +530,7 @@
    "kind": "box",
    "name": "dock_plate_l",
    "pose": [
-    0.842,
+    0.828,
     2.05,
     0.14
    ],
@@ -544,13 +544,14 @@
     0.6,
     0.1
    ],
-   "collide": true
+   "collide": true,
+   "contact_topic": "/dock/contact_l"
   },
   {
    "kind": "box",
    "name": "dock_plate_r",
    "pose": [
-    0.842,
+    0.828,
     1.95,
     0.14
    ],
@@ -563,6 +564,27 @@
     0.8,
     0.6,
     0.1
+   ],
+   "collide": true,
+   "contact_topic": "/dock/contact_r"
+  },
+  {
+   "kind": "box",
+   "name": "dock_target",
+   "pose": [
+    0.6849999999999999,
+    2.0,
+    0.35
+   ],
+   "size": [
+    0.03,
+    0.6,
+    0.2
+   ],
+   "colour": [
+    0.9,
+    0.9,
+    0.2
    ],
    "collide": true
   }

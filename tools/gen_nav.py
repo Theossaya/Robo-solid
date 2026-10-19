@@ -135,19 +135,34 @@ def nav2_params(p: dict, header: str) -> str:
     dk = d["docking_server"]["ros__parameters"]
     st = yaml.safe_load(STATIONS.read_text()) if STATIONS.exists() else None
     dk.update({"base_frame": "base_footprint", "dock_backwards": True,     # charging contacts are on the rear bumper
-               "dock_approach_timeout": 60.0})
+               # pushing against the dock for the 60 s default made the wheels slip and odometry drift by metres
+               "dock_approach_timeout": n["dock_detection"]["approach_timeout_s"]})
     # Backward-docking convention (opennav_docking 1.3.13): the dock pose points from staging INTO the dock (robot
     # docked heading + pi). The server projects its control target 0.25 m along that yaw (past the plates) and flips the
     # target yaw back by pi. With the dock yaw = robot heading, the target landed 0.25 m in front of the dock and the
     # robot spun at the control-law singularity (isolated dock test, 3/3 failed). Staging stays 0.7 m out, robot facing out.
-    dk["simple_charging_dock"].update({"use_external_detection_pose": False, "staging_x_offset": -0.7,
-                                       "staging_yaw_offset": math.pi, "docking_threshold": 0.05})
+    dk["simple_charging_dock"].update({"staging_x_offset": -(st["home_dock"]["staging_offset"] if st else 0.7),
+                                       "staging_yaw_offset": math.pi,
+                                       "docking_threshold": n["dock_detection"]["docking_threshold_m"]})
+    # F5: the dock pose comes from the LiDAR target (dock_detector.py), which already publishes it in the convention
+    # above, so all detection offsets are zero. Without it, docking used the AMCL pose and stopped 0.19 m short
+    # after a mission (Stage 5 gate).
+    dk["simple_charging_dock"].update({"use_external_detection_pose": n["dock_detection"]["enabled"],
+                                       "external_detection_timeout": n["dock_detection"]["timeout_s"],
+                                       "external_detection_translation_x": 0.0, "external_detection_translation_y": 0.0,
+                                       "external_detection_rotation_roll": 0.0, "external_detection_rotation_pitch": 0.0,
+                                       "external_detection_rotation_yaw": 0.0,
+                                       # docked = contacts closed: charging current on /battery_state (sim: sim_charger.py)
+                                       "use_battery_status": n["dock_detection"]["use_charge_detection"],
+                                       "charging_threshold": 0.5})
     if st:
         h = st["home_dock"]["map"]
         dk["docks"] = ["home_dock"]
         dk["home_dock"] = {"type": "simple_charging_dock", "frame": "map",
                            "pose": [h["x"], h["y"], round(math.atan2(math.sin(h["yaw"] + math.pi), math.cos(h["yaw"] + math.pi)), 6)]}
-    dk["controller"].update({"v_linear_min": 0.08, "v_linear_max": 0.15})
+    dk["controller"].update({"v_linear_min": 0.08, "v_linear_max": 0.15,
+                             # heading gain: final yaw at the pads <= ~1 deg in the offline replica (tools/dock_law_check.py)
+                             "k_phi": n["dock_detection"]["controller_k_phi"]})
 
     # SLAM Toolbox reads its block from this same file (nav2_bringup slam_launch.py passes params_file through)
     d["slam_toolbox"] = yaml.safe_load(slam_params(p, header))["slam_toolbox"]

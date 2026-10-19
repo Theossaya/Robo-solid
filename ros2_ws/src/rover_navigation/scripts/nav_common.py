@@ -93,3 +93,63 @@ def dist_to_box(pts, cx, cy, sx, sy):
         d = math.hypot(max(dx, 0), max(dy, 0)) if (dx > 0 or dy > 0) else max(dx, dy)
         best = min(best, d)
     return best
+
+
+class DockAligner:
+    """Dock-relative staging (F5). After a mission AMCL can be ~0.15 m off, so a staging pose taken from the map leaves
+    the robot up to ~0.2 m off the dock axis, and the reversing approach then reaches the pads 20 deg askew (sim point
+    turns pivot about the rear axle, D-061). The LiDAR dock detection gives the robot's offset from the dock axis
+    directly; when it is too large, navigate to a staging pose computed from the detection and check again."""
+
+    def __init__(self, node, staging_offset, max_lateral=0.05, max_heading=math.radians(5.0)):
+        from tf2_ros import Buffer, TransformListener
+        self.node, self.so = node, staging_offset
+        self.max_lat, self.max_hdg = max_lateral, max_heading
+        self.det, self.t_rx = None, 0.0
+        node.create_subscription(PoseStamped, "/detected_dock_pose", self._cb, 10)
+        self.buf = Buffer()
+        self.tl = TransformListener(self.buf, node)
+
+    def _cb(self, m):
+        import time
+        self.det, self.t_rx = m, time.monotonic()
+
+    def fresh(self, max_age=2.0):
+        """Latest detection if received within max_age s of wall time (BasicNavigator runs on wall time, the
+        detection stamps are sim time, so their ages cannot be compared directly)."""
+        import time
+        return self.det if self.det is not None and time.monotonic() - self.t_rx <= max_age else None
+
+    def offset(self):
+        """(lateral m, heading error rad, distance along the axis m) of the robot w.r.t. the dock axis, or None."""
+        m = self.fresh()
+        if m is None:
+            return None
+        dx, dy = m.pose.position.x, m.pose.position.y
+        out = 2 * math.atan2(m.pose.orientation.z, m.pose.orientation.w) + math.pi    # docked heading, base frame
+        rx = math.cos(-out) * -dx - math.sin(-out) * -dy
+        ry = math.sin(-out) * -dx + math.cos(-out) * -dy
+        return ry, wrap(-out), rx
+
+    def aligned(self):
+        o = self.offset()
+        return o is not None and abs(o[0]) <= self.max_lat and abs(o[1]) <= self.max_hdg
+
+    def staging_goal(self, nav):
+        """Staging pose (map frame) computed from the latest detection, or None."""
+        from rclpy.time import Time
+        m = self.fresh()
+        if m is None:
+            return None
+        try:
+            t = self.buf.lookup_transform("map", "base_footprint", Time())
+        except Exception:
+            return None
+        dx, dy = m.pose.position.x, m.pose.position.y
+        out = 2 * math.atan2(m.pose.orientation.z, m.pose.orientation.w) + math.pi
+        sx, sy = dx + self.so * math.cos(out), dy + self.so * math.sin(out)          # base frame
+        q = t.transform.rotation
+        ty = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        mx = t.transform.translation.x + math.cos(ty) * sx - math.sin(ty) * sy
+        my = t.transform.translation.y + math.sin(ty) * sx + math.cos(ty) * sy
+        return pose_stamped(nav, mx, my, wrap(ty + out))

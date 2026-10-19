@@ -9,7 +9,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
-from launch_ros.actions import SetParameter
+from launch_ros.actions import Node, SetParameter
 from launch_ros.substitutions import FindPackageShare
 
 import yaml
@@ -50,4 +50,9 @@ def generate_launch_description():
         DeclareLaunchArgument("payload", default_value="false"),
         sim,
         TimerAction(period=20.0, actions=[GroupAction([SetParameter("bond_timeout", bond_timeout), nav2])]),  # after Gazebo/EKF
+        # F5: LiDAR dock target -> /detected_dock_pose for opennav_docking (tested alone: dock_detector_test.py)
+        Node(package="rover_navigation", executable="dock_detector.py", name="dock_detector", output="screen",
+             parameters=[{"use_sim_time": True}]),
+        # SIM-ONLY: dock pad contact sensors -> /battery_state charging, standing in for the charger / battery monitor
+        Node(package="rover_gazebo", executable="sim_charger.py", name="sim_charger", output="screen"),
     ])

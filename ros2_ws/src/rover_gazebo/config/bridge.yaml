@@ -29,6 +29,17 @@
   ros_type_name: sensor_msgs/msg/Image
   gz_type_name: gz.msgs.Image
   direction: GZ_TO_ROS
+# Dock pad contact sensors (world side): consumed only by sim_charger.py, the stand-in for the charger's current sensing
+- ros_topic_name: /dock/contact_l
+  gz_topic_name: /dock/contact_l
+  ros_type_name: ros_gz_interfaces/msg/Contacts
+  gz_type_name: gz.msgs.Contacts
+  direction: GZ_TO_ROS
+- ros_topic_name: /dock/contact_r
+  gz_topic_name: /dock/contact_r
+  ros_type_name: ros_gz_interfaces/msg/Contacts
+  gz_type_name: gz.msgs.Contacts
+  direction: GZ_TO_ROS
 # Evaluation only (ground truth), never consumed by the robot stack
 - ros_topic_name: /ground_truth/odom
   gz_topic_name: /ground_truth/odom
