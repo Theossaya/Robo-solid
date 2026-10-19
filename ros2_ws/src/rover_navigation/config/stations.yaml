@@ -18,8 +18,19 @@ home_dock:
     x: 0.0
     y: 0.0
     yaw: 0.0
-  note: dock pose = robot base pose when docked; staging 0.7 m ahead (+x); robot reverses
+  note: dock pose = robot base pose when docked; staging ahead (+x); robot reverses
     in
+  staging_offset: 1.0
+  lidar_target:
+    face_offset: 0.5
+    width: 0.6
+    thickness: 0.03
+    z_bottom: 0.25
+    z_top: 0.45
+  contact_pads:
+    y: 0.05
+    width: 0.03
+    travel: 0.01
 mission_order:
 - IP-01
 - IP-04

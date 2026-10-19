@@ -36,6 +36,35 @@ Legs not SUCCEEDED: none
 | 2 | 0.0828 | SUCCEEDED | 0.0563 / 0.49 | 10.8 |
 | 3 | 0.0709 | SUCCEEDED | 0.0692 / 2.29 | 11.1 |
 
+## F5 docking: LiDAR dock detection + contact closure (`mission_f5.json`, D-070 – D-081)
+
+**Ground-truth contact 8/8** (each robot contact on its pad and within the 10 mm pad travel). Missions in this run: 2/2 with every leg SUCCEEDED.
+
+| Dock | Nav2 result | Axial, mm | Lateral, mm | Yaw, deg | Contact | Pre-alignment (lateral m, heading deg, distance m) |
+|---|---|---|---|---|---|---|
+| after mission 1 | SUCCEEDED | -1.6 | 10.7 | 0.52 | True | [[0.15, -10.8, 1.291], [0.077, -2.4, 1.089], [0.01, -5.3, 1.081]] |
+| after mission 2 | SUCCEEDED | -0.8 | 17.7 | 1.48 | True | [[0.169, -10.2, 1.293], [-0.014, -5.7, 1.126], [-0.006, -6.1, 1.127]] |
+| cycle 1 | SUCCEEDED | 1.9 | -17.5 | -3.82 | True | [[-0.034, -5.1, 0.902], [-0.004, -3.9, 0.911]] |
+| cycle 2 | SUCCEEDED | 0.4 | -7.9 | -2.15 | True | [[-0.009, -1.6, 0.902]] |
+| cycle 3 | SUCCEEDED | -2.2 | -5.5 | -0.04 | True | [[-0.001, -2.1, 0.911]] |
+| cycle 4 | SUCCEEDED | -2.0 | -5.1 | -0.09 | True | [[-0.032, -3.9, 0.914]] |
+| cycle 5 | SUCCEEDED | -1.2 | -9.9 | -0.79 | True | [[0.004, -3.6, 0.89]] |
+| cycle 6 | SUCCEEDED | -0.6 | 5.0 | 1.39 | True | [[0.021, 6.7, 0.923], [0.01, 5.4, 0.923], [0.01, 5.4, 0.923]] |
+
+## Dock detector, isolated (`dock_detector_test.json`)
+
+Criteria: >= 5 detections received in 4 s, position error <= 0.025 m, yaw error <= 2 deg at every pose. Result: **FAIL**.
+
+| Pose | Detections | Position error mean / max, m | Yaw error max, deg |
+|---|---|---|---|
+| docked | 17 | 0.0031 / 0.0092 | 0.53 |
+| staging | 17 | 0.0052 / 0.0137 | 0.98 |
+| left_15cm_+9deg | 9 | 0.0072 / 0.0129 | 1.07 |
+| right_15cm_-9deg | 17 | 0.0059 / 0.0157 | 1.58 |
+| left_35cm | 16 | 0.0071 / 0.0153 | 1.2 |
+| right_35cm | 16 | 0.0061 / 0.0112 | 1.66 |
+| far_1.0m_+17deg | 15 | 0.0123 / 0.0263 | 1.67 |
+
 ## Mapping (SLAM Toolbox)
 
 - Exploration route 16/16 legs; SLAM vs truth max 0.39 m during mapping.

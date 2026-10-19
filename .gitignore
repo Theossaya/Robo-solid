@@ -27,3 +27,4 @@ tools/vendor/
 results/**/sim_*.log
 results/**/*_failed_bringup_*.log
 results/**/gate_console.log
+results/**/dock_detector_node.log

@@ -17,13 +17,16 @@ import time
 from pathlib import Path
 
 import rclpy
+import yaml
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 from rclpy.duration import Duration
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nav_common import REPO, AmclPose, GroundTruth, dist_to_box, footprint_points, pose_stamped, stations, wrap  # noqa: E402
+from nav_common import REPO, AmclPose, DockAligner, GroundTruth, dist_to_box, footprint_points, pose_stamped, stations, wrap  # noqa: E402
 
-DOCK_CONTACT = (0.05, 5.0)      # ground-truth docked tolerance (m, deg): Nav2 judges docking from AMCL only
+# Ground-truth contact check, per robot charging contact (robot_params packaging.charging_contacts, CAD): the contact must
+# overlap its dock pad laterally and sit within DOCK_TRAVEL of its nominal docked position along the docking axis
+# (spring travel of the dock pads, engineering assumption A, from stations.yaml home_dock.contact_pads.travel).
 BLOCK = {"x": 5.0, "y": 3.55, "sx": 0.40, "sy": 1.30, "sz": 0.60}     # world; spans the corridor (y 2.925..4.2)
 
 
@@ -79,11 +82,62 @@ def go(nav, gt, goal_w, home, timeout_s=600, monitor=None, amcl=None):
     return out
 
 
-def dock(nav, gt, home, dock_id="home_dock", nav_to_dock=True, amcl=None, cmd=None):
+def dock_recorder(nav):
+    """Latest command, dock detection, filtered dock pose and odometry, for the docking trajectory log."""
+    from geometry_msgs.msg import PoseStamped, TwistStamped
+    from nav_msgs.msg import Odometry
+    rec = {}
+    nav.create_subscription(TwistStamped, "/cmd_vel", lambda m: rec.__setitem__("m", m), 10)
+    nav.create_subscription(PoseStamped, "/detected_dock_pose", lambda m: rec.__setitem__("det", m), 10)
+    nav.create_subscription(PoseStamped, "/filtered_dock_pose", lambda m: rec.__setitem__("filt", m), 10)
+    nav.create_subscription(Odometry, "/odometry/filtered", lambda m: rec.__setitem__("odom", m.pose), 10)
+    return rec
+
+
+def contact_check(ax, lat, dyaw):
+    """Each robot contact (base frame (-cx, +-cy)) vs its pad, in the dock frame (x along the robot's docked heading)."""
+    cc = yaml.safe_load((REPO / "config/robot_params.yaml").read_text())["packaging"]
+    g = yaml.safe_load((REPO / "config/robot_params.yaml").read_text())["geometry"]
+    c = cc["charging_contacts"]
+    cx = g["chassis_length"] / 2 + cc["bumper"]["depth"] + c["protrusion"]
+    pads = stations()["home_dock"]["contact_pads"]
+    res = []
+    for sy in (1, -1):
+        px = ax + math.cos(dyaw) * -cx - math.sin(dyaw) * sy * c["y"]
+        py = lat + math.sin(dyaw) * -cx + math.cos(dyaw) * sy * c["y"]
+        d_ax, d_lat = px + cx, py - sy * pads["y"]
+        ok = abs(d_ax) <= pads["travel"] and abs(d_lat) <= (c["width"] + pads["width"]) / 2
+        res.append({"side": "left" if sy > 0 else "right", "axial_m": round(d_ax, 4), "lateral_m": round(d_lat, 4), "ok": ok})
+    return res
+
+
+def prealign(nav, aligner, tries=3):
+    """Dock-relative staging: correct the staging pose from the dock detection until on the dock axis (D-080)."""
+    log = []
+    for _ in range(tries):
+        t0 = nav.get_clock().now()
+        while aligner.offset() is None and nav.get_clock().now() - t0 < Duration(seconds=3.0):
+            rclpy.spin_once(nav, timeout_sec=0.1)
+        o = aligner.offset()
+        log.append(None if o is None else [round(o[0], 3), round(math.degrees(o[1]), 1), round(o[2], 3)])
+        if o is None or aligner.aligned():
+            break
+        goal = aligner.staging_goal(nav)
+        if goal is None:
+            break
+        nav.goToPose(goal)
+        while not nav.isTaskComplete():
+            rclpy.spin_once(nav, timeout_sec=0.1)
+    return log
+
+
+def dock(nav, gt, home, dock_id="home_dock", nav_to_dock=True, amcl=None, cmd=None, aligner=None):
     """DockRobot (nav2_msgs in Jazzy) through BasicNavigator: navigate to staging, then reverse onto the dock.
+    With an aligner, the staging pose is first corrected from the dock detection (prealign).
     With amcl/cmd given, the trajectory (ground truth, AMCL, command) is sampled every 0.5 s of sim time."""
+    align_log = prealign(nav, aligner) if aligner else None
     t0 = nav.get_clock().now()
-    nav.dockRobotByID(dock_id, nav_to_dock=nav_to_dock)
+    nav.dockRobotByID(dock_id, nav_to_dock=nav_to_dock and not (align_log and align_log[-1] is not None))
     traj, next_t = [], 0.0
     while not nav.isTaskComplete():
         rclpy.spin_once(nav, timeout_sec=0.1)
@@ -91,9 +145,16 @@ def dock(nav, gt, home, dock_id="home_dock", nav_to_dock=True, amcl=None, cmd=No
         if cmd is not None and t >= next_t:
             next_t = t + 0.5
             g, a, c = gt.world(), amcl.world() if amcl else None, cmd.get("m")
+            pose2 = lambda m: [round(m.pose.position.x, 3), round(m.pose.position.y, 3),  # noqa: E731
+                               round(2 * math.atan2(m.pose.orientation.z, m.pose.orientation.w), 3)]
+            o = cmd.get("odom")
             traj.append({"t": round(t, 1), "gt": [round(v, 3) for v in g] if g else None,
                          "amcl": [round(v, 3) for v in a] if a else None,
-                         "cmd": [round(c.twist.linear.x, 3), round(c.twist.angular.z, 3)] if c else None})
+                         "cmd": [round(c.twist.linear.x, 3), round(c.twist.angular.z, 3)] if c else None,
+                         # detection in base_footprint, filtered dock pose and robot pose in odom (docking debug)
+                         "det_base": pose2(cmd["det"]) if "det" in cmd else None,
+                         "filt_odom": pose2(cmd["filt"]) if "filt" in cmd else None,
+                         "odom": pose2(o) if o else None})
         if t > 900:
             nav.cancelTask()
     res = nav.getResult()
@@ -101,7 +162,13 @@ def dock(nav, gt, home, dock_id="home_dock", nav_to_dock=True, amcl=None, cmd=No
     out = {"result": str(res).split(".")[-1], "sim_time_s": round((nav.get_clock().now() - t0).nanoseconds * 1e-9, 1),
            "pos_err_m": round(math.hypot(w[0] - home["x"], w[1] - home["y"]), 4),
            "yaw_err_deg": round(math.degrees(wrap(w[2] - home["yaw"])), 2)}
-    out["contact_gt"] = out["pos_err_m"] <= DOCK_CONTACT[0] and abs(out["yaw_err_deg"]) <= DOCK_CONTACT[1]
+    ax = (w[0] - home["x"]) * math.cos(home["yaw"]) + (w[1] - home["y"]) * math.sin(home["yaw"])
+    lat = -(w[0] - home["x"]) * math.sin(home["yaw"]) + (w[1] - home["y"]) * math.cos(home["yaw"])
+    out["axial_err_m"], out["lateral_err_m"] = round(ax, 4), round(lat, 4)
+    out["contacts"] = contact_check(ax, lat, wrap(w[2] - home["yaw"]))
+    if align_log is not None:
+        out["prealign_lat_hdg_dist"] = align_log
+    out["contact_gt"] = all(c["ok"] for c in out["contacts"])
     if traj:
         out["trajectory"] = traj
     return out
@@ -113,6 +180,7 @@ def main():
     ap.add_argument("--block", action="store_true")
     ap.add_argument("--dock", action="store_true")
     ap.add_argument("--dock-cycles", type=int, default=0)
+    ap.add_argument("--dock-each", action="store_true", help="dock at the end of every mission run")
     ap.add_argument("--label", default="gate")
     a, _ = ap.parse_known_args()
     rclpy.init()
@@ -121,11 +189,13 @@ def main():
     home = st["home"]["world"]
     gt = GroundTruth(nav, home)
     amcl = AmclPose(nav, home)
+    aligner = DockAligner(nav, st["home_dock"].get("staging_offset", 0.7))
     nav.setInitialPose(pose_stamped(nav, 0.0, 0.0, 0.0))
     nav.waitUntilNav2Active()
     t_wall = time.time()
     out = {"label": a.label, "runs": []}
-    staging = (home["x"] + 0.7, home["y"], home["yaw"])
+    so = st["home_dock"].get("staging_offset", 0.7)
+    staging = (home["x"] + so * math.cos(home["yaw"]), home["y"] + so * math.sin(home["yaw"]), home["yaw"])
     for run in range(a.runs):
         legs = {}
         for sid in st["mission_order"]:
@@ -134,8 +204,15 @@ def main():
             print(f"run {run + 1} {sid}: {legs[sid]['result']} err {legs[sid]['pos_err_m']} m / {legs[sid]['yaw_err_deg']} deg "
                   f"({legs[sid]['sim_time_s']} s) amcl err {legs[sid]['amcl_err_end_m']} m, max {legs[sid]['amcl_err_max_m']} m", flush=True)
         legs["HOME"] = go(nav, gt, staging, home, amcl=amcl)
-        out["runs"].append({"run": run + 1, "legs": legs,
-                            "all_succeeded": all(l["result"] == "SUCCEEDED" for l in legs.values())})
+        rec = {"run": run + 1, "legs": legs, "all_succeeded": all(l["result"] == "SUCCEEDED" for l in legs.values())}
+        if a.dock_each:
+            if "dock_rec" not in locals():
+                dock_rec = dock_recorder(nav)
+            rec["dock"] = dock(nav, gt, home, amcl=amcl, cmd=dock_rec, aligner=aligner)
+            d = rec["dock"]
+            print(f"dock after run {run + 1}: {d['result']} err {d['pos_err_m']} m / {d['yaw_err_deg']} deg (axial "
+                  f"{d['axial_err_m']}, lateral {d['lateral_err_m']}, contact {d['contact_gt']}) ({d['sim_time_s']} s)", flush=True)
+        out["runs"].append(rec)
     if a.block:
         tgt = st["stations"][st["blocked_path_goal"]]["world"]
         spawned = spawn_block()
@@ -148,21 +225,25 @@ def main():
         print(f"blocked path: {r}", flush=True)
         out["blocked_return"] = go(nav, gt, staging, home, amcl=amcl)
     if a.dock_cycles:
-        from geometry_msgs.msg import TwistStamped
-        cmd = {}
-        nav.create_subscription(TwistStamped, "/cmd_vel", lambda m: cmd.__setitem__("m", m), 10)
+        cmd = dock_recorder(nav)
         out["dock_cycles"] = []
         for i in range(a.dock_cycles):
             stage = go(nav, gt, staging, home, amcl=amcl)
-            d = dock(nav, gt, home, nav_to_dock=False, amcl=amcl, cmd=cmd)
+            d = dock(nav, gt, home, nav_to_dock=False, amcl=amcl, cmd=cmd, aligner=aligner)
             out["dock_cycles"].append({"cycle": i + 1, "to_staging": stage, "dock": d})
             print(f"dock cycle {i + 1}: staging {stage['result']} err {stage['pos_err_m']} m (amcl {stage['amcl_err_end_m']} m); "
-                  f"dock {d['result']} err {d['pos_err_m']} m / {d['yaw_err_deg']} deg ({d['sim_time_s']} s)", flush=True)
+                  f"dock {d['result']} err {d['pos_err_m']} m / {d['yaw_err_deg']} deg (axial {d['axial_err_m']}, lateral "
+                  f"{d['lateral_err_m']}, contact {d['contact_gt']}) ({d['sim_time_s']} s)", flush=True)
     if a.dock:
-        out["dock"] = dock(nav, gt, home)
+        out["dock"] = dock(nav, gt, home, aligner=aligner)
         print(f"dock: {out['dock']}", flush=True)
     n_ok = sum(r["all_succeeded"] for r in out["runs"])
     out["summary"] = {"runs_all_succeeded": f"{n_ok}/{len(out['runs'])}", "wall_time_s": round(time.time() - t_wall)}
+    docks = [r["dock"] for r in out["runs"] if "dock" in r] + [c["dock"] for c in out.get("dock_cycles", [])]
+    if "dock" in out:
+        docks.append(out["dock"])
+    if docks:
+        out["summary"]["dock_contact_gt"] = f"{sum(d['contact_gt'] for d in docks)}/{len(docks)}"
     res_dir = REPO / "results/stage5"
     res_dir.mkdir(parents=True, exist_ok=True)
     (res_dir / f"mission_{a.label}.json").write_text(json.dumps(out, indent=2))

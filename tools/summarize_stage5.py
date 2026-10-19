@@ -71,6 +71,30 @@ def main():
                          f"{x['dock']['pos_err_m']} / {x['dock']['yaw_err_deg']} | {x['dock']['sim_time_s']} |")
         lines.append("")
 
+    f5 = load("mission_f5.json")
+    if f5:
+        docks = [("after mission %d" % r["run"], r["dock"]) for r in f5["runs"] if "dock" in r]
+        docks += [("cycle %d" % c["cycle"], c["dock"]) for c in f5.get("dock_cycles", [])]
+        n = sum(d["contact_gt"] for _, d in docks)
+        lines += ["## F5 docking: LiDAR dock detection + contact closure (`mission_f5.json`, D-070 – D-081)", "",
+                  f"**Ground-truth contact {n}/{len(docks)}** (each robot contact on its pad and within the 10 mm pad travel). "
+                  f"Missions in this run: {f5['summary']['runs_all_succeeded']} with every leg SUCCEEDED.", "",
+                  "| Dock | Nav2 result | Axial, mm | Lateral, mm | Yaw, deg | Contact | Pre-alignment (lateral m, heading deg, distance m) |",
+                  "|---|---|---|---|---|---|---|"]
+        for name, d in docks:
+            lines.append(f"| {name} | {d['result']} | {1000 * d['axial_err_m']:.1f} | {1000 * d['lateral_err_m']:.1f} | "
+                         f"{d['yaw_err_deg']:.2f} | {d['contact_gt']} | {d.get('prealign_lat_hdg_dist', '-')} |")
+        lines.append("")
+    dt = load("dock_detector_test.json")
+    if dt:
+        lines += ["## Dock detector, isolated (`dock_detector_test.json`)", "",
+                  f"Criteria: {dt['criteria']}. Result: **{'PASS' if dt['pass'] else 'FAIL'}**.", "",
+                  "| Pose | Detections | Position error mean / max, m | Yaw error max, deg |", "|---|---|---|---|"]
+        for r in dt["poses"]:
+            lines.append(f"| {r['pose']} | {r['detections']} | {r.get('pos_err_mean_m', '-')} / {r.get('pos_err_max_m', '-')} | "
+                         f"{r.get('yaw_err_maxabs_deg', '-')} |")
+        lines.append("")
+
     m, ms, lo = load("mapping_run.json"), load("map_score.json"), load("map_local_offset.json")
     if m:
         lines += ["## Mapping (SLAM Toolbox)", "",
