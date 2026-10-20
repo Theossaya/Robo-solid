@@ -66,3 +66,27 @@ modified home area (target plate and pads).
 
 New requirement for the real dock (D-073): contact pads must protrude ≥ 14 mm + spring travel between the rear
 ultrasonic sensors to reach the charging contacts.
+
+## Gate rerun with docking after every run (2026-10-20): partial, not completed
+
+The user asked for the 10-run gate to be repeated with a dock at the end of every run. It was not completed; the user
+accepted the partial record and moved on to Stage 6 (docking accuracy kept as an open item). **The gate result above
+(10/10, recorded 2026-10-18) is the Stage 5 gate of record.**
+
+| Attempt | Config | Station legs | End-of-mission docks (contact) | Ended by | Record |
+|---|---|---|---|---|---|
+| 1 | F5 (D-070 – D-081) | runs 1–5 all SUCCEEDED, run 6 to IP-05 | 3/5 | WSL clock jump ~11 h (host sleep) → wall-clock timeouts looped (fixed: D-082) | `mission_gate_f5_attempt1_clockjump.out` |
+| 2 | + heading trim (D-083) | runs 1–2 all SUCCEEDED; run 3 IP-03 FAILED (wedged in the R2 / dead-end channel) | 1/2 | Robot stuck; stopped (fixed: keepout, D-084) | `mission_gate_f5_attempt2_stuck.out` |
+| 3 | + keepout (D-084) | runs 1–4: **20/20 SUCCEEDED** | 2/4 | WSL distro restart (host) | `mission_gate_f5_attempt3_wsl_restart.out` |
+
+Also with the final configuration: keepout smoke 2/2 runs, 10/10 legs, docks 1/2 (`mission_keepout.json`); D-083
+validation 1 run + 6 isolated cycles, 7/7 contact (`mission_docktrim.json`).
+
+**Docking since the heading trim (D-083), ground-truth contact:** end-of-mission **5/9**, isolated cycles **6/6**. The
+end-of-mission misses arrive at about ±6–7° yaw even after the heading trim. The error comes from the reversing approach
+itself (the sim's rear-axle pivot during the graceful-controller S-curve), not from detection or staging.
+
+### Open item: end-of-mission docking accuracy
+Options not yet tried: steer a control point nearer the pivot during the final approach; a final low-speed straight
+reverse once the heading is trimmed; slip-compliant tyres in Gazebo (D-061 alternative), which would also make the
+sim's turning behaviour more representative. Any physical claim needs the real robot and dock (D-073 pads).

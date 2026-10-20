@@ -102,6 +102,12 @@ STATIONS_W = {   # id: (x, y, yaw, asset, note, camera pan deg, camera tilt deg)
     "IP-04": (12.2, 5.0, 0.0, "PIPE-RACK-R2", "rack west face (0.36 m)", 0.0, 0.0),
     "IP-05": (15.05, 1.35, -math.pi / 2, "VALVE-XV305", "dead-end valve (0.41 m); turn-around inside the 1.7 m dead-end", 0.0, -10.0),
 }
+# Keepout zones (Nav2 KeepoutFilter): passages the planner may find but the robot cannot turn in. World frame, metres.
+# R2 / dead-end channel: 1.0 m between the R2 low pipe (x 13.1) and the dead-end wall (x 14.1), closed to the south and
+# east. Routes to and from the dead-end used it and the robot wedged against the pipe while turning (gate rerun, D-084);
+# the dead-end is still reached through its 1.8 m north opening.
+KEEPOUT_W = [{"name": "R2 / dead-end channel", "x": [13.1, 14.1], "y": [0.0, 3.3]}]
+
 # Mission order: never reverse direction inside the corridor (enter from the west, leave to the east); the north
 # stations are visited westbound (IP-03 then IP-02) so each stop is in the direction of travel
 MISSION_ORDER = ["IP-01", "IP-04", "IP-05", "IP-03", "IP-02"]
@@ -176,6 +182,9 @@ def main():
                         # contact pads (y in the dock frame, width along y): the robot's two contacts must land on them
                         "contact_pads": {"y": 0.05, "width": 0.03, "travel": DOCK_CONTACT_TRAVEL}},
           "mission_order": MISSION_ORDER, "blocked_path_goal": BLOCKED_PATH_GOAL,
+          "keepout_zones": [{"name": z["name"], "world": {"x": z["x"], "y": z["y"]},
+                             "map": {"x": [round(v - HOME[0], 4) for v in z["x"]], "y": [round(v - HOME[1], 4) for v in z["y"]]}}
+                            for z in KEEPOUT_W],
           "stations": {sid: {"asset": asset, "note": note, "world": {"x": x, "y": y, "yaw": round(yaw, 6)},
                              "map": to_map(x, y, yaw), "camera_aim_deg": {"pan": pan, "tilt": tilt}}
                        for sid, (x, y, yaw, asset, note, pan, tilt) in STATIONS_W.items()}}

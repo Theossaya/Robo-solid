@@ -49,7 +49,16 @@ def generate_launch_description():
         DeclareLaunchArgument("cameras", default_value="false"),
         DeclareLaunchArgument("payload", default_value="false"),
         sim,
-        TimerAction(period=20.0, actions=[GroupAction([SetParameter("bond_timeout", bond_timeout), nav2])]),  # after Gazebo/EKF
+        TimerAction(period=20.0, actions=[GroupAction([SetParameter("bond_timeout", bond_timeout), nav2,
+            # keepout zones (D-084): mask server + filter info for the costmaps' KeepoutFilter
+            Node(package="nav2_map_server", executable="map_server", name="filter_mask_server", output="screen",
+                 parameters=[params, {"yaml_filename": PathJoinSubstitution([nav, "maps", "keepout_mask.yaml"])}]),
+            Node(package="nav2_map_server", executable="costmap_filter_info_server", name="costmap_filter_info_server",
+                 output="screen", parameters=[params]),
+            Node(package="nav2_lifecycle_manager", executable="lifecycle_manager", name="lifecycle_manager_costmap_filters",
+                 output="screen", parameters=[{"use_sim_time": True, "autostart": True, "bond_timeout": bond_timeout,
+                                               "node_names": ["filter_mask_server", "costmap_filter_info_server"]}]),
+        ])]),  # after Gazebo/EKF
         # F5: LiDAR dock target -> /detected_dock_pose for opennav_docking (tested alone: dock_detector_test.py)
         Node(package="rover_navigation", executable="dock_detector.py", name="dock_detector", output="screen",
              parameters=[{"use_sim_time": True}]),

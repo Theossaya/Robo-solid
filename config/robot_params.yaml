@@ -244,4 +244,7 @@ navigation:
   progress_timeout: 30.0         # s without 0.25 m or 0.5 rad of progress
   bt_server_timeout_ms: 500         # A: BT wait for action-server goal acknowledgement (template 20 ms timed out under load)
   lifecycle_bond_timeout_s: 30.0     # A: Nav2 default 4 s (wall clock) expired during a sim stall in gate attempt 2 and shut Nav2 down
+  spin_min_rotational_vel: 0.1       # rad/s, A: template 0.4 overshot small spins by ~5 deg
+  spin_rotational_acc_lim: 1.2       # rad/s^2, below the velocity smoother angular limit (1.5): no stretched stops
+  spin_max_rotational_vel: 0.5       # rad/s
   dock_detection: {enabled: true, timeout_s: 1.0, docking_threshold_m: 0.0, use_charge_detection: true, approach_timeout_s: 30.0, controller_k_phi: 5.0}   # F5: LiDAR target pose steers; docked = contacts closed (charging); 0 disables the distance test

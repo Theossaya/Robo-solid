@@ -1,0 +1,17 @@
+run 1 IP-01: SUCCEEDED err 0.1118 m / -0.34 deg (19.1 s) amcl err 0.013 m, max 0.2266 m
+run 1 IP-04: SUCCEEDED err 0.1874 m / 4.76 deg (20.7 s) amcl err 0.0798 m, max 0.2041 m
+run 1 IP-05: SUCCEEDED err 0.109 m / 4.27 deg (43.3 s) amcl err 0.0153 m, max 0.2866 m
+run 1 IP-03: SUCCEEDED err 0.1229 m / 3.64 deg (49.5 s) amcl err 0.0614 m, max 0.418 m
+run 1 IP-02: SUCCEEDED err 0.1323 m / 4.35 deg (8.1 s) amcl err 0.0542 m, max 0.1852 m
+dock after run 1: SUCCEEDED err 0.0031 m / 0.94 deg (axial -0.0011, lateral 0.0029, contact True) (7.4 s)
+run 2 IP-01: SUCCEEDED err 0.0834 m / 1.17 deg (18.6 s) amcl err 0.0644 m, max 0.2316 m
+run 2 IP-04: SUCCEEDED err 0.2132 m / 3.05 deg (19.8 s) amcl err 0.1208 m, max 0.2572 m
+run 2 IP-05: SUCCEEDED err 0.1217 m / 4.29 deg (42.1 s) amcl err 0.0241 m, max 0.2517 m
+run 2 IP-03: SUCCEEDED err 0.1314 m / 3.96 deg (49.4 s) amcl err 0.0455 m, max 0.4691 m
+run 2 IP-02: SUCCEEDED err 0.1344 m / 3.46 deg (8.2 s) amcl err 0.068 m, max 0.1733 m
+dock after run 2: SUCCEEDED err 0.0248 m / -6.97 deg (axial 0.0055, lateral -0.0242, contact False) (7.7 s)
+run 3 IP-01: SUCCEEDED err 0.0923 m / -0.92 deg (18.6 s) amcl err 0.0562 m, max 0.2267 m
+run 3 IP-04: SUCCEEDED err 0.2125 m / 3.8 deg (20.6 s) amcl err 0.1254 m, max 0.2221 m
+run 3 IP-05: SUCCEEDED err 0.0986 m / 4.88 deg (41.5 s) amcl err 0.045 m, max 0.2758 m
+run 3 IP-03: FAILED err 6.5305 m / 65.74 deg (63.6 s) amcl err 0.1411 m, max 0.4083 m
+run 3 IP-02: FAILED err 8.0819 m / 60.79 deg (71.4 s) amcl err 0.1243 m, max 0.1411 m

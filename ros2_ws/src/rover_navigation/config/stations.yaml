@@ -38,6 +38,22 @@ mission_order:
 - IP-03
 - IP-02
 blocked_path_goal: IP-04
+keepout_zones:
+- name: R2 / dead-end channel
+  world:
+    x:
+    - 13.1
+    - 14.1
+    y:
+    - 0.0
+    - 3.3
+  map:
+    x:
+    - 11.9
+    - 12.9
+    y:
+    - -2.0
+    - 1.3
 stations:
   IP-01:
     asset: PIPE-RACK-R1
