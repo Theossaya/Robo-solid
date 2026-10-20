@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 
 import rclpy
+import rclpy.parameter
 import yaml
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 from rclpy.duration import Duration
@@ -128,6 +129,20 @@ def prealign(nav, aligner, tries=3):
         nav.goToPose(goal)
         while not nav.isTaskComplete():
             rclpy.spin_once(nav, timeout_sec=0.1)
+    # heading trim: a staging goal only gets within Nav2's yaw tolerance (5.7 deg), and the reversing approach does not
+    # remove it; spin in place by the measured heading error (small spin -> ~0.21 m/rad sideways pivot drift, D-061)
+    for _ in range(2):
+        o = aligner.offset()
+        if o is None or abs(o[1]) <= math.radians(2.0):
+            break
+        nav.spin(spin_dist=-o[1], time_allowance=20)
+        while not nav.isTaskComplete():
+            rclpy.spin_once(nav, timeout_sec=0.1)
+        t0 = nav.get_clock().now()
+        while nav.get_clock().now() - t0 < Duration(seconds=1.0):
+            rclpy.spin_once(nav, timeout_sec=0.1)
+        o2 = aligner.offset()
+        log.append(["trim"] + (None if o2 is None else [round(o2[0], 3), round(math.degrees(o2[1]), 1), round(o2[2], 3)]))
     return log
 
 
@@ -185,6 +200,9 @@ def main():
     a, _ = ap.parse_known_args()
     rclpy.init()
     nav = BasicNavigator()
+    # Sim time for every duration and timeout: BasicNavigator defaults to wall time, so the recorded "sim_time_s"
+    # values before 2026-10-20 were wall-clock seconds, and a WSL clock jump (host sleep) broke a gate run (D-082)
+    nav.set_parameters([rclpy.parameter.Parameter("use_sim_time", value=True)])
     st = stations()
     home = st["home"]["world"]
     gt = GroundTruth(nav, home)

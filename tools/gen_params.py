@@ -284,6 +284,9 @@ def main() -> int:
     outputs = {OUT_XACRO: xacro(p), OUT_CONTROLLERS: controllers(p), OUT_EQUATIONS: equations(p),
                OUT_CAD_JSON: cad_params_json(p), OUT_NAV2: gen_nav.nav2_params(p, HEADER),
                }
+    mask_pgm, mask_yaml = gen_nav.keepout_mask(HEADER)
+    outputs[gen_nav.MAPS / "keepout_mask.pgm"] = mask_pgm
+    outputs[gen_nav.MAPS / "keepout_mask.yaml"] = mask_yaml
     check = "--check" in sys.argv
     stale = []
     for path, text in outputs.items():

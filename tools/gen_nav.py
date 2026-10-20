@@ -102,6 +102,15 @@ def nav2_params(p: dict, header: str) -> str:
     lc.update({"width": size, "height": size, "global_frame": "odom"})
     gc = d["global_costmap"]["global_costmap"]["ros__parameters"]
     gc["track_unknown_space"] = True
+    # Keepout zones (D-084): mask published by filter_mask_server, described by costmap_filter_info_server (nav.launch.py)
+    for cmp in (lc, gc):
+        cmp["filters"] = ["keepout_filter"]
+        cmp["keepout_filter"] = {"plugin": "nav2_costmap_2d::KeepoutFilter", "enabled": True,
+                                 "filter_info_topic": "/costmap_filter_info"}
+    d["costmap_filter_info_server"] = {"ros__parameters": {"use_sim_time": True, "type": 0, "filter_info_topic": "/costmap_filter_info",
+                                                           "mask_topic": "/keepout_filter_mask", "base": 0.0, "multiplier": 1.0}}
+    # yaml_filename is set (absolute, installed share path) by nav.launch.py only: a relative value here won
+    d["filter_mask_server"] = {"ros__parameters": {"use_sim_time": True, "frame_id": "map", "topic_name": "/keepout_filter_mask"}}
 
     d["planner_server"]["ros__parameters"]["GridBased"].update({"allow_unknown": True, "tolerance": 0.25})
     d["bt_navigator"]["ros__parameters"]["robot_base_frame"] = "base_footprint"
@@ -131,6 +140,14 @@ def nav2_params(p: dict, header: str) -> str:
                 "observation_sources": ["scan"],
                 "scan": {"type": "scan", "topic": "/scan", "enabled": True}})
     mon["FootprintApproach"].update({"time_before_collision": cmn["approach_time"], "footprint_topic": "/local_costmap/published_footprint"})
+
+    # Spin behaviour (used for recoveries and the pre-dock heading trim): ending a small spin at the 0.4 rad/s template
+    # minimum overshot by ~5 deg (~0.2 s command latency at RTF ~0.45); 0.1 rad/s keeps it near 1 deg (D-083)
+    d["behavior_server"]["ros__parameters"]["min_rotational_vel"] = n["spin_min_rotational_vel"]
+    # ...and the real cause: Spin planned its stop at 3.2 rad/s^2 while the velocity smoother downstream allows only
+    # 1.5, so every stop was stretched (+7..10 deg on a 3-6 deg trim). Keep Spin inside the smoother's limits.
+    d["behavior_server"]["ros__parameters"].update({"rotational_acc_lim": n["spin_rotational_acc_lim"],
+                                                    "max_rotational_vel": n["spin_max_rotational_vel"]})
 
     dk = d["docking_server"]["ros__parameters"]
     st = yaml.safe_load(STATIONS.read_text()) if STATIONS.exists() else None
@@ -181,3 +198,43 @@ def slam_params(p: dict, header: str) -> str:
               "transform_timeout": 0.5, "tf_buffer_duration": 30.0})
     return f"# {header}\n# Template: templates/slam_online_async_jazzy.yaml. Changes are in tools/gen_nav.py.\n" + \
         yaml.safe_dump(d, sort_keys=False, default_flow_style=None, width=140)
+
+
+MAPS = ROOT / "ros2_ws/src/rover_navigation/maps"
+
+
+def keepout_mask(header: str) -> tuple:
+    """Nav2 KeepoutFilter mask on the SLAM map's grid: plain PGM (P2) text + map_server yaml text.
+    Keepout zones come from stations.yaml (tools/gen_world.py KEEPOUT_W); black (0) = keep out, white (254) = free."""
+    meta = yaml.safe_load((MAPS / "industrial_plant.yaml").read_text())
+    raw = (MAPS / meta["image"]).read_bytes()
+    fields, i = [], 0
+    while len(fields) < 4:                                      # P5 header: magic, width, height, maxval
+        while raw[i:i + 1].isspace():
+            i += 1
+        if raw[i:i + 1] == b"#":
+            while raw[i:i + 1] != b"\n":
+                i += 1
+            continue
+        j = i
+        while not raw[j:j + 1].isspace():
+            j += 1
+        fields.append(raw[i:j].decode())
+        i = j
+    w, h = int(fields[1]), int(fields[2])
+    res, (ox, oy, _) = meta["resolution"], meta["origin"]
+    zones = (yaml.safe_load(STATIONS.read_text()) or {}).get("keepout_zones", []) if STATIONS.exists() else []
+    rows = []
+    for r in range(h):                                          # image row 0 = top (max y)
+        y = oy + (h - 1 - r + 0.5) * res
+        row = []
+        for c in range(w):
+            x = ox + (c + 0.5) * res
+            inside = any(z["map"]["x"][0] <= x <= z["map"]["x"][1] and z["map"]["y"][0] <= y <= z["map"]["y"][1] for z in zones)
+            row.append("0" if inside else "254")
+        rows.append(" ".join(row))
+    pgm = f"P2\n# {header}\n{w} {h}\n255\n" + "\n".join(rows) + "\n"
+    yml = (f"# {header}\n# Keepout zones: stations.yaml keepout_zones (tools/gen_world.py). Same grid as industrial_plant.yaml.\n"
+           f"image: keepout_mask.pgm\nmode: trinary\nresolution: {res}\norigin: [{ox}, {oy}, 0]\nnegate: 0\n"
+           f"occupied_thresh: 0.65\nfree_thresh: 0.196\n")
+    return pgm, yml
