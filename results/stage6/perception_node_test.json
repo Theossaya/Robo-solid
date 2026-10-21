@@ -1,0 +1,116 @@
+{
+  "pass": true,
+  "mode": "image-replay of held-out real test photos, no simulator",
+  "inspections": [
+    {
+      "point": "IP-01",
+      "pass": true,
+      "message": "severe (5.4% corroded)",
+      "service_wall_ms": 142.2,
+      "inference_ms": 35.1,
+      "source": {
+        "kind": "image-replay on simulated assets",
+        "file": "inpipe__41_jpg.rf.b747e4642d068f577c0350bfe8f46dcd.jpg"
+      },
+      "result": {
+        "corroded_area_ratio": 0.05413,
+        "class_area_ratio": {
+          "mild": 0.0,
+          "moderate": 0.02422,
+          "severe": 0.02991
+        },
+        "severity_index": 2.552,
+        "severity_grade": "severe",
+        "confidence": 0.5889
+      }
+    },
+    {
+      "point": "IP-02",
+      "pass": true,
+      "message": "none (0.0% corroded)",
+      "service_wall_ms": 52.2,
+      "inference_ms": 30.6,
+      "source": {
+        "kind": "image-replay on simulated assets",
+        "file": "subsea__ship-underwater-2135912_jpg.rf.ee2f9dcde9b333a16cbe1d9559de238e.jpg"
+      },
+      "result": {
+        "corroded_area_ratio": 0.0,
+        "class_area_ratio": {
+          "mild": 0.0,
+          "moderate": 0.0,
+          "severe": 0.0
+        },
+        "severity_index": 0.0,
+        "severity_grade": "none",
+        "confidence": 0.8596
+      }
+    },
+    {
+      "point": "IP-03",
+      "pass": true,
+      "message": "moderate (100.0% corroded)",
+      "service_wall_ms": 55.5,
+      "inference_ms": 26.0,
+      "source": {
+        "kind": "image-replay on simulated assets",
+        "file": "inpipe__35_jpg.rf.b7e425ad5a88a1179b96225462b67784.jpg"
+      },
+      "result": {
+        "corroded_area_ratio": 1.0,
+        "class_area_ratio": {
+          "mild": 6e-05,
+          "moderate": 0.99994,
+          "severe": 0.0
+        },
+        "severity_index": 2.0,
+        "severity_grade": "moderate",
+        "confidence": 0.8479
+      }
+    },
+    {
+      "point": "IP-04",
+      "pass": true,
+      "message": "severe (86.2% corroded)",
+      "service_wall_ms": 51.8,
+      "inference_ms": 22.7,
+      "source": {
+        "kind": "image-replay on simulated assets",
+        "file": "subsea__positive-11-_jpg.rf.bcfd14642526d5046f5ca469fc68e46e.jpg"
+      },
+      "result": {
+        "corroded_area_ratio": 0.86166,
+        "class_area_ratio": {
+          "mild": 0.0,
+          "moderate": 0.0,
+          "severe": 0.86166
+        },
+        "severity_index": 3.0,
+        "severity_grade": "severe",
+        "confidence": 0.9288
+      }
+    },
+    {
+      "point": "IP-05",
+      "pass": true,
+      "message": "none (0.0% corroded)",
+      "service_wall_ms": 41.4,
+      "inference_ms": 20.8,
+      "source": {
+        "kind": "image-replay on simulated assets",
+        "file": "subsea__ship-underwater-2135912_jpg.rf.ee2f9dcde9b333a16cbe1d9559de238e.jpg"
+      },
+      "result": {
+        "corroded_area_ratio": 0.0,
+        "class_area_ratio": {
+          "mild": 0.0,
+          "moderate": 0.0,
+          "severe": 0.0
+        },
+        "severity_index": 0.0,
+        "severity_grade": "none",
+        "confidence": 0.8596
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Run corrosion perception at an inspection point (Stage 6).
+string point_id            # e.g. IP-03
+string asset_id            # e.g. VESSEL-V201
+---
+bool success
+string record_json         # the inspection record (also written to the node's output directory)
+string message

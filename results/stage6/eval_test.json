@@ -1,0 +1,150 @@
+{
+  "model": "DeepLabV3-MobileNetV3-Large (torchvision), 4 classes ['background', 'mild', 'moderate', 'severe']",
+  "checkpoint_epoch": 15,
+  "input_size": 384,
+  "test_images": 58,
+  "test_images_by_dataset": {
+    "subsea": 38,
+    "inpipe": 20
+  },
+  "note": "Held-out test splits of the two CC BY 4.0 Roboflow sets (real photographs). Severity IoU is only defined where severity labels exist (subsea set); in-pipe pixels count only for corrosion IoU.",
+  "openvino": "2026.4.1-22982-e213a147257-releases/2026/4",
+  "device": "CPU (11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz)",
+  "accuracy_openvino": {
+    "all": {
+      "corrosion_iou": 0.5449,
+      "class_iou": {
+        "background": 0.6817,
+        "mild": 0.0729,
+        "moderate": 0.1757,
+        "severe": 0.506
+      },
+      "severity_miou": 0.2515,
+      "pixel_acc_known": 0.7324,
+      "confusion": [
+        [
+          3431318,
+          173859,
+          159998,
+          971513
+        ],
+        [
+          170627,
+          27640,
+          3161,
+          2989
+        ],
+        [
+          22853,
+          754,
+          68151,
+          132858
+        ],
+        [
+          103465,
+          0,
+          0,
+          1240024
+        ]
+      ]
+    },
+    "subsea": {
+      "corrosion_iou": 0.5138,
+      "class_iou": {
+        "background": 0.6618,
+        "mild": 0.0819,
+        "moderate": 0.2222,
+        "severe": 0.5238
+      },
+      "severity_miou": 0.276,
+      "pixel_acc_known": 0.7259,
+      "confusion": [
+        [
+          2731627,
+          132132,
+          78907,
+          888140
+        ],
+        [
+          170627,
+          27640,
+          3161,
+          2989
+        ],
+        [
+          22853,
+          754,
+          68151,
+          132858
+        ],
+        [
+          103465,
+          0,
+          0,
+          1240024
+        ]
+      ]
+    },
+    "inpipe": {
+      "corrosion_iou": 0.6365,
+      "class_iou": {
+        "background": 0.7724,
+        "mild": 0.0,
+        "moderate": 0.0,
+        "severe": 0.0
+      },
+      "severity_miou": 0.0,
+      "pixel_acc_known": 0.7724,
+      "confusion": [
+        [
+          699691,
+          41727,
+          81091,
+          83373
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "parity_pytorch_vs_openvino": {
+    "max_abs_logit_diff": 1.4e-05,
+    "argmax_agreement": 1.0
+  },
+  "latency_ms": {
+    "openvino_infer": {
+      "median": 31.4,
+      "p95": 51.5
+    },
+    "openvino_incl_preprocess": {
+      "median": 35.3,
+      "p95": 55.8
+    },
+    "pytorch_infer": {
+      "median": 386.1,
+      "p95": 1654.0
+    }
+  },
+  "files": {
+    "deeplab_mbv3_corrosion.pth": 44.34,
+    "corrosion_seg.onnx": 44.07,
+    "corrosion_seg.xml": 0.22,
+    "corrosion_seg.bin": 44.03
+  }
+}

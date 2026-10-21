@@ -1,0 +1,226 @@
+{
+  "pass": true,
+  "tolerance_deg": 0.5,
+  "cases": [
+    {
+      "case": "home",
+      "req": [
+        0,
+        0
+      ],
+      "cmd": [
+        0.0,
+        0.0
+      ],
+      "measured": [
+        -0.0,
+        0.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 1.14,
+      "message": "reached"
+    },
+    {
+      "case": "IP-01 aim",
+      "req": [
+        -90,
+        0
+      ],
+      "cmd": [
+        -90.0,
+        0.0
+      ],
+      "measured": [
+        -90.0,
+        0.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 7.48,
+      "message": "reached"
+    },
+    {
+      "case": "IP-02 aim",
+      "req": [
+        -90,
+        -20
+      ],
+      "cmd": [
+        -90.0,
+        -20.0
+      ],
+      "measured": [
+        -90.0,
+        -20.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 2.85,
+      "message": "reached"
+    },
+    {
+      "case": "IP-03 aim",
+      "req": [
+        -90,
+        10
+      ],
+      "cmd": [
+        -90.0,
+        10.0
+      ],
+      "measured": [
+        -90.0,
+        10.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 3.47,
+      "message": "reached"
+    },
+    {
+      "case": "IP-05 aim",
+      "req": [
+        0,
+        -10
+      ],
+      "cmd": [
+        0.0,
+        -10.0
+      ],
+      "measured": [
+        -0.0,
+        -10.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 7.77,
+      "message": "reached"
+    },
+    {
+      "case": "pan +160",
+      "req": [
+        160,
+        30
+      ],
+      "cmd": [
+        160.0,
+        30.0
+      ],
+      "measured": [
+        160.0,
+        30.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 12.22,
+      "message": "reached"
+    },
+    {
+      "case": "tilt max",
+      "req": [
+        0,
+        90
+      ],
+      "cmd": [
+        0.0,
+        90.0
+      ],
+      "measured": [
+        0.0,
+        90.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 13.3,
+      "message": "reached"
+    },
+    {
+      "case": "tilt min",
+      "req": [
+        0,
+        -45
+      ],
+      "cmd": [
+        0.0,
+        -45.0
+      ],
+      "measured": [
+        0.0,
+        -45.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 13.03,
+      "message": "reached"
+    },
+    {
+      "case": "pan beyond +170",
+      "req": [
+        200,
+        0
+      ],
+      "cmd": [
+        170.0,
+        0.0
+      ],
+      "measured": [
+        170.0,
+        -0.0
+      ],
+      "clamped": true,
+      "success": true,
+      "pass": true,
+      "wall_s": 13.73,
+      "message": "reached (clamped to joint limits)"
+    },
+    {
+      "case": "tilt beyond -45",
+      "req": [
+        0,
+        -80
+      ],
+      "cmd": [
+        0.0,
+        -45.0
+      ],
+      "measured": [
+        0.0,
+        -45.0
+      ],
+      "clamped": true,
+      "success": true,
+      "pass": true,
+      "wall_s": 15.28,
+      "message": "reached (clamped to joint limits)"
+    },
+    {
+      "case": "home",
+      "req": [
+        0,
+        0
+      ],
+      "cmd": [
+        0.0,
+        0.0
+      ],
+      "measured": [
+        0.0,
+        -0.0
+      ],
+      "clamped": false,
+      "success": true,
+      "pass": true,
+      "wall_s": 5.07,
+      "message": "reached"
+    }
+  ]
+}

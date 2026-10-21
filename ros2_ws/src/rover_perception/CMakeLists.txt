@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(rover_perception)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/aim_server.py scripts/aim_test.py scripts/perception_node.py scripts/perception_test.py DESTINATION lib/${PROJECT_NAME})
+ament_package()
