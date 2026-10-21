@@ -57,7 +57,7 @@ keepout_zones:
 stations:
   IP-01:
     asset: PIPE-RACK-R1
-    note: corridor centre, heading east; camera aims right at the rack
+    note: corridor centre, heading east; camera aims right at the rack low pipe
     world:
       x: 7.0
       y: 3.575
@@ -68,7 +68,10 @@ stations:
       yaw: 0.0
     camera_aim_deg:
       pan: -90.0
-      tilt: 0.0
+      tilt: -44.0
+    surface_texture:
+      texture: corrosion_heavy
+      level: heavy
   IP-02:
     asset: PUMP-P101
     note: heading west, pump skid south face 0.48 m to the right; camera pans right
@@ -82,7 +85,10 @@ stations:
       yaw: 3.141593
     camera_aim_deg:
       pan: -90.0
-      tilt: -20.0
+      tilt: -30.0
+    surface_texture:
+      texture: corrosion_light
+      level: light
   IP-03:
     asset: VESSEL-V201
     note: heading west, vessel shell 0.53 m to the right; camera pans right
@@ -97,9 +103,12 @@ stations:
     camera_aim_deg:
       pan: -90.0
       tilt: 10.0
+    surface_texture:
+      texture: clean_steel
+      level: clean
   IP-04:
     asset: PIPE-RACK-R2
-    note: rack west face (0.36 m)
+    note: rack west face (0.36 m); camera aims at the low pipe
     world:
       x: 12.2
       y: 5.0
@@ -110,7 +119,10 @@ stations:
       yaw: 0.0
     camera_aim_deg:
       pan: 0.0
-      tilt: 0.0
+      tilt: -39.0
+    surface_texture:
+      texture: corrosion_moderate
+      level: moderate
   IP-05:
     asset: VALVE-XV305
     note: dead-end valve (0.41 m); turn-around inside the 1.7 m dead-end
@@ -124,4 +136,7 @@ stations:
       yaw: -1.570796
     camera_aim_deg:
       pan: 0.0
-      tilt: -10.0
+      tilt: -25.0
+    surface_texture:
+      texture: corrosion_heavy
+      level: heavy

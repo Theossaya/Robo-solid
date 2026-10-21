@@ -1,0 +1,66 @@
+{
+  "corrosion_heavy": {
+    "source_image": "subsea__positive-21-_jpg.rf.3200ff9e5e69bfa4bdee88f3a0d8d97b.jpg",
+    "source_split": "test (held out; never trained on)",
+    "dataset": "Corrosion Detection in Subsea Pipelines v3, Roboflow Universe, CC BY 4.0",
+    "crop_px": [
+      56,
+      216,
+      344,
+      504
+    ],
+    "labelled_share_in_crop": {
+      "mild": 0.0,
+      "moderate": 0.0,
+      "severe": 0.915
+    }
+  },
+  "corrosion_moderate": {
+    "source_image": "subsea__rwater-part-hull-ship-dry-docked-rusty-screw-shaft-underwater-part-135698488_jpg.rf.6ee1694530eeae3f59520b36b055a7fd.jpg",
+    "source_split": "test (held out; never trained on)",
+    "dataset": "Corrosion Detection in Subsea Pipelines v3, Roboflow Universe, CC BY 4.0",
+    "crop_px": [
+      0,
+      448,
+      192,
+      640
+    ],
+    "labelled_share_in_crop": {
+      "mild": 0.0,
+      "moderate": 0.96,
+      "severe": 0.0
+    }
+  },
+  "corrosion_light": {
+    "source_image": "subsea__old-school-bus-261041_jpg.rf.eb60a51729d9cc0dc930a062a5fff688.jpg",
+    "source_split": "test (held out; never trained on)",
+    "dataset": "Corrosion Detection in Subsea Pipelines v3, Roboflow Universe, CC BY 4.0",
+    "crop_px": [
+      150,
+      256,
+      211,
+      316
+    ],
+    "labelled_share_in_crop": {
+      "mild": 1.0,
+      "moderate": 0.0,
+      "severe": 0.0
+    }
+  },
+  "clean_steel": {
+    "source_image": "subsea__file_jpg.rf.556f2d0c4d0119c6fdabf4e6114f12f0.jpg",
+    "source_split": "test (held out; never trained on)",
+    "dataset": "Corrosion Detection in Subsea Pipelines v3, Roboflow Universe, CC BY 4.0",
+    "crop_px": [
+      396,
+      160,
+      576,
+      339
+    ],
+    "labelled_share_in_crop": {
+      "mild": 0.0,
+      "moderate": 0.0,
+      "severe": 0.0
+    }
+  }
+}

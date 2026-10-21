@@ -26,6 +26,21 @@ HOME = (1.2, 2.0, 0.0)                       # robot pose at rest on the dock (r
 # LiDAR docking target (F5): a flat plate on the dock body, in the scan plane, perpendicular to the docking axis.
 # face_offset = distance from the docked base pose back to the plate's front face. 0.6 m wide so both edges sit outside
 # the robot's masked rear +-5 deg (mast shadow) at staging and when docked; 0.14 m clear of the docked rear bumper.
+# name, texture, (kind, geometry args, axis): world frame; each sits on the asset its station camera looks at
+CORROSION_SURFACES = [
+    ("tex_r1_pipe_heavy", "corrosion_heavy", ("cyl", (6.9, 2.85, 0.30, 0.104, 0.8), "x")),      # IP-01, R1 low pipe
+    ("tex_p101_light", "corrosion_light", ("box", (6.0, 6.197, 0.40, 1.0, 0.004, 0.8))),        # IP-02, pump south face
+    ("tex_v201_clean", "clean_steel", ("cyl", (8.0, 7.5, 1.10, 0.605, 1.2), "z")),              # IP-03, vessel shell band
+    ("tex_r2_pipe_moderate", "corrosion_moderate", ("cyl", (13.0, 5.0, 0.30, 0.104, 0.8), "y")),  # IP-04, R2 low pipe
+    ("tex_xv305_heavy", "corrosion_heavy", ("cyl", (15.05, 0.45, 0.60, 0.128, 1.2), "z")),        # IP-05, valve body
+]
+STATION_TEXTURE = {sid: {"texture": t, "level": None} for sid, t in
+                   (("IP-01", "corrosion_heavy"), ("IP-02", "corrosion_light"), ("IP-03", "clean_steel"),
+                    ("IP-04", "corrosion_moderate"), ("IP-05", "corrosion_heavy"))}
+TEXTURE_LEVEL = {"corrosion_heavy": "heavy", "corrosion_moderate": "moderate", "corrosion_light": "light",
+                 "clean_steel": "clean"}
+for _v in STATION_TEXTURE.values():
+    _v["level"] = TEXTURE_LEVEL[_v["texture"]]
 DOCK_STAGING = 1.0   # m in front of the docked pose; the docking controller aligns better from farther out (F5)
 DOCK_CONTACT_TRAVEL = 0.010   # A: spring travel of the dock's contact pads; the robot's contacts must come within it
 DOCK_TARGET = {"face_offset": 0.50, "width": 0.60, "thickness": 0.03, "z_bottom": 0.25, "z_top": 0.45}
@@ -34,14 +49,14 @@ WALL_H, WALL_T = 2.0, 0.2
 prims = []      # dicts: kind box|cyl, name, pose (x, y, z), size (x, y, z) or (r, h), colour, collide
 
 
-def box(name, x, y, z, sx, sy, sz, colour=(0.6, 0.6, 0.6), collide=True, contact_topic=None):
+def box(name, x, y, z, sx, sy, sz, colour=(0.6, 0.6, 0.6), collide=True, contact_topic=None, texture=None):
     prims.append({"kind": "box", "name": name, "pose": [x, y, z], "size": [sx, sy, sz], "colour": colour, "collide": collide,
-                  **({"contact_topic": contact_topic} if contact_topic else {})})
+                  **({"contact_topic": contact_topic} if contact_topic else {}), **({"texture": texture} if texture else {})})
 
 
-def cyl(name, x, y, z, r, h, colour=(0.5, 0.5, 0.55), collide=True, axis="z", length_axis_pose=None):
+def cyl(name, x, y, z, r, h, colour=(0.5, 0.5, 0.55), collide=True, axis="z", length_axis_pose=None, texture=None):
     prims.append({"kind": "cyl", "name": name, "pose": [x, y, z], "size": [r, h], "colour": colour, "collide": collide,
-                  "axis": axis})
+                  "axis": axis, **({"texture": texture} if texture else {})})
 
 
 def build():
@@ -85,6 +100,13 @@ def build():
         # each pad reports touches (gz contact sensor), standing in for the charger's contact-closure / current sensing
         box(f"dock_plate_{'l' if sy > 0 else 'r'}", plate_face - 0.01, HOME[1] + sy * 0.05, 0.14, 0.02, 0.03, 0.03, (0.8, 0.6, 0.1),
             contact_topic=f"/dock/contact_{'l' if sy > 0 else 'r'}")
+    # Real-photo corrosion textures (held-out test photos, never trained on; textures/textures.json, D-090): visual-only
+    # layers a few mm proud of each inspected surface. Levels: clean / light / moderate / heavy.
+    for name, tex, args in CORROSION_SURFACES:
+        if args[0] == "cyl":
+            cyl(name, *args[1], collide=False, axis=args[2], texture=tex)
+        else:
+            box(name, *args[1], collide=False, texture=tex)
     t = DOCK_TARGET
     box("dock_target", hx - t["face_offset"] - t["thickness"] / 2, HOME[1], (t["z_bottom"] + t["z_top"]) / 2,
         t["thickness"], t["width"], t["z_top"] - t["z_bottom"], (0.9, 0.9, 0.2))
@@ -93,14 +115,14 @@ def build():
 STATIONS_W = {   # id: (x, y, yaw, asset, note, camera pan deg, camera tilt deg)
     # IP-01: the corridor (1.275 m) is too narrow to rotate the body safely (0.96 m sweep + stop margins), so the robot
     # stops centred, facing along the corridor, and the pan/tilt head aims at the rack (-90 deg = robot's right).
-    "IP-01": (7.0, 3.575, 0.0, "PIPE-RACK-R1", "corridor centre, heading east; camera aims right at the rack", -90.0, 0.0),
+    "IP-01": (7.0, 3.575, 0.0, "PIPE-RACK-R1", "corridor centre, heading east; camera aims right at the rack low pipe", -90.0, -44.0),
     # IP-02/IP-03: same approach as IP-01. Turning in place 0.4 m from the asset was refused by the RPP collision check
     # (corner sweep 0.48 m, and sim point turns pivot about the rear axle, D-061), so the robot stops heading west
     # (its direction of travel from IP-05) and the camera pans right (north) to the asset.
-    "IP-02": (6.0, 5.45, math.pi, "PUMP-P101", "heading west, pump skid south face 0.48 m to the right; camera pans right", -90.0, -20.0),
+    "IP-02": (6.0, 5.45, math.pi, "PUMP-P101", "heading west, pump skid south face 0.48 m to the right; camera pans right", -90.0, -30.0),
     "IP-03": (8.0, 6.10, math.pi, "VESSEL-V201", "heading west, vessel shell 0.53 m to the right; camera pans right", -90.0, 10.0),
-    "IP-04": (12.2, 5.0, 0.0, "PIPE-RACK-R2", "rack west face (0.36 m)", 0.0, 0.0),
-    "IP-05": (15.05, 1.35, -math.pi / 2, "VALVE-XV305", "dead-end valve (0.41 m); turn-around inside the 1.7 m dead-end", 0.0, -10.0),
+    "IP-04": (12.2, 5.0, 0.0, "PIPE-RACK-R2", "rack west face (0.36 m); camera aims at the low pipe", 0.0, -39.0),
+    "IP-05": (15.05, 1.35, -math.pi / 2, "VALVE-XV305", "dead-end valve (0.41 m); turn-around inside the 1.7 m dead-end", 0.0, -25.0),
 }
 # Keepout zones (Nav2 KeepoutFilter): passages the planner may find but the robot cannot turn in. World frame, metres.
 # R2 / dead-end channel: 1.0 m between the R2 low pipe (x 13.1) and the dead-end wall (x 14.1), closed to the south and
@@ -135,9 +157,14 @@ def sdf_model(p):
         # they stand for the spring pads' extended faces, and the sensor reports the rover touching them
         col += (f"<sensor name='contact' type='contact'><always_on>true</always_on><update_rate>50</update_rate>"
                 f"<contact><collision>c</collision><topic>{p['contact_topic']}</topic></contact></sensor>")
+    if p.get("texture"):
+        mat = (f"<material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal>"
+               f"<albedo_map>model://rover_gazebo/worlds/textures/{p['texture']}.jpg</albedo_map>"
+               f"<metalness>0.2</metalness><roughness>0.8</roughness></metal></pbr></material>")
+    else:
+        mat = f"<material><ambient>{r} {g} {b} 1</ambient><diffuse>{r} {g} {b} 1</diffuse></material>"
     return (f"    <model name='{p['name']}'><static>true</static><pose>{x} {y} {z} {rot}</pose><link name='l'>{col}"
-            f"<visual name='v'><geometry>{sdf_shape(p)}</geometry><material><ambient>{r} {g} {b} 1</ambient>"
-            f"<diffuse>{r} {g} {b} 1</diffuse></material></visual></link></model>")
+            f"<visual name='v'><geometry>{sdf_shape(p)}</geometry>{mat}</visual></link></model>")
 
 
 def main():
@@ -186,7 +213,8 @@ def main():
                              "map": {"x": [round(v - HOME[0], 4) for v in z["x"]], "y": [round(v - HOME[1], 4) for v in z["y"]]}}
                             for z in KEEPOUT_W],
           "stations": {sid: {"asset": asset, "note": note, "world": {"x": x, "y": y, "yaw": round(yaw, 6)},
-                             "map": to_map(x, y, yaw), "camera_aim_deg": {"pan": pan, "tilt": tilt}}
+                             "map": to_map(x, y, yaw), "camera_aim_deg": {"pan": pan, "tilt": tilt},
+                             "surface_texture": STATION_TEXTURE.get(sid)}
                        for sid, (x, y, yaw, asset, note, pan, tilt) in STATIONS_W.items()}}
     STATIONS.parent.mkdir(parents=True, exist_ok=True)
     STATIONS.write_text(yaml.safe_dump(st, sort_keys=False), encoding="utf-8", newline="\n")
