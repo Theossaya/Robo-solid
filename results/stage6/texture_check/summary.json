@@ -1,0 +1,78 @@
+{
+  "what": "Camera-mode inspections of real-photo textures (held-out test crops) rendered in Gazebo. DEMONSTRATION ONLY: accuracy claims come from eval_test.json (real images).",
+  "corrosion_detected_on_textured_corroded_surfaces": "4/4",
+  "clean_surface_graded_none": true,
+  "severity_grade_matches_texture_level": "1/5",
+  "stations": [
+    {
+      "station": "IP-01",
+      "asset": "PIPE-RACK-R1",
+      "texture_level": "heavy",
+      "camera_aim_deg": {
+        "pan": -90.0,
+        "tilt": -44.0
+      },
+      "predicted_grade": "moderate",
+      "corroded_area_ratio": 0.17782,
+      "confidence": 0.7168,
+      "inference_ms": 61.3,
+      "image_source": "simulated camera"
+    },
+    {
+      "station": "IP-02",
+      "asset": "PUMP-P101",
+      "texture_level": "light",
+      "camera_aim_deg": {
+        "pan": -90.0,
+        "tilt": -30.0
+      },
+      "predicted_grade": "moderate",
+      "corroded_area_ratio": 0.15439,
+      "confidence": 0.5153,
+      "inference_ms": 68.5,
+      "image_source": "simulated camera"
+    },
+    {
+      "station": "IP-03",
+      "asset": "VESSEL-V201",
+      "texture_level": "clean",
+      "camera_aim_deg": {
+        "pan": -90.0,
+        "tilt": 10.0
+      },
+      "predicted_grade": "none",
+      "corroded_area_ratio": 0.0,
+      "confidence": 0.8519,
+      "inference_ms": 57.0,
+      "image_source": "simulated camera"
+    },
+    {
+      "station": "IP-04",
+      "asset": "PIPE-RACK-R2",
+      "texture_level": "moderate",
+      "camera_aim_deg": {
+        "pan": 0.0,
+        "tilt": -39.0
+      },
+      "predicted_grade": "moderate",
+      "corroded_area_ratio": 0.13928,
+      "confidence": 0.7395,
+      "inference_ms": 82.1,
+      "image_source": "simulated camera"
+    },
+    {
+      "station": "IP-05",
+      "asset": "VALVE-XV305",
+      "texture_level": "heavy",
+      "camera_aim_deg": {
+        "pan": -0.0,
+        "tilt": -25.0
+      },
+      "predicted_grade": "mild",
+      "corroded_area_ratio": 0.15234,
+      "confidence": 0.6369,
+      "inference_ms": 81.6,
+      "image_source": "simulated camera"
+    }
+  ]
+}

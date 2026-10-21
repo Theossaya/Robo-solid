@@ -569,6 +569,111 @@
    "contact_topic": "/dock/contact_r"
   },
   {
+   "kind": "cyl",
+   "name": "tex_r1_pipe_heavy",
+   "pose": [
+    6.9,
+    2.85,
+    0.3
+   ],
+   "size": [
+    0.104,
+    0.8
+   ],
+   "colour": [
+    0.5,
+    0.5,
+    0.55
+   ],
+   "collide": false,
+   "axis": "x",
+   "texture": "corrosion_heavy"
+  },
+  {
+   "kind": "box",
+   "name": "tex_p101_light",
+   "pose": [
+    6.0,
+    6.197,
+    0.4
+   ],
+   "size": [
+    1.0,
+    0.004,
+    0.8
+   ],
+   "colour": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "collide": false,
+   "texture": "corrosion_light"
+  },
+  {
+   "kind": "cyl",
+   "name": "tex_v201_clean",
+   "pose": [
+    8.0,
+    7.5,
+    1.1
+   ],
+   "size": [
+    0.605,
+    1.2
+   ],
+   "colour": [
+    0.5,
+    0.5,
+    0.55
+   ],
+   "collide": false,
+   "axis": "z",
+   "texture": "clean_steel"
+  },
+  {
+   "kind": "cyl",
+   "name": "tex_r2_pipe_moderate",
+   "pose": [
+    13.0,
+    5.0,
+    0.3
+   ],
+   "size": [
+    0.104,
+    0.8
+   ],
+   "colour": [
+    0.5,
+    0.5,
+    0.55
+   ],
+   "collide": false,
+   "axis": "y",
+   "texture": "corrosion_moderate"
+  },
+  {
+   "kind": "cyl",
+   "name": "tex_xv305_heavy",
+   "pose": [
+    15.05,
+    0.45,
+    0.6
+   ],
+   "size": [
+    0.128,
+    1.2
+   ],
+   "colour": [
+    0.5,
+    0.5,
+    0.55
+   ],
+   "collide": false,
+   "axis": "z",
+   "texture": "corrosion_heavy"
+  },
+  {
    "kind": "box",
    "name": "dock_target",
    "pose": [

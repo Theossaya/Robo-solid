@@ -56,6 +56,8 @@ def generate_launch_description():
         # ros_gz_sim turns package://rover_description/... into model://rover_description/...; Gazebo resolves
         # that against GZ_SIM_RESOURCE_PATH (without it the CAD visual meshes failed to load, Stage 4-5 logs)
         AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", PathJoinSubstitution([desc, ".."])),
+        # world textures: model://rover_gazebo/worlds/textures/*.jpg (real-photo corrosion textures, D-090)
+        AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", PathJoinSubstitution([gz, ".."])),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(PathJoinSubstitution(
                 [FindPackageShare("ros_gz_sim"), "launch", "gz_sim.launch.py"])),

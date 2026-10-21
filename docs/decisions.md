@@ -233,3 +233,9 @@ Incident: SolidWorks went down mid-rebuild (Windows RADAR_PRE_LEAK event for SLD
 
 ## Stage 6 gate
 **PASSED 2026-10-21** (automated; `docs/stage6_gate.md`): held-out real-image accuracy and per-image latency recorded (corrosion IoU 0.545, severity mIoU 0.25; OpenVINO CPU 31 ms median); aim service and perception node tested on their own and in the full stack; sim captures labelled. Open: severity accuracy (mild/moderate rare in the data), corrosion textures in the world, end-of-mission docking (D-085).
+
+## Real-photo corrosion textures (2026-10-22, before Stage 7)
+
+| # | Date | Decision | Reason | Alternatives |
+|---|---|---|---|---|
+| D-090 | 2026-10-22 | **Corrosion textures (user request):** four 512 px crops of **held-out test photos** (heavy / moderate / light / clean), applied as visual-only layers (no collision, ≤ 5 mm proud) on the surface each station camera views: IP-01 R1 low pipe (heavy), IP-02 pump face (light), IP-03 vessel band (clean), IP-04 R2 low pipe (moderate), IP-05 valve (heavy). Station camera tilts recomputed so the views centre on those surfaces; `stations.yaml` records each station's texture level. Inspections of these renders are **demonstrations**; accuracy claims stay with the real-image evaluation | Plan Stage 5 item (deferred). Using test photos keeps the textures out of the model's training data. Flat-panel and pipe placements avoid UV stretching; the vessel band (4.7× horizontal stretch) gets the uniform clean texture | Training photos (leakage); whole uncropped photos (scenery and watermarks on the assets) |

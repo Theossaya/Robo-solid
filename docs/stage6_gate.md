@@ -50,3 +50,12 @@ space went from 34.11 to 38.35 GB because of changes outside this project, so th
   image replay (clearly labelled), and camera mode only checks the plumbing.
 - OpenVINO sees only the CPU inside WSL; the Iris Xe iGPU was not used.
 - From Stage 5: end-of-mission docking accuracy (D-085).
+
+## Follow-up: real-photo corrosion textures in the world (2026-10-22, D-090)
+
+The open item "corrosion textures in the world" is closed. Crops of held-out test photos (heavy / moderate / light /
+clean, `perception/DATASETS.md`) sit on the surface each station camera views; station tilts were recomputed to frame
+them. Camera-mode inspections in Gazebo (`results/stage6/texture_check/`, demonstration only): corrosion detected on
+**4/4** corroded surfaces (13.9–17.8 % of the frame, masks follow the textured surfaces); the clean vessel band was
+graded "none"; the severity grade matched the texture level at **1/5** stations (heavy read as moderate/mild, light as
+moderate). That is consistent with the weak severity mIoU on real images.
