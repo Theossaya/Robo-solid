@@ -1,0 +1,43 @@
+{
+  "point_id": "HOME-CHECK",
+  "asset_id": "DOCK",
+  "time_utc": "20261021T205732971652Z",
+  "sim_time_s": 13.4,
+  "robot_pose": {
+    "frame": "map",
+    "x": 0.0,
+    "y": -0.0,
+    "yaw_deg": -0.01
+  },
+  "camera_aim_deg": {
+    "pan": -30.0,
+    "tilt": -10.0
+  },
+  "image_source": {
+    "kind": "simulated camera",
+    "frame_id": "camera_optical_frame",
+    "image_age_s": 0.148
+  },
+  "result": {
+    "corroded_area_ratio": 0.0,
+    "class_area_ratio": {
+      "mild": 0.0,
+      "moderate": 0.0,
+      "severe": 0.0
+    },
+    "severity_index": 0.0,
+    "severity_grade": "none",
+    "confidence": 0.902
+  },
+  "model": {
+    "file": "corrosion_seg.xml",
+    "input_px": 384,
+    "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+    "inference_ms": 198.9
+  },
+  "files": {
+    "image": "20261021T205732971652Z_HOME-CHECK_image.jpg",
+    "overlay": "20261021T205732971652Z_HOME-CHECK_overlay.jpg"
+  },
+  "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+}

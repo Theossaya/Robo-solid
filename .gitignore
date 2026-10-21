@@ -28,3 +28,6 @@ results/**/sim_*.log
 results/**/*_failed_bringup_*.log
 results/**/gate_console.log
 results/**/dock_detector_node.log
+results/**/aim_server.log
+results/**/train_console.log
+results/**/perception_node.log

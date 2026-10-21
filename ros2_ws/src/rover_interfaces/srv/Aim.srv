@@ -1,0 +1,13 @@
+# Aim the pan/tilt head (Stage 6). Angles in degrees; requests outside the URDF joint limits (from robot_params.yaml)
+# are clamped, and the response says so.
+float64 pan_deg
+float64 tilt_deg
+float64 timeout_s 5.0      # sim-time wait for the joints to settle
+---
+bool success               # joints reached the (clamped) target within tolerance before the timeout
+bool clamped
+float64 pan_cmd_deg
+float64 tilt_cmd_deg
+float64 pan_measured_deg
+float64 tilt_measured_deg
+string message

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rover_perception</name>
+  <version>0.1.0</version>
+  <description>Pan/tilt aiming and corrosion perception for the inspection rover (Stage 6).</description>
+  <maintainer email="93135496+Theossaya@users.noreply.github.com">Eric Favour</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rover_interfaces</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
