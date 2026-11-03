@@ -1,0 +1,77 @@
+{
+  "legs": {
+    "straight_1m": {
+      "goal_world": [
+        2.2,
+        2.0,
+        0.0
+      ],
+      "result": "SUCCEEDED",
+      "sim_time_s": 9.6,
+      "path_m": 0.99,
+      "pos_err_m": 0.1021,
+      "yaw_err_deg": -0.15,
+      "amcl_err_end_m": 0.0531,
+      "amcl_err_max_m": 0.194,
+      "cmd_count": 1709,
+      "cmd_mean_abs_v": 0.13,
+      "cmd_near_zero_share": 0.167,
+      "pass": true
+    },
+    "offset": {
+      "goal_world": [
+        3.7,
+        1.2,
+        0.0
+      ],
+      "result": "SUCCEEDED",
+      "sim_time_s": 35.1,
+      "path_m": 2.29,
+      "pos_err_m": 0.1252,
+      "yaw_err_deg": -5.32,
+      "amcl_err_end_m": 0.0261,
+      "amcl_err_max_m": 0.1811,
+      "cmd_count": 5612,
+      "cmd_mean_abs_v": 0.052,
+      "cmd_near_zero_share": 0.247,
+      "pass": true
+    },
+    "turn_90": {
+      "goal_world": [
+        3.7,
+        1.2,
+        1.5708
+      ],
+      "result": "SUCCEEDED",
+      "sim_time_s": 3.8,
+      "path_m": 0.4,
+      "pos_err_m": 0.4188,
+      "yaw_err_deg": -5.81,
+      "amcl_err_end_m": 0.1432,
+      "amcl_err_max_m": 0.1387,
+      "cmd_count": 635,
+      "cmd_mean_abs_v": 0.0,
+      "cmd_near_zero_share": 0.028,
+      "pass": true
+    },
+    "back_to_staging": {
+      "goal_world": [
+        2.2,
+        2.0,
+        0.0
+      ],
+      "result": "SUCCEEDED",
+      "sim_time_s": 11.7,
+      "path_m": 2.15,
+      "pos_err_m": 0.0778,
+      "yaw_err_deg": -6.14,
+      "amcl_err_end_m": 0.0673,
+      "amcl_err_max_m": 0.2105,
+      "cmd_count": 3751,
+      "cmd_mean_abs_v": 0.13,
+      "cmd_near_zero_share": 0.019,
+      "pass": true
+    }
+  },
+  "pass": true
+}

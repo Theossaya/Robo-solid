@@ -128,7 +128,15 @@ STATIONS_W = {   # id: (x, y, yaw, asset, note, camera pan deg, camera tilt deg)
 # R2 / dead-end channel: 1.0 m between the R2 low pipe (x 13.1) and the dead-end wall (x 14.1), closed to the south and
 # east. Routes to and from the dead-end used it and the robot wedged against the pipe while turning (gate rerun, D-084);
 # the dead-end is still reached through its 1.8 m north opening.
-KEEPOUT_W = [{"name": "R2 / dead-end channel", "x": [13.1, 14.1], "y": [0.0, 3.3]}]
+# Equipment cluster (D-105): passages between pumps P101/P102, vessel V201 and the north wall are 1.04-1.08 m wide on the
+# SLAM map: wide enough to enter, too narrow to turn in (turning requirement 1.30 m = footprint diagonal + 2 x 0.17 m
+# localisation margin), and no mission route uses them. In the barrier fault run the robot entered the P101 / V201
+# passage nose-first and could not turn or back out. Zones derived by tools/wsl/derive_keepouts.py
+# (results/stage7/keepout_derivation.json): each component's bounding box grown by one map cell.
+KEEPOUT_W = [{"name": "R2 / dead-end channel", "x": [13.1, 14.1], "y": [0.0, 3.3]},
+             {"name": "pump P101 / vessel V201 passage (1.06 m)", "x": [6.71, 7.36], "y": [6.67, 7.27]},
+             {"name": "pump P102 / vessel V201 passage (1.08 m)", "x": [6.71, 7.36], "y": [7.77, 8.32]},
+             {"name": "pump P102 / north wall passage (1.04 m)", "x": [5.16, 6.86], "y": [9.17, 9.77]}]
 
 # Mission order: never reverse direction inside the corridor (enter from the west, leave to the east); the north
 # stations are visited westbound (IP-03 then IP-02) so each stop is in the direction of travel

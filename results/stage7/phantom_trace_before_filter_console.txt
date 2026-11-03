@@ -1,0 +1,1 @@
+PHANTOM TRACE: scans 466, band scans 4, floor scans 0, tilt max {'roll': 5.223500245776425e-08, 'pitch': 2.997555555072331e-07}

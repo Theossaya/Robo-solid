@@ -1,0 +1,106 @@
+{
+  "run": "nominal",
+  "source": "rosbag /ground_truth/odom (Gazebo), sim time",
+  "path_length_m": 54.2,
+  "sim_span_s": 238.3,
+  "points": [
+    {
+      "point_id": "IP-01",
+      "status": "inspected",
+      "sim_time_s": 24.9,
+      "arrival_err_m": 0.0963,
+      "arrival_yaw_err_deg": 4.15,
+      "amcl_err_m": 0.0143,
+      "amcl_yaw_err_deg": 0.51
+    },
+    {
+      "point_id": "IP-04",
+      "status": "inspected",
+      "sim_time_s": 48.6,
+      "arrival_err_m": 0.2286,
+      "arrival_yaw_err_deg": -3.77,
+      "amcl_err_m": 0.0977,
+      "amcl_yaw_err_deg": 0.79
+    },
+    {
+      "point_id": "IP-05",
+      "status": "inspected",
+      "sim_time_s": 91.5,
+      "arrival_err_m": 0.1194,
+      "arrival_yaw_err_deg": -2.0,
+      "amcl_err_m": 0.0392,
+      "amcl_yaw_err_deg": -0.61
+    },
+    {
+      "point_id": "IP-03",
+      "status": "inspected",
+      "sim_time_s": 143.6,
+      "arrival_err_m": 0.1425,
+      "arrival_yaw_err_deg": -3.11,
+      "amcl_err_m": 0.0674,
+      "amcl_yaw_err_deg": 0.44
+    },
+    {
+      "point_id": "IP-02",
+      "status": "inspected",
+      "sim_time_s": 153.4,
+      "arrival_err_m": 0.1408,
+      "arrival_yaw_err_deg": -2.49,
+      "amcl_err_m": 0.0682,
+      "amcl_yaw_err_deg": -0.52
+    }
+  ],
+  "final_dock": {
+    "axial_err_m": 0.0002,
+    "lateral_err_m": -0.011,
+    "yaw_err_deg": -2.12,
+    "contacts": [
+      {
+        "side": "left",
+        "axial_m": 0.0023,
+        "lateral_m": 0.0018,
+        "ok": true
+      },
+      {
+        "side": "right",
+        "axial_m": -0.0014,
+        "lateral_m": 0.0018,
+        "ok": true
+      }
+    ],
+    "contact": true,
+    "executive_reported": {
+      "ok": true,
+      "charging": true,
+      "prealign": [
+        [
+          0.116,
+          -10.2,
+          1.256
+        ],
+        [
+          0.053,
+          -3.8,
+          1.083
+        ],
+        [
+          -0.022,
+          -7.4,
+          1.053
+        ],
+        [
+          "trim",
+          0.018,
+          9.0,
+          1.049
+        ],
+        [
+          "trim",
+          -0.02,
+          -2.4,
+          1.052
+        ]
+      ]
+    }
+  }
+}

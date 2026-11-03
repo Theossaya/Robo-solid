@@ -1,0 +1,34 @@
+# Fault mission attempt 1 (2026-10-22): interrupted during RETURN_HOME when the Windows host slept (log gap ~1 h, then no output); no mission_report.json. Launch args: blocker:=6.0,5.45 inject_fail:=IP-03:1,IP-04:2 inject_delay_s:=IP-05:200
+wall 1792654913 [mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+wall 1792654913 [mission] NAVIGATE IP-01 {'attempt': 1}
+wall 1792655119 [mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+wall 1792655149 [mission] SCAN IP-01 {'attempt': 1}
+wall 1792655149 [mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+wall 1792655149 [mission] LOG IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18828}
+wall 1792655149 [mission] NEXT IP-01 {'outcome': 'inspected'}
+wall 1792655149 [mission] NAVIGATE IP-04 {'attempt': 1}
+wall 1792655344 [mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+wall 1792655377 [mission] SCAN IP-04 {'attempt': 1}
+wall 1792655377 [mission] ANALYSE IP-04 {'attempt': 1, 'ok': False}
+wall 1792655377 [mission] ALIGN IP-04 {'attempt': 2, 'pan': 0.0, 'tilt': -39.0}
+wall 1792655383 [mission] SCAN IP-04 {'attempt': 2}
+wall 1792655383 [mission] ANALYSE IP-04 {'attempt': 2, 'ok': False}
+wall 1792655383 [mission] NEXT IP-04 {'outcome': 'perception_failed'}
+wall 1792655383 [mission] NAVIGATE IP-05 {'attempt': 1}
+wall 1792655793 [mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+wall 1792655806 [mission] SCAN IP-05 {'attempt': 1}
+wall 1792656760 [mission] NEXT IP-05 {'outcome': 'inspection_timeout'}
+wall 1792656760 [mission] NEXT IP-05 {'outcome': 'inspection_timeout'}
+wall 1792656760 [mission] NAVIGATE IP-03 {'attempt': 1}
+wall 1792657166 [mission] ALIGN IP-03 {'attempt': 1, 'pan': -90.0, 'tilt': 10.0}
+wall 1792657194 [mission] SCAN IP-03 {'attempt': 1}
+wall 1792657194 [mission] ANALYSE IP-03 {'attempt': 1, 'ok': False}
+wall 1792657194 [mission] ALIGN IP-03 {'attempt': 2, 'pan': -90.0, 'tilt': 10.0}
+wall 1792657198 [mission] SCAN IP-03 {'attempt': 2}
+wall 1792657199 [mission] ANALYSE IP-03 {'attempt': 2, 'ok': True}
+wall 1792657199 [mission] LOG IP-03 {'grade': 'none', 'corroded_area_ratio': 0.0}
+wall 1792657199 [mission] NEXT IP-03 {'outcome': 'inspected'}
+wall 1792657199 [mission] NAVIGATE IP-02 {'attempt': 1}
+wall 1792659085 [mission] NAVIGATE IP-02 {'attempt': 2}
+wall 1792660293 [mission] NEXT IP-02 {'outcome': 'inaccessible'}
+wall 1792660293 [mission] RETURN_HOME  {}

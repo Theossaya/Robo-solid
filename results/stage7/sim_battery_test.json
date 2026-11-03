@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "params": {
+    "use_sim_time": true,
+    "capacity_wh": 256.0,
+    "usable_fraction": 0.9,
+    "nominal_voltage": 25.6,
+    "hotel_w": 50.5,
+    "drive_w_per_mps": 25.7,
+    "turn_w_per_radps": 96.13,
+    "charge_w": 102.4
+  },
+  "initial_soc": 0.8998983502388,
+  "phases": [
+    {
+      "phase": "drive 0.4 m/s 60 s",
+      "expected_dsoc": -0.004397,
+      "measured_dsoc": -0.004397,
+      "pass": true
+    },
+    {
+      "phase": "turn 0.5 rad/s 30 s",
+      "expected_dsoc": -0.003565,
+      "measured_dsoc": -0.003564,
+      "pass": true
+    },
+    {
+      "phase": "docked 60 s",
+      "expected_dsoc": 0.003754,
+      "measured_dsoc": 0.003754,
+      "pass": true
+    }
+  ]
+}

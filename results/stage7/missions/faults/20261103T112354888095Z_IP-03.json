@@ -1,0 +1,42 @@
+{
+  "point_id": "IP-03",
+  "asset_id": "VESSEL-V201",
+  "time_utc": "20261103T112354888095Z",
+  "sim_time_s": 281.908,
+  "robot_pose": {
+    "frame": "map",
+    "x": 6.899,
+    "y": 4.12,
+    "yaw_deg": 177.78
+  },
+  "camera_aim_deg": {
+    "pan": -90.0,
+    "tilt": 10.0
+  },
+  "image_source": {
+    "kind": "image-replay on simulated assets",
+    "file": "inpipe__35_jpg.rf.b7e425ad5a88a1179b96225462b67784.jpg"
+  },
+  "result": {
+    "corroded_area_ratio": 1.0,
+    "class_area_ratio": {
+      "mild": 6e-05,
+      "moderate": 0.99994,
+      "severe": 0.0
+    },
+    "severity_index": 2.0,
+    "severity_grade": "moderate",
+    "confidence": 0.8479
+  },
+  "model": {
+    "file": "corrosion_seg.xml",
+    "input_px": 384,
+    "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+    "inference_ms": 540.1
+  },
+  "files": {
+    "image": "20261103T112354888095Z_IP-03_image.jpg",
+    "overlay": "20261103T112354888095Z_IP-03_overlay.jpg"
+  },
+  "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+}

@@ -1,0 +1,30 @@
+# Fault mission attempt 2 (2026-10-22/23): killed by run_full_mission.sh's 3 h 'timeout 10800' guard during IP-02 navigation attempt 1 (Nav2 kept clearing the costmap and replanning around the box placed on the goal; RTF fell to 0.035-0.07). No mission_report.json. Points before IP-02 matched expectations.
+wall 1792700000 [mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+wall 1792700000 [mission] NAVIGATE IP-01 {'attempt': 1}
+wall 1792700221 [mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+wall 1792700245 [mission] SCAN IP-01 {'attempt': 1}
+wall 1792700246 [mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+wall 1792700246 [mission] LOG IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18113}
+wall 1792700246 [mission] NEXT IP-01 {'outcome': 'inspected'}
+wall 1792700246 [mission] NAVIGATE IP-04 {'attempt': 1}
+wall 1792700411 [mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+wall 1792700441 [mission] SCAN IP-04 {'attempt': 1}
+wall 1792700441 [mission] ANALYSE IP-04 {'attempt': 1, 'ok': False}
+wall 1792700441 [mission] ALIGN IP-04 {'attempt': 2, 'pan': 0.0, 'tilt': -39.0}
+wall 1792700445 [mission] SCAN IP-04 {'attempt': 2}
+wall 1792700445 [mission] ANALYSE IP-04 {'attempt': 2, 'ok': False}
+wall 1792700446 [mission] NEXT IP-04 {'outcome': 'perception_failed'}
+wall 1792700446 [mission] NAVIGATE IP-05 {'attempt': 1}
+wall 1792700785 [mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+wall 1792700793 [mission] SCAN IP-05 {'attempt': 1}
+wall 1792701687 [mission] NEXT IP-05 {'outcome': 'inspection_timeout'}
+wall 1792701687 [mission] NAVIGATE IP-03 {'attempt': 1}
+wall 1792702599 [mission] ALIGN IP-03 {'attempt': 1, 'pan': -90.0, 'tilt': 10.0}
+wall 1792702667 [mission] SCAN IP-03 {'attempt': 1}
+wall 1792702667 [mission] ANALYSE IP-03 {'attempt': 1, 'ok': False}
+wall 1792702667 [mission] ALIGN IP-03 {'attempt': 2, 'pan': -90.0, 'tilt': 10.0}
+wall 1792702679 [mission] SCAN IP-03 {'attempt': 2}
+wall 1792702680 [mission] ANALYSE IP-03 {'attempt': 2, 'ok': True}
+wall 1792702680 [mission] LOG IP-03 {'grade': 'none', 'corroded_area_ratio': 0.0}
+wall 1792702680 [mission] NEXT IP-03 {'outcome': 'inspected'}
+wall 1792702680 [mission] NAVIGATE IP-02 {'attempt': 1}

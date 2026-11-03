@@ -1,0 +1,14 @@
+[INFO] [1793565713.946558077] [blocked_goal_test]: Publishing Initial Pose
+[INFO] [1793565799.143808356] [blocked_goal_test]: Navigating to goal: 6.8 4.1...
+A {'goal_world': [8.0, 6.1, -3.1416], 'result': 'SUCCEEDED', 'sim_time_s': 169.3, 'path_m': 16.19, 'pos_err_m': 0.3111, 'yaw_err_deg': -4.87, 'amcl_err_end_m': 0.1427, 'amcl_err_max_m': 0.2754, 'min_footprint_clearance_m': -0.287, 'min_footprint_zone_dist_m': 0.119, 'centre_entered_zone': False, 'keepout_ok': True, 'pass': True}
+[INFO] [1793567382.170345211] [blocked_goal_test]: Navigating to goal: 4.8 3.45...
+[INFO] [1793569314.587686900] [blocked_goal_test]: Canceling current task.
+B {'goal_world': [6.0, 5.45, -3.1416], 'result': 'CANCELED', 'sim_time_s': 300.1, 'path_m': 11.92, 'pos_err_m': 1.0189, 'yaw_err_deg': 76.72, 'amcl_err_end_m': 0.0275, 'amcl_err_max_m': 0.2615, 'min_footprint_clearance_m': 0.162, 'min_footprint_zone_dist_m': 0.48, 'centre_entered_zone': False, 'keepout_ok': True, 'min_clearance_pump_m': 0.553, 'min_clearance_box_m': 0.162, 'pass': True}
+[INFO] [1793569314.890752176] [blocked_goal_test]: Navigating to goal: 1.0000000000000002 0.0...
+[INFO] [1793571241.802188523] [blocked_goal_test]: Canceling current task.
+C {'goal_world': [2.2, 2.0, 0.0], 'result': 'CANCELED', 'sim_time_s': 300.0, 'path_m': 12.9, 'pos_err_m': 5.6334, 'yaw_err_deg': -105.0, 'amcl_err_end_m': 0.08, 'amcl_err_max_m': 0.1462, 'min_footprint_clearance_m': 0.14, 'min_footprint_zone_dist_m': 0.889, 'centre_entered_zone': False, 'keepout_ok': True, 'min_clearance_pump_m': 0.528, 'min_clearance_box_m': 0.14, 'pass': False, 'classification': 'ACCEPTED LIMITATION'}
+[INFO] [1793571242.410461566] [blocked_goal_test]: Publishing Initial Pose
+[INFO] [1793571263.561819657] [blocked_goal_test]: Navigating to goal: 1.0000000000000002 0.0...
+[INFO] [1793573249.627615641] [blocked_goal_test]: Canceling current task.
+D {'goal_world': [2.2, 2.0, 0.0], 'result': 'CANCELED', 'sim_time_s': 300.1, 'path_m': 15.95, 'pos_err_m': 5.7088, 'yaw_err_deg': -104.63, 'amcl_err_end_m': 0.0418, 'amcl_err_max_m': 0.2213, 'min_footprint_clearance_m': 0.09, 'min_footprint_zone_dist_m': 0.2, 'centre_entered_zone': False, 'keepout_ok': True, 'classification': 'RECOVERY CHARACTERISATION', 'teleported': True, 'start_world': [6.999, 6.061, -2.647], 'start_clearance_pump_m': 0.09, 'pass': False}
+BLOCKED GOAL TEST DONE pass=True

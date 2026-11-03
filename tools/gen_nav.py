@@ -30,6 +30,11 @@ def grow(poly, m):
     return [[round(x + (m if x > 0 else -m), 3), round(y + (m if y > 0 else -m), 3)] for x, y in poly]
 
 
+def grow_dir(poly, front, rear, side):
+    """Grow a footprint by different margins ahead (+x), behind (-x) and to the sides."""
+    return [[round(x + (front if x > 0 else -rear), 3), round(y + (side if y > 0 else -side), 3)] for x, y in poly]
+
+
 def fp_str(poly):
     return "[" + ", ".join(f"[{x}, {y}]" for x, y in poly) + "]"
 
@@ -102,6 +107,9 @@ def nav2_params(p: dict, header: str) -> str:
     lc.update({"width": size, "height": size, "global_frame": "odom"})
     gc = d["global_costmap"]["global_costmap"]["ros__parameters"]
     gc["track_unknown_space"] = True
+    # Planner-only clearance (D-098): pad the footprint in the global costmap so NavFn skips gaps the robot can only pass
+    # with less side margin than the localisation error; the local costmap (controller, docking) is unpadded
+    gc["footprint_padding"] = n["global_footprint_padding"]
     # Keepout zones (D-084): mask published by filter_mask_server, described by costmap_filter_info_server (nav.launch.py)
     for cmp in (lc, gc):
         cmp["filters"] = ["keepout_filter"]
@@ -112,9 +120,75 @@ def nav2_params(p: dict, header: str) -> str:
     # yaml_filename is set (absolute, installed share path) by nav.launch.py only: a relative value here won
     d["filter_mask_server"] = {"ros__parameters": {"use_sim_time": True, "frame_id": "map", "topic_name": "/keepout_filter_mask"}}
 
-    d["planner_server"]["ros__parameters"]["GridBased"].update({"allow_unknown": True, "tolerance": 0.25})
+    pl = n["planner"]
+    if pl["type"] == "smac_hybrid":
+        # Footprint-aware Hybrid-A* (D-100), kept under the plugin name "GridBased" that the BT selects. Reeds-Shepp search
+        # plans reverse segments, so the robot can back out of a gap it cannot turn in; RPP follows them (allow_reversing)
+        d["planner_server"]["ros__parameters"]["GridBased"] = {
+            "plugin": "nav2_smac_planner::SmacPlannerHybrid", "downsample_costmap": False, "downsampling_factor": 1,
+            "tolerance": 0.25, "allow_unknown": True, "max_iterations": 1000000, "max_on_approach_iterations": 1000,
+            "max_planning_time": pl["max_planning_time_s"], "motion_model_for_search": "REEDS_SHEPP",
+            "angle_quantization_bins": 72, "analytic_expansion_ratio": 3.5, "analytic_expansion_max_length": 3.0,
+            "analytic_expansion_max_cost": 200.0, "analytic_expansion_max_cost_override": False,
+            "minimum_turning_radius": pl["min_turning_radius"], "reverse_penalty": pl["reverse_penalty"],
+            "change_penalty": 0.0, "non_straight_penalty": 1.2, "cost_penalty": 2.0, "retrospective_penalty": 0.015,
+            "lookup_table_size": 20.0, "cache_obstacle_heuristic": False, "debug_visualizations": False, "smooth_path": True,
+            "smoother": {"max_iterations": 1000, "w_smooth": 0.3, "w_data": 0.2, "tolerance": 1e-10,
+                         "do_refinement": True, "refinement_num": 2}}
+        # NavFn as fallback when Smac finds no path (BT "PlanWithFallback", D-103)
+        d["planner_server"]["ros__parameters"]["planner_plugins"] = ["GridBased", "NavFnFallback"]
+        d["planner_server"]["ros__parameters"]["NavFnFallback"] = {
+            "plugin": "nav2_navfn_planner::NavfnPlanner", "tolerance": 0.25, "use_astar": False, "allow_unknown": True}
+        ctl = n["controller"]
+        if ctl["type"] == "mppi":
+            # MPPI (D-101): samples trajectories over the horizon and scores them with critics, incl. the full footprint
+            # against the local costmap (CostCritic) and the Smac path orientations (reverse segments, cusps). RPP checked
+            # only an arc to its lookahead point and rejected tight Hybrid-A* curves (D-100)
+            crit = lambda w, **kw: {"enabled": True, "cost_power": 1, "cost_weight": w, **kw}  # noqa: E731
+            d["controller_server"]["ros__parameters"]["FollowPath"] = {
+                "plugin": "nav2_mppi_controller::MPPIController", "motion_model": "DiffDrive",
+                "time_steps": ctl["time_steps"], "model_dt": ctl["model_dt"], "batch_size": ctl["batch_size"],
+                "vx_std": ctl["vx_std"], "vy_std": 0.0, "wz_std": ctl["wz_std"],
+                "vx_max": v_insp, "vx_min": ctl["vx_min"], "vy_max": 0.0, "wz_max": n["max_angular_vel"],
+                "ax_max": req["max_acceleration"]["value"], "ax_min": -p["stability"]["max_braking_deceleration"],
+                "az_max": sim["max_angular_acceleration"], "iteration_count": 1, "temperature": ctl["temperature"],
+                "gamma": ctl["gamma"], "prune_distance": 1.7, "transform_tolerance": n["transform_tolerance"],
+                "enforce_path_inversion": True, "retry_attempt_limit": 1, "regenerate_noises": False, "visualize": False,
+                "critics": ["ConstraintCritic", "CostCritic", "GoalCritic", "GoalAngleCritic", "PathAlignCritic",
+                            "PathFollowCritic", "PathAngleCritic", "PreferForwardCritic"],
+                # weights: Nav2 1.3 defaults; mode 2 / use_path_orientations follow the planner's heading (reversing)
+                "ConstraintCritic": crit(4.0),
+                "CostCritic": crit(3.81, critical_cost=300.0, consider_footprint=True, collision_cost=1000000.0,
+                                   near_goal_distance=1.0, trajectory_point_step=2),
+                "GoalCritic": crit(5.0, threshold_to_consider=1.4),
+                "GoalAngleCritic": crit(3.0, threshold_to_consider=0.5),
+                "PathAlignCritic": crit(14.0, max_path_occupancy_ratio=0.05, trajectory_point_step=4,
+                                        threshold_to_consider=0.5, offset_from_furthest=20, use_path_orientations=True),
+                "PathFollowCritic": crit(5.0, offset_from_furthest=5, threshold_to_consider=1.4),
+                "PathAngleCritic": crit(2.0, offset_from_furthest=4, threshold_to_consider=0.5,
+                                        max_angle_to_furthest=1.0, mode=2),
+                "PreferForwardCritic": crit(5.0, threshold_to_consider=0.5)}
+        else:
+            # RPP cannot both rotate to heading and reverse, so the Rotation Shim does the in-place turns (to the path at the
+            # start, to the goal heading at the end) and RPP follows the path incl. reverse segments. use_path_orientations
+            # keeps a reverse segment from triggering a 180 deg turn. Without the shim RPP stopped 9.8 deg off the IP-03
+            # heading (tolerance 5.7 deg) in the first Smac test (D-100)
+            fpc = d["controller_server"]["ros__parameters"]["FollowPath"]
+            rpp = fpc.pop("plugin")
+            fpc.update({"use_rotate_to_heading": False, "allow_reversing": True,
+                        "use_collision_detection": ctl["rpp_collision_detection"],
+                       "plugin": "nav2_rotation_shim_controller::RotationShimController", "primary_controller": rpp,
+                       "angular_dist_threshold": 0.785, "angular_disengage_threshold": 0.3925, "forward_sampling_distance": 0.5,
+                       "simulate_ahead_time": 1.0, "rotate_to_goal_heading": True, "use_path_orientations": True,
+                       "rotate_to_heading_once": False, "closed_loop": True})
+    else:
+        d["planner_server"]["ros__parameters"]["GridBased"].update({"allow_unknown": True, "tolerance": 0.25})
     d["bt_navigator"]["ros__parameters"]["robot_base_frame"] = "base_footprint"
     d["bt_navigator"]["ros__parameters"]["odom_topic"] = "/odometry/filtered"
+    # Rover BT (D-098): no full clears of the global costmap (they made it forget a blocking obstacle and replan
+    # into a pocket); recoveries start with BackUp. nav2_bringup loads this file with substitutions enabled.
+    d["bt_navigator"]["ros__parameters"]["default_nav_to_pose_bt_xml"] = (
+        "$(find-pkg-share rover_navigation)/behavior_trees/navigate_to_pose_rover.xml")
     # 20 ms (template) expired while the planner acknowledged a replanning goal under load: IP-01 aborted (smoke 6)
     d["bt_navigator"]["ros__parameters"]["default_server_timeout"] = n["bt_server_timeout_ms"]
     # Lifecycle-manager bonds use the wall clock; a CPU stall of > 4 s (default) made both managers shut Nav2 down
@@ -133,7 +207,17 @@ def nav2_params(p: dict, header: str) -> str:
     cmn, mon = n["collision_monitor"], d["collision_monitor"]["ros__parameters"]
     mon.update({"base_frame_id": "base_footprint", "transform_tolerance": n["transform_tolerance"], "cmd_vel_in_topic": "cmd_vel_smoothed", "cmd_vel_out_topic": "cmd_vel",
                 "polygons": ["StopZone", "SlowdownZone", "FootprintApproach"],
-                "StopZone": {"type": "polygon", "action_type": "stop", "points": fp_str(grow(fp, cmn["stop_margin"])),
+                # Direction-aware stop zone (D-098): full margin only in the direction of travel (20 mm at the sides), so
+                # an obstacle at the nose no longer blocks backing away (the fault-mission trap at pump P101).
+                # The first sub-polygon whose velocity range contains the command is used.
+                "StopZone": {"type": "velocity_polygon", "action_type": "stop", "holonomic": False,
+                             "velocity_polygons": ["rotation", "forward", "backward"],
+                             "rotation": {"points": fp_str(grow(fp, cmn["stop_margin_rotation"])),
+                                          "linear_min": -0.03, "linear_max": 0.03, "theta_min": -10.0, "theta_max": 10.0},
+                             "forward": {"points": fp_str(grow_dir(fp, cmn["stop_margin"], 0.0, cmn["stop_margin_side"])),
+                                         "linear_min": 0.0, "linear_max": 10.0, "theta_min": -10.0, "theta_max": 10.0},
+                             "backward": {"points": fp_str(grow_dir(fp, 0.0, cmn["stop_margin"], cmn["stop_margin_side"])),
+                                          "linear_min": -10.0, "linear_max": 0.0, "theta_min": -10.0, "theta_max": 10.0},
                              "min_points": 4, "visualize": True, "enabled": True},
                 "SlowdownZone": {"type": "polygon", "action_type": "slowdown", "points": fp_str(grow(fp, cmn["slowdown_margin"])),
                                  "slowdown_ratio": cmn["slowdown_ratio"], "min_points": 4, "visualize": True, "enabled": True},
@@ -169,7 +253,7 @@ def nav2_params(p: dict, header: str) -> str:
                                        "external_detection_translation_x": 0.0, "external_detection_translation_y": 0.0,
                                        "external_detection_rotation_roll": 0.0, "external_detection_rotation_pitch": 0.0,
                                        "external_detection_rotation_yaw": 0.0,
-                                       # docked = contacts closed: charging current on /battery_state (sim: sim_charger.py)
+                                       # docked = contacts closed: charging current on /battery_state (sim: sim_battery.py)
                                        "use_battery_status": n["dock_detection"]["use_charge_detection"],
                                        "charging_threshold": 0.5})
     if st:

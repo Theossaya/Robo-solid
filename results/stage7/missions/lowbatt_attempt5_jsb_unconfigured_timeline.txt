@@ -1,0 +1,9 @@
+# Low-battery mission attempt 5 (2026-10-24): INVALID, stopped. joint_state_broadcaster stayed 'unconfigured': its spawner's load_controller call timed out 3 x 10 s (wall) while the controller manager took ~100 s under load, then crashed on 'already loaded'. No /joint_states -> the aim service could not confirm any aim -> IP-01 perception_failed. Fixed: spawner --service-call-timeout, executive preflight (D-097).
+wall 1792795477 [mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+wall 1792795477 [mission] NAVIGATE IP-01 {'attempt': 1}
+wall 1792795785 [mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+wall 1792795933 [mission] ALIGN IP-01 {'attempt': 2, 'pan': -90.0, 'tilt': -44.0}
+wall 1792796124 [mission] NEXT IP-01 {'outcome': 'perception_failed'}
+wall 1792796124 [mission] NAVIGATE IP-04 {'attempt': 1}
+wall 1792796290 [mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+wall 1792796452 [mission] ALIGN IP-04 {'attempt': 2, 'pan': 0.0, 'tilt': -39.0}

@@ -32,8 +32,11 @@ def generate_launch_description():
 
     spawner = lambda name: Node(package="controller_manager", executable="spawner",  # noqa: E731
                                 arguments=[name, "--controller-manager-timeout", "60",
-                                       # 5 s default switch timeout expired during slow sim start-up (Stage 4 + 5 logs)
-                                       "--switch-timeout", "30"], output="screen")
+                                       # 5 s default switch timeout expired during slow sim start-up (Stage 4 + 5 logs); 30 s in Stage 7 (D-097)
+                                       "--switch-timeout", "180",
+                                       # 10 s default service-call timeout: load_controller took ~100 s under load and
+                                       # joint_state_broadcaster was left unconfigured (Stage 7, D-097)
+                                       "--service-call-timeout", "180"], output="screen")
     spawn_robot = Node(package="ros_gz_sim", executable="create", output="screen",
                        arguments=["-topic", "robot_description", "-name", "inspection_rover",
                                   "-x", LaunchConfiguration("x"), "-y", LaunchConfiguration("y"),
@@ -67,13 +70,16 @@ def generate_launch_description():
         Node(package="ros_gz_bridge", executable="parameter_bridge", output="screen",
              parameters=[{"config_file": PathJoinSubstitution([gz, "config", "bridge.yaml"]),
                           "use_sim_time": True}]),
+        # gpu_lidar render-seam beams -> NaN, /scan_raw -> /scan (simulation only, D-106)
+        Node(package="rover_gazebo", executable="scan_seam_filter.py", name="scan_seam_filter", output="screen",
+             parameters=[PathJoinSubstitution([gz, "config", "scan_seam_filter.yaml"])]),
         spawn_robot,
         RegisterEventHandler(OnProcessExit(target_action=spawn_robot, on_exit=[jsb])),
         RegisterEventHandler(OnProcessExit(target_action=jsb, on_exit=[
             Node(package="controller_manager", executable="spawner", output="screen",
                  arguments=["diff_drive_controller", "--controller-manager-timeout", "60",
-                                       # 5 s default switch timeout expired during slow sim start-up (Stage 4 + 5 logs)
-                                       "--switch-timeout", "30",
+                                       # 5 s default switch timeout expired during slow sim start-up (Stage 4 + 5 logs); 30 s in Stage 7 (D-097)
+                                       "--switch-timeout", "180", "--service-call-timeout", "180",
                             # Nav2 (collision monitor, docking) publishes stamped commands on /cmd_vel
                             "--controller-ros-args", "-r /diff_drive_controller/cmd_vel:=/cmd_vel"]),
             spawner("pan_tilt_controller")])),

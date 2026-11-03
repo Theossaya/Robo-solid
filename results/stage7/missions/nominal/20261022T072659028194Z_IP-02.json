@@ -1,0 +1,43 @@
+{
+  "point_id": "IP-02",
+  "asset_id": "PUMP-P101",
+  "time_utc": "20261022T072659028194Z",
+  "sim_time_s": 153.4,
+  "robot_pose": {
+    "frame": "map",
+    "x": 4.884,
+    "y": 3.484,
+    "yaw_deg": 176.99
+  },
+  "camera_aim_deg": {
+    "pan": -90.0,
+    "tilt": -30.0
+  },
+  "image_source": {
+    "kind": "simulated camera",
+    "frame_id": "camera_optical_frame",
+    "image_age_s": 0.192
+  },
+  "result": {
+    "corroded_area_ratio": 0.02479,
+    "class_area_ratio": {
+      "mild": 0.0,
+      "moderate": 0.02479,
+      "severe": 0.0
+    },
+    "severity_index": 2.0,
+    "severity_grade": "moderate",
+    "confidence": 0.5641
+  },
+  "model": {
+    "file": "corrosion_seg.xml",
+    "input_px": 384,
+    "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+    "inference_ms": 60.7
+  },
+  "files": {
+    "image": "20261022T072659028194Z_IP-02_image.jpg",
+    "overlay": "20261022T072659028194Z_IP-02_overlay.jpg"
+  },
+  "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+}

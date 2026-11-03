@@ -1,0 +1,13 @@
+[INFO] [1793621865.302439316] [keepout_test]: Publishing Initial Pose
+plan south of P101/V201 -> between the pumps: {'error_code': 0, 'poses': 209, 'length_m': 5.24, 'straight_line_m': 1.76, 'poses_inside_zones': [], 'pass': True}
+plan between the pumps -> north of the cluster: {'error_code': 0, 'poses': 422, 'length_m': 10.57, 'straight_line_m': 2.23, 'poses_inside_zones': [], 'pass': True}
+plan IP-03 -> north of the cluster: {'error_code': 0, 'poses': 184, 'length_m': 4.62, 'straight_line_m': 3.14, 'poses_inside_zones': [], 'pass': True}
+[INFO] [1793621928.259236663] [keepout_test]: Navigating to goal: 6.8 4.1...
+[INFO] [1793626178.104419981] [keepout_test]: Canceling current task.
+drive to IP-03: {'goal_world': [8.0, 6.1, -3.1416], 'result': 'CANCELED', 'sim_time_s': 300.1, 'path_m': 26.54, 'pos_err_m': 0.1001, 'yaw_err_deg': -134.81, 'amcl_err_end_m': 0.1409, 'amcl_err_max_m': 0.2501, 'min_footprint_clearance_m': 0.227, 'centre_entered_zone': [], 'min_footprint_zone_dist_m': 0.114, 'min_footprint_obstacle_clearance_m': 0.227, 'pass': False}
+[INFO] [1793626179.248711170] [keepout_test]: Navigating to goal: 4.8 5.55...
+[INFO] [1793630361.215693070] [keepout_test]: Canceling current task.
+drive IP-03 -> between the pumps: {'goal_world': [6.0, 7.55, 3.1416], 'result': 'CANCELED', 'sim_time_s': 300.0, 'path_m': 13.76, 'pos_err_m': 0.1832, 'yaw_err_deg': -76.92, 'amcl_err_end_m': 0.0477, 'amcl_err_max_m': 0.2577, 'min_footprint_clearance_m': 0.135, 'centre_entered_zone': [], 'min_footprint_zone_dist_m': 0.181, 'min_footprint_obstacle_clearance_m': 0.135, 'pass': False}
+[INFO] [1793630361.974036319] [keepout_test]: Navigating to goal: 6.3 7.199999999999999...
+drive between the pumps -> north of the cluster: {'goal_world': [7.5, 9.2, 0.0], 'result': 'FAILED', 'sim_time_s': 129.1, 'path_m': 12.03, 'pos_err_m': 0.3154, 'yaw_err_deg': 27.37, 'amcl_err_end_m': 0.2203, 'amcl_err_max_m': 0.2804, 'min_footprint_clearance_m': 0.198, 'centre_entered_zone': [], 'min_footprint_zone_dist_m': 0.145, 'min_footprint_obstacle_clearance_m': 0.198, 'pass': False}
+[INFO] [1793642288.524870540] [keepout_test]: Navigating to goal: 6.8 4.1...

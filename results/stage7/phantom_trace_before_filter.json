@@ -1,0 +1,152 @@
+{
+ "band_box_map": [
+  [
+   13.15,
+   14.75
+  ],
+  [
+   -0.05,
+   0.35
+  ]
+ ],
+ "scans": 466,
+ "tf_fail": 10,
+ "band_scans": [
+  {
+   "t": 41.5,
+   "tf_pose_map": [
+    10.194,
+    1.727,
+    18.94
+   ],
+   "rays": 1,
+   "floor_rays": 0,
+   "gt_pose_map": [
+    9.916,
+    1.688,
+    19.15
+   ],
+   "gt_z": -0.0,
+   "gt_roll_deg": 0.0,
+   "gt_pitch_deg": -0.0,
+   "gt_dt_s": 0.0,
+   "tf_vs_gt_err_m": 0.28,
+   "tf_vs_gt_yaw_deg": -0.22,
+   "sample": [
+    {
+     "ang_deg": -45.0,
+     "range": 3.559,
+     "end_map": [
+      13.39,
+      0.16
+     ],
+     "truth_end_z": 0.315
+    }
+   ]
+  },
+  {
+   "t": 41.6,
+   "tf_pose_map": [
+    10.229,
+    1.746,
+    21.05
+   ],
+   "rays": 1,
+   "floor_rays": 0,
+   "gt_pose_map": [
+    9.947,
+    1.709,
+    21.48
+   ],
+   "gt_z": -0.0,
+   "gt_roll_deg": 0.0,
+   "gt_pitch_deg": -0.0,
+   "gt_dt_s": 0.0,
+   "tf_vs_gt_err_m": 0.284,
+   "tf_vs_gt_yaw_deg": -0.44,
+   "sample": [
+    {
+     "ang_deg": -45.0,
+     "range": 3.832,
+     "end_map": [
+      13.73,
+      0.19
+     ],
+     "truth_end_z": 0.315
+    }
+   ]
+  },
+  {
+   "t": 41.7,
+   "tf_pose_map": [
+    10.257,
+    1.768,
+    23.41
+   ],
+   "rays": 1,
+   "floor_rays": 0,
+   "gt_pose_map": [
+    9.976,
+    1.73,
+    23.86
+   ],
+   "gt_z": -0.0,
+   "gt_roll_deg": 0.0,
+   "gt_pitch_deg": -0.0,
+   "gt_dt_s": 0.0,
+   "tf_vs_gt_err_m": 0.284,
+   "tf_vs_gt_yaw_deg": -0.44,
+   "sample": [
+    {
+     "ang_deg": -45.0,
+     "range": 4.155,
+     "end_map": [
+      14.12,
+      0.24
+     ],
+     "truth_end_z": 0.315
+    }
+   ]
+  },
+  {
+   "t": 41.8,
+   "tf_pose_map": [
+    10.285,
+    1.791,
+    25.73
+   ],
+   "rays": 1,
+   "floor_rays": 0,
+   "gt_pose_map": [
+    10.004,
+    1.752,
+    26.16
+   ],
+   "gt_z": -0.0,
+   "gt_roll_deg": 0.0,
+   "gt_pitch_deg": -0.0,
+   "gt_dt_s": 0.0,
+   "tf_vs_gt_err_m": 0.284,
+   "tf_vs_gt_yaw_deg": -0.43,
+   "sample": [
+    {
+     "ang_deg": -45.0,
+     "range": 4.559,
+     "end_map": [
+      14.59,
+      0.29
+     ],
+     "truth_end_z": 0.315
+    }
+   ]
+  }
+ ],
+ "floor_scans": [],
+ "tilt_max_deg": {
+  "roll": 5.223500245776425e-08,
+  "pitch": 2.997555555072331e-07
+ },
+ "tilt_hist_deg": {
+  "0": 2334
+ }
+}

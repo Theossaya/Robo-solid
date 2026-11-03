@@ -1,0 +1,750 @@
+{
+  "generated": "2026-11-03",
+  "note": "simulation results except the real-photo model evaluation",
+  "gate": {
+    "verdict": "PASS",
+    "production_failures": [],
+    "required_not_run": [],
+    "accepted_limitations": [
+      "dock detector, isolated (7 poses)",
+      "corrosion model on 58 held-out REAL photos",
+      "camera inspections of textured surfaces (demonstration)",
+      "keepout drive 'to IP-03': goal reached",
+      "keepout drive 'IP-03 -> between the pumps': goal reached",
+      "blocked goal A: reach IP-03 before the box appears",
+      "blocked goal C: home past the temporary box (0.75 m gap)",
+      "blocked goal D: recovery characterisation from the historical trap pose",
+      "end-of-mission docking: pad contact (D-085)"
+    ]
+  },
+  "summary": {
+    "production": {
+      "PASS": 24,
+      "FAIL": 0,
+      "NOT RUN": 0,
+      "ACCEPTED LIMITATION": 9,
+      "EXPERIMENTAL / NOT SELECTED": 0
+    },
+    "experimental": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT RUN": 0,
+      "ACCEPTED LIMITATION": 0,
+      "EXPERIMENTAL / NOT SELECTED": 4
+    }
+  },
+  "tests": [
+    {
+      "category": "geometry",
+      "test": "colcon test rover_description",
+      "criterion": "all pytest cases pass",
+      "result": "31/31",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/unit_tests.json"
+    },
+    {
+      "category": "mission",
+      "test": "colcon test rover_mission",
+      "criterion": "all pytest cases pass",
+      "result": "10/10",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/unit_tests.json"
+    },
+    {
+      "category": "geometry",
+      "test": "URDF vs CAD mass properties",
+      "criterion": "mass and CG match the CAD export",
+      "result": "mass rel. error 3.0e-07, CG error 1.7e-05 mm, mesh bbox error 0.34 mm",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage4/consistency_metrics.json"
+    },
+    {
+      "category": "control",
+      "test": "drive tests (flat, cameras, loaded, 10\u00b0 ramp, cross-axle 20/30 mm, uneven)",
+      "criterion": "Stage 2/4 drive gate per scenario",
+      "result": "8/8 scenarios; flat 2 m error +0.36 %, 90\u00b0 turn +0.33\u00b0, timeout stop 0.85 s",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage4/drive_test_*.json"
+    },
+    {
+      "category": "navigation",
+      "test": "Stage 5 gate: 10 missions x 6 legs (before D-084 \u2013 D-106)",
+      "criterion": "every leg SUCCEEDED",
+      "result": "10/10",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage5/mission_gate.json"
+    },
+    {
+      "category": "navigation",
+      "test": "blocked corridor replanning (Stage 5)",
+      "criterion": "goal reached around a spawned blocker",
+      "result": "SUCCEEDED, min clearance 0.548 m",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage5/mission_gate.json"
+    },
+    {
+      "category": "navigation",
+      "test": "SLAM map vs world geometry",
+      "criterion": "accepted at the Stage 5 gate (no numeric pass mark)",
+      "result": "precision 0.9956, recall (lower bound) 0.6895",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage5/map_score.json"
+    },
+    {
+      "category": "navigation",
+      "test": "docking, LiDAR detection + contact (F5, isolated cycles)",
+      "criterion": "ground-truth pad contact",
+      "result": "8/8",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage5/mission_f5.json"
+    },
+    {
+      "category": "navigation",
+      "test": "dock detector, isolated (7 poses)",
+      "criterion": ">= 5 detections received in 4 s, position error <= 0.025 m, yaw error <= 2 deg at every pose",
+      "result": "worst position error 0.0263 m",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": false,
+      "note": "the far one-edge pose misses the position criterion (D-072); docking starts from near poses",
+      "source": "stage5/dock_detector_test.json"
+    },
+    {
+      "category": "inspection",
+      "test": "corrosion model on 58 held-out REAL photos",
+      "criterion": "accepted at the Stage 6 gate",
+      "result": "corrosion IoU 0.5449, severity mIoU 0.2515",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": false,
+      "note": "corrosion mask usable; severity grade indicative only",
+      "source": "stage6/eval_test.json"
+    },
+    {
+      "category": "inspection",
+      "test": "OpenVINO export parity and latency",
+      "criterion": "argmax agreement 100 %",
+      "result": "agreement 100 %, median 31.4 ms (CPU)",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage6/eval_test.json"
+    },
+    {
+      "category": "inspection",
+      "test": "pan/tilt aim service, isolated",
+      "criterion": "reached within 0.5\u00b0, clamps flagged",
+      "result": "11/11 cases",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage6/aim_test.json"
+    },
+    {
+      "category": "inspection",
+      "test": "perception node, isolated",
+      "criterion": "valid record per inspection",
+      "result": "5 inspections",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage6/perception_node_test.json"
+    },
+    {
+      "category": "inspection",
+      "test": "camera inspections of textured surfaces (demonstration)",
+      "criterion": "demonstration, no pass mark",
+      "result": "corrosion detected 4/4, severity grade matches 1/5",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": false,
+      "note": "grades from rendered textures are not an accuracy measure",
+      "source": "stage6/texture_check/summary.json"
+    },
+    {
+      "category": "faults",
+      "test": "simulated battery model, isolated",
+      "criterion": "SoC change matches the energy model per phase",
+      "result": "3/3 phases",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage7/sim_battery_test.json"
+    },
+    {
+      "category": "sensing",
+      "test": "sim LiDAR seam filter, isolated (synthetic scans)",
+      "criterion": "seam beams NaN, all other beams and metadata unchanged, one output per input",
+      "result": "5/5 checks, beams [80, 260]",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/scan_seam_filter_test.json"
+    },
+    {
+      "category": "sensing",
+      "test": "sim LiDAR seam check in Gazebo (300 scans each)",
+      "criterion": "/scan_raw: outliers only at the seam beams; /scan: no outliers, NaN exactly at those beams",
+      "result": "/scan_raw 467 outliers at [-135.0, -45.0]\u00b0; /scan 0 outliers, NaN at [-135.0, -45.0]\u00b0",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/scan_seam_check_scan_raw.json, stage7/scan_seam_check_scan.json"
+    },
+    {
+      "category": "navigation",
+      "test": "IP-05 dead-end after IP-01 \u2192 IP-04 (phantom-band probe, seam filter on)",
+      "criterion": "every IP-04 \u2192 IP-05 plan found; BT goal SUCCEEDED",
+      "result": "4/4 plan checks, BT goal SUCCEEDED; before the filter the plan failed at IP-04 in 3 of 4 probes",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/ip05_barrier_probe_seamfix.txt, stage7/phantom_trace.json"
+    },
+    {
+      "category": "navigation",
+      "test": "keepout: NavFn plans around the turn-limited passages (3 crossing pairs)",
+      "criterion": "a path is found (alternative route) and no pose lies in a zone",
+      "result": "south of P101/V201 -> between the pumps: 5.24 m (straight 1.76 m), 0 poses in zones; between the pumps -> north of the cluster: 10.52 m (straight 2.23 m), 0 poses in zones; IP-03 -> north of the cluster: 4.62 m (straight 3.14 m), 0 poses in zones",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/keepout_test.json"
+    },
+    {
+      "category": "navigation",
+      "test": "keepout: robot never enters a zone, no contact (4 drives, ground truth)",
+      "criterion": "centre never in a zone, footprint never overlaps one, obstacle clearance > 0",
+      "result": "footprint\u2013zone min 0.129 m, obstacle clearance min 0.149 m",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/keepout_test.json"
+    },
+    {
+      "category": "navigation",
+      "test": "keepout drive 'to IP-03': goal reached",
+      "criterion": "SUCCEEDED within 300 s sim",
+      "result": "CANCELED in 300.1 s, arrival error 0.1691 m / 154.58\u00b0 (truth)",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": true,
+      "note": "turn-in-place drift on a large final turn (D-107, user decision): the sim pivots about the rear axle, the turn moves the robot out of the 0.10 m goal tolerance, RPP drives back in and turns again until the 300 s limit, without entering a keepout zone; mission routes reach IP-03 from IP-05 with a small final turn",
+      "source": "stage7/keepout_test.json"
+    },
+    {
+      "category": "navigation",
+      "test": "keepout drive 'IP-03 -> between the pumps': goal reached",
+      "criterion": "SUCCEEDED within 300 s sim",
+      "result": "CANCELED in 300.1 s, arrival error 0.0326 m / -130.58\u00b0 (truth)",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": true,
+      "note": "turn-in-place drift on a large final turn (D-107, user decision): the sim pivots about the rear axle, the turn moves the robot out of the 0.10 m goal tolerance, RPP drives back in and turns again until the 300 s limit, without entering a keepout zone; mission routes reach IP-03 from IP-05 with a small final turn",
+      "source": "stage7/keepout_test.json"
+    },
+    {
+      "category": "navigation",
+      "test": "keepout drive 'between the pumps -> north of the cluster': goal reached",
+      "criterion": "SUCCEEDED within 300 s sim",
+      "result": "SUCCEEDED in 70.2 s, arrival error 0.3325 m / 2.86\u00b0 (truth)",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/keepout_test.json"
+    },
+    {
+      "category": "navigation",
+      "test": "keepout drive 'back to IP-03': goal reached",
+      "criterion": "SUCCEEDED within 300 s sim",
+      "result": "SUCCEEDED in 14.2 s, arrival error 0.2104 m / 4.62\u00b0 (truth)",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/keepout_test.json"
+    },
+    {
+      "category": "faults",
+      "test": "blocked goal A: reach IP-03 before the box appears",
+      "criterion": "SUCCEEDED, keepout respected",
+      "result": "CANCELED in 300.1 s, arrival error 0.0834 m / -140.07\u00b0 (truth), keepout ok True",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": true,
+      "note": "turn-in-place drift on a large final turn (D-107, user decision): the sim pivots about the rear axle, the turn moves the robot out of the 0.10 m goal tolerance, RPP drives back in and turns again until the 300 s limit, without entering a keepout zone; mission routes reach IP-03 from IP-05 with a small final turn",
+      "source": "stage7/blocked_goal_test.json"
+    },
+    {
+      "category": "faults",
+      "test": "blocked goal B: goal on the box (IP-02) fails safely",
+      "criterion": "not SUCCEEDED within 300 s sim; no contact with pump or box; keepout respected",
+      "result": "FAILED in 34.7 s, pump 0.596 m, box 0.228 m, keepout ok True",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/blocked_goal_test.json"
+    },
+    {
+      "category": "faults",
+      "test": "blocked goal C: home past the temporary box (0.75 m gap)",
+      "criterion": "SUCCEEDED; if not, no contact and no zone entry = accepted limitation",
+      "result": "FAILED, pump 0.475 m, box 0.105 m, keepout ok True",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": false,
+      "note": "a temporary obstacle can leave a gap NavFn (circular robot) plans through; a static keepout cannot cover it (D-105)",
+      "source": "stage7/blocked_goal_test.json"
+    },
+    {
+      "category": "faults",
+      "test": "blocked goal D: recovery characterisation from the historical trap pose",
+      "criterion": "recorded only, outside mission acceptance: the final system is designed never to enter this state",
+      "result": "FAILED in 41.3 s sim, start 0.094 m from the pump",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": false,
+      "note": "recovery characterisation (D-105)",
+      "source": "stage7/blocked_goal_test.json"
+    },
+    {
+      "category": "mission",
+      "test": "full mission 'nominal' (before D-095): point outcomes, abort, battery, return home",
+      "criterion": "expected status per point, abort, battery monitored, home reached",
+      "result": "8/8 checks",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage7/missions/nominal/mission_report.json"
+    },
+    {
+      "category": "mission",
+      "test": "full mission 'faults' (final configuration): point outcomes, abort, battery, return home",
+      "criterion": "expected status per point, abort, battery monitored, home reached",
+      "result": "9/9 checks",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage7/missions/faults/mission_report.json"
+    },
+    {
+      "category": "mission",
+      "test": "full mission 'lowbatt' (before D-098): point outcomes, abort, battery, return home",
+      "criterion": "expected status per point, abort, battery monitored, home reached",
+      "result": "5/5 checks",
+      "class": "PASS",
+      "scope": "production",
+      "required": false,
+      "note": "",
+      "source": "stage7/missions/lowbatt/mission_report.json"
+    },
+    {
+      "category": "mission",
+      "test": "final mission regression: 2 complete missions (final configuration)",
+      "criterion": "every leg incl. HOME SUCCEEDED",
+      "result": "12/12 legs",
+      "class": "PASS",
+      "scope": "production",
+      "required": true,
+      "note": "",
+      "source": "stage5/mission_final_reval.json"
+    },
+    {
+      "category": "docking",
+      "test": "end-of-mission docking: pad contact (D-085)",
+      "criterion": "contact after every mission (Stage 5 tolerances)",
+      "result": "3/5: 'nominal' mission contact, 'faults' mission contact, 'lowbatt' mission no contact, regression run 1 no contact, regression run 2 contact",
+      "class": "ACCEPTED LIMITATION",
+      "scope": "production",
+      "required": false,
+      "note": "open item accepted at the Stage 5 review: a miss leaves the robot stopped at the dock, not in contact; nothing collides",
+      "source": "stage7/missions/*/mission_report.json, stage5/mission_final_reval.json"
+    },
+    {
+      "category": "experimental",
+      "test": "Smac Hybrid-A* + Rotation Shim/RPP: isolated controller test",
+      "criterion": "evaluation only",
+      "result": "straight SUCCEEDED, offset SUCCEEDED, turn SUCCEEDED, back SUCCEEDED",
+      "class": "EXPERIMENTAL / NOT SELECTED",
+      "scope": "experimental",
+      "required": false,
+      "note": "",
+      "source": "stage7/controller_test_smac_shim.json"
+    },
+    {
+      "category": "experimental",
+      "test": "Smac Hybrid-A* + Rotation Shim/RPP: blocked-goal test A\u2013D",
+      "criterion": "evaluation only",
+      "result": "A SUCCEEDED, B FAILED, C SUCCEEDED, D SUCCEEDED",
+      "class": "EXPERIMENTAL / NOT SELECTED",
+      "scope": "experimental",
+      "required": false,
+      "note": "",
+      "source": "stage7/blocked_goal_test_smac_shim.json"
+    },
+    {
+      "category": "experimental",
+      "test": "Smac Hybrid-A*: mission legs into the IP-05 dead-end",
+      "criterion": "evaluation only",
+      "result": "IP-05 unreachable (start occupied / no valid path); a NavFn fallback cut a corner (D-102, D-103)",
+      "class": "EXPERIMENTAL / NOT SELECTED",
+      "scope": "experimental",
+      "required": false,
+      "note": "",
+      "source": "stage7/gate_smac_attempt1_ip05_console.txt"
+    },
+    {
+      "category": "experimental",
+      "test": "MPPI controller: isolated controller test",
+      "criterion": "evaluation only",
+      "result": "94 % near-zero commands: wall-clock control loop vs 0.03\u20130.28x sim time on this host (D-101)",
+      "class": "EXPERIMENTAL / NOT SELECTED",
+      "scope": "experimental",
+      "required": false,
+      "note": "",
+      "source": "stage7/controller_test_mppi_console.txt"
+    }
+  ],
+  "missions": {
+    "nominal": {
+      "label": "nominal",
+      "fault_inputs": "none (bag:=true)",
+      "checks": [
+        {
+          "point": "IP-01",
+          "expected": [
+            "inspected",
+            1,
+            1
+          ],
+          "actual": [
+            "inspected",
+            1,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "point": "IP-04",
+          "expected": [
+            "inspected",
+            1,
+            1
+          ],
+          "actual": [
+            "inspected",
+            1,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "point": "IP-05",
+          "expected": [
+            "inspected",
+            1,
+            1
+          ],
+          "actual": [
+            "inspected",
+            1,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "point": "IP-03",
+          "expected": [
+            "inspected",
+            1,
+            1
+          ],
+          "actual": [
+            "inspected",
+            1,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "point": "IP-02",
+          "expected": [
+            "inspected",
+            1,
+            1
+          ],
+          "actual": [
+            "inspected",
+            1,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "point": "abort",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "point": "battery monitored",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "point": "home reached",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "point": "docked",
+          "expected": "Nav2 docked + charging contact",
+          "actual": {
+            "dock_ok": true,
+            "charging": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "status_counts": {
+        "inspected": 5
+      },
+      "sim_duration_s": 237.2,
+      "battery_soc": [
+        0.8998232483863831,
+        0.8783160448074341
+      ]
+    },
+    "faults": {
+      "label": "faults",
+      "fault_inputs": "IP-04 perception fails twice, IP-03 once (inject_fail); IP-05 inspection delayed 200 s > 120 s budget (inject_delay_s); a 0.6 x 1.9 m barrier closes the IP-02 corridor from wall to pump (blocker, D-099). Cameras off, perception replays held-out real test photos (image-replay on simulated assets) to double the sim speed on this host",
+      "checks": [
+        {
+          "point": "preflight (D-097)",
+          "expected": "all true",
+          "actual": {
+            "joint_states_pan_tilt": true,
+            "battery_state": true,
+            "aim_service": true,
+            "inspect_service": true
+          },
+          "pass": true
+        },
+        {
+          "point": "IP-01",
+          "expected": [
+            "inspected",
+            1,
+            1
+          ],
+          "actual": [
+            "inspected",
+            1,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "point": "IP-04",
+          "expected": [
+            "perception_failed",
+            1,
+            2
+          ],
+          "actual": [
+            "perception_failed",
+            1,
+            2
+          ],
+          "pass": true
+        },
+        {
+          "point": "IP-05",
+          "expected": [
+            "inspection_timeout",
+            1,
+            null
+          ],
+          "actual": [
+            "inspection_timeout",
+            1,
+            2
+          ],
+          "pass": true
+        },
+        {
+          "point": "IP-03",
+          "expected": [
+            "inspected",
+            1,
+            2
+          ],
+          "actual": [
+            "inspected",
+            1,
+            2
+          ],
+          "pass": true
+        },
+        {
+          "point": "IP-02",
+          "expected": [
+            "inaccessible",
+            2,
+            0
+          ],
+          "actual": [
+            "inaccessible",
+            2,
+            0
+          ],
+          "pass": true
+        },
+        {
+          "point": "abort",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "point": "battery monitored",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "point": "home reached",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "point": "docked",
+          "expected": "Nav2 docked + charging contact",
+          "actual": {
+            "dock_ok": true,
+            "charging": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "status_counts": {
+        "inspected": 2,
+        "perception_failed": 1,
+        "inspection_timeout": 1,
+        "inaccessible": 1
+      },
+      "sim_duration_s": 473.9,
+      "battery_soc": [
+        0.8997502326965332,
+        0.8612208366394043
+      ]
+    },
+    "lowbatt": {
+      "label": "lowbatt",
+      "fault_inputs": "battery starts at 30 % SoC with 10x drain (initial_soc:=0.30 drain_scale:=10); abort threshold 25 %",
+      "checks": [
+        {
+          "point": "preflight (D-097)",
+          "expected": "all true",
+          "actual": {
+            "joint_states_pan_tilt": true,
+            "battery_state": true,
+            "aim_service": true,
+            "inspect_service": true
+          },
+          "pass": true
+        },
+        {
+          "point": "remaining points",
+          "expected": [
+            "skipped_low_battery",
+            ">= 1"
+          ],
+          "actual": [
+            2
+          ],
+          "pass": true
+        },
+        {
+          "point": "abort",
+          "expected": "low battery",
+          "actual": "low battery (SoC 0.215 < 0.25)",
+          "pass": true
+        },
+        {
+          "point": "battery monitored",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "point": "home reached",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "point": "docked",
+          "expected": "Nav2 docked + charging contact",
+          "actual": {
+            "dock_ok": false,
+            "charging": false
+          },
+          "pass": false
+        }
+      ],
+      "pass": false,
+      "status_counts": {
+        "inspected": 3,
+        "skipped_low_battery": 2
+      },
+      "sim_duration_s": 334.5,
+      "battery_soc": [
+        0.2985387444496155,
+        0.010405883193016052
+      ]
+    }
+  }
+}

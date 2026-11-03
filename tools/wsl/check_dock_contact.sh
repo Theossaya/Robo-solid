@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Dock pad contact check (F5): spawn the robot inside the pads' spring-travel zones (5 mm short of the solid pads);
-# expect contacts on both pads, sim_charger charging, and no force pushing the robot away. Usage: check_dock_contact.sh [x]
+# expect contacts on both pads, sim_battery charging, and no force pushing the robot away. Usage: check_dock_contact.sh [x]
 source /mnt/c/Users/Blue/Robo-solid/tools/wsl/env.sh
 X=${1:-1.203}
 bash $ROVER_REPO/tools/wsl/clean_sim.sh >/dev/null
 LOG=$ROVER_REPO/results/stage5/sim_contact_check.log
 ros2 launch rover_bringup sim.launch.py world:=industrial_plant.sdf cameras:=false x:=$X y:=2.0 yaw:=0.0 > $LOG 2>&1 &
 sleep 45
-ros2 run rover_gazebo sim_charger.py > /tmp/charger.log 2>&1 &
+ros2 run rover_gazebo sim_battery.py > /tmp/charger.log 2>&1 &
 sleep 5
 for side in l r; do
   n=$(timeout 8 gz topic -e -t /dock/contact_$side | grep -c "inspection_rover")

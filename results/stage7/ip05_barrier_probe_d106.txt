@@ -1,0 +1,44 @@
+[INFO] [1793551671.260579412] [ip05_probe]: Publishing Initial Pose
+[INFO] [1793551672.330783091] [ip05_probe]: amcl/get_state service not available, waiting...
+[INFO] [1793551673.339422469] [ip05_probe]: amcl/get_state service not available, waiting...
+[INFO] [1793551675.878348047] [ip05_probe]: Setting initial pose
+[INFO] [1793551675.882925949] [ip05_probe]: Publishing Initial Pose
+[INFO] [1793551675.889293964] [ip05_probe]: Waiting for amcl_pose to be received
+[INFO] [1793551675.891585611] [ip05_probe]: Setting initial pose
+[INFO] [1793551675.913517519] [ip05_probe]: Publishing Initial Pose
+[INFO] [1793551675.930040026] [ip05_probe]: Waiting for amcl_pose to be received
+[INFO] [1793551675.936010536] [ip05_probe]: Setting initial pose
+[INFO] [1793551675.937150045] [ip05_probe]: Publishing Initial Pose
+[INFO] [1793551675.938478774] [ip05_probe]: Waiting for amcl_pose to be received
+[INFO] [1793551677.976704397] [ip05_probe]: Nav2 is ready for use!
+[fresh] plan IP-04 -> IP-05: error 0, poses 498; (13.85, 0.3) -> (13.85, 0.0): error 0, poses 11
+[INFO] [1793551678.069198107] [ip05_probe]: Navigating to goal: 5.8 1.5750000000000002...
+drove to IP-01: SUCCEEDED
+[at IP-01] plan IP-04 -> IP-05: error 0, poses 498; (13.85, 0.3) -> (13.85, 0.0): error 0, poses 11
+[INFO] [1793551827.830747876] [ip05_probe]: Navigating to goal: 11.0 3.0...
+drove to IP-04: SUCCEEDED
+[at IP-04] plan IP-04 -> IP-05: error 0, poses 497; (13.85, 0.3) -> (13.85, 0.0): error 0, poses 8
+[INFO] [1793551993.680189876] [ip05_probe]: Navigating to goal: 13.85 -0.6499999999999999...
+BT goal IP-04 -> IP-05: SUCCEEDED in 41.4 s sim, arrival error 0.123 m
+[after IP-05 goal] plan IP-04 -> IP-05: error 208, poses 0; (13.85, 0.3) -> (13.85, 0.0): error 0, poses 11
+[after IP-05 goal] planner costmap (GetCost, raw 0-255) map x 13.20..14.70 step 0.1, rows y 1.0 .. -0.8 step 0.1
+  y  1.00 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.90 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.80 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.70 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.60 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.50 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.40 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.30 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.20 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.10 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y  0.00 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y -0.10 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y -0.20 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y -0.30 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y -0.40 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y -0.50 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y -0.60 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y -0.70 253 253 244 181 134   0   0   0   0   0 115 155 210 253 253 253
+  y -0.80 253 253 244 181 134   0   0   0   0   0   0 154 208 253 253 253
+IP05 PROBE DONE

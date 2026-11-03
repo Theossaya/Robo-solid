@@ -227,8 +227,36 @@ navigation:
   goal_yaw_tolerance: 0.10        # rad
   costmap_resolution: 0.05
   local_costmap_size: 4.0
+  controller:                     # D-101: local controller. RPP followed an arc to its lookahead point, not the Smac
+                                  # path, and rejected tight Hybrid-A* curves; MPPI samples trajectories and scores the footprint
+    type: rpp                     # rpp | mppi. MPPI not usable on this host (wall-clock control loop vs sim time, D-101)
+    rpp_collision_detection: false  # A: RPP's arc-to-lookahead check rejected tight Smac curves (D-100); Smac's
+                                    # footprint-checked path and the collision monitor remain the safety layers (D-102)
+    time_steps: 40                # A: 2.0 s horizon (x model_dt); Nav2 default 56, reduced for this host
+    model_dt: 0.05                # s, = 1 / controller_frequency
+    batch_size: 1000              # A: sampled trajectories per cycle (Nav2 default 2000), reduced for this host
+    vx_min: -0.25                 # m/s, A: reversing allowed (Smac reverse segments), slower than forward
+    vx_std: 0.2
+    wz_std: 0.4
+    temperature: 0.3
+    gamma: 0.015
+  planner:                        # D-100: global planner. navfn plans for the inscribed circle and sent the robot into gaps
+                                  # it could not pass or turn in (Stage 7 faults); Smac Hybrid-A* checks the full footprint
+    type: navfn                   # navfn | smac_hybrid. Smac trialled and reverted (D-100 - D-104)
+    min_turning_radius: 0.20      # m, A: 0.40 left no U-turn around the R2 rack end (1.8 m gap) to the IP-05 dead-end; the skid-steer can pivot
+    reverse_penalty: 2.0          # A: reversing allowed (backing out of dead ends) but costed
+    max_planning_time_s: 10.0     # wall clock per plan; 5 s found no path out of the trap pose on this host (D-100)
+  global_footprint_padding: 0.0   # A: planner-only padding tried at 0.10 (D-098) and reverted: it closed the 0.75 m gap beside
+                                  # the fault-test box but also the approach to IP-05 (nominal routes pass at 0.444 m centre clearance)
+  keepout_derivation:             # D-105: operational keepouts derived from the SLAM map (tools/wsl/derive_keepouts.py)
+    localisation_margin: 0.17     # m, A: upper AMCL error at Stage 7 arrivals (0.10-0.17 m); added on each side
+    # a passage is kept out if its width is below the turning requirement (footprint diagonal + 2 x margin = 1.30 m)
+    # and no mission route needs it; through-routes (IP-01 corridor, 1.275 m) are driven straight and stay open
   collision_monitor:              # F4: zones around the CAD footprint
-    stop_margin: 0.05             # stop if anything enters footprint + 50 mm
+    stop_margin: 0.05             # stop if anything enters footprint + 50 mm on the side(s) the robot is moving towards (D-098)
+    stop_margin_side: 0.02        # A: side margin while driving straight (D-098); 50 mm deadlocked forward AND reverse with a
+                                  # shell 60 mm off the side. FootprintApproach still projects the real motion 1.5 s ahead
+    stop_margin_rotation: 0.05    # turning on the spot (|v| < 0.03 m/s): footprint + 50 mm all round; 20 mm let a swinging corner reach the vessel at IP-03 (D-098)
     slowdown_margin: 0.20         # slow inside footprint + 200 mm (was 350 mm: wider than half a 1.275 m corridor, so the robot crawled everywhere)
     slowdown_ratio: 0.50
     approach_time: 1.5            # s, footprint "approach" projection
@@ -242,7 +270,7 @@ navigation:
   slam_resolution: 0.05
   transform_tolerance: 1.0       # s; SLAM map->odom lagged ~0.7 s under CPU load in the first run
   progress_timeout: 30.0         # s without 0.25 m or 0.5 rad of progress
-  bt_server_timeout_ms: 500         # A: BT wait for action-server goal acknowledgement (template 20 ms timed out under load)
+  bt_server_timeout_ms: 5000        # A: BT wait for action-server goal acknowledgement, wall clock (20 ms, then 500 ms, timed out under load: D-063, D-096)
   lifecycle_bond_timeout_s: 30.0     # A: Nav2 default 4 s (wall clock) expired during a sim stall in gate attempt 2 and shut Nav2 down
   spin_min_rotational_vel: 0.1       # rad/s, A: template 0.4 overshot small spins by ~5 deg
   spin_rotational_acc_lim: 1.2       # rad/s^2, below the velocity smoother angular limit (1.5): no stretched stops
