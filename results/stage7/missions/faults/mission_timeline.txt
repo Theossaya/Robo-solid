@@ -1,0 +1,37 @@
+[mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+[mission] NAVIGATE IP-01 {'attempt': 1}
+[mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+[mission] SCAN IP-01 {'attempt': 1}
+[mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+[mission] LOG IP-01 {'grade': 'severe', 'corroded_area_ratio': 0.05413}
+[mission] NEXT IP-01 {'outcome': 'inspected'}
+[mission] NAVIGATE IP-04 {'attempt': 1}
+[mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+[mission] SCAN IP-04 {'attempt': 1}
+[mission] ANALYSE IP-04 {'attempt': 1, 'ok': False}
+[mission] ALIGN IP-04 {'attempt': 2, 'pan': 0.0, 'tilt': -39.0}
+[mission] SCAN IP-04 {'attempt': 2}
+[mission] ANALYSE IP-04 {'attempt': 2, 'ok': False}
+[mission] NEXT IP-04 {'outcome': 'perception_failed'}
+[mission] NAVIGATE IP-05 {'attempt': 1}
+[mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+[mission] SCAN IP-05 {'attempt': 1}
+[mission] ANALYSE IP-05 {'attempt': 1, 'ok': False}
+[mission] NEXT IP-05 {'outcome': 'inspection_timeout'}
+[mission] NAVIGATE IP-03 {'attempt': 1}
+[mission] ALIGN IP-03 {'attempt': 1, 'pan': -90.0, 'tilt': 10.0}
+[mission] SCAN IP-03 {'attempt': 1}
+[mission] ANALYSE IP-03 {'attempt': 1, 'ok': False}
+[mission] ALIGN IP-03 {'attempt': 2, 'pan': -90.0, 'tilt': 10.0}
+[mission] SCAN IP-03 {'attempt': 2}
+[mission] ANALYSE IP-03 {'attempt': 2, 'ok': True}
+[mission] LOG IP-03 {'grade': 'moderate', 'corroded_area_ratio': 1.0}
+[mission] NEXT IP-03 {'outcome': 'inspected'}
+[mission] NAVIGATE IP-02 {'attempt': 1}
+[mission] NAVIGATE IP-02 {'attempt': 2}
+[mission] NEXT IP-02 {'outcome': 'inaccessible'}
+[mission] RETURN_HOME  {}
+[mission] DOCK  {}
+[mission] DONE  {'home_reached': True, 'docked': True}
+[mission_executive.py-32] [INFO] [1793707696.270808215] [mission_executive]: MISSION COMPLETE {'inspected': 2, 'perception_failed': 1, 'inspection_timeout': 1, 'inaccessible': 1} aborted=None dock={'ok': True, 'charging': True, 'prealign': [[0.076, -12.0, 1.266], [0.017, -4.5, 1.086], ['trim', 0.088, 9.3, 1.087], ['trim', 0.032, -2.3, 1.084]]}
+[mission_executive.py-32] MISSION COMPLETE {"inspected": 2, "perception_failed": 1, "inspection_timeout": 1, "inaccessible": 1} aborted=None

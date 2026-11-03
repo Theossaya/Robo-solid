@@ -1,0 +1,59 @@
+<!--
+  Rover NavigateToPose tree (D-098), based on Nav2 Jazzy's navigate_to_pose_w_replanning_and_recovery.xml.
+
+  Changes from the default tree:
+  1. The global costmap is never cleared entirely. The default clears it when planning fails and replans in the same
+     tick, before the next scan re-marks obstacles; with a box on the goal (Stage 7 fault mission) that produced a path
+     around pump P101 into a 0.45 m pocket where the robot got stuck. Global clears are limited to a square around
+     the robot (ClearCostmapAroundRobot), where the LiDAR re-marks real obstacles on the next scan.
+  2. Recovery order BackUp, clear, Wait, Spin (default: clear, Spin, Wait, BackUp). In a tight spot a spin has no room;
+     backing out along the way the robot came is the move most likely to free it.
+  A far-field clear (global costmap cleared outside 4 m after a planning failure) was tried and reverted (D-106):
+     it also forgot the fault barrier, NavFn planned through it and the robot was trapped beside it again.
+-->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="6" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+        <ControllerSelector selected_controller="{selected_controller}" default_controller="FollowPath" topic_name="controller_selector"/>
+        <PlannerSelector selected_planner="{selected_planner}" default_planner="GridBased" topic_name="planner_selector"/>
+        <RateController hz="1.0">
+          <RecoveryNode number_of_retries="1" name="ComputePathToPose">
+            <!-- Smac-specific changes (replan only when the path becomes invalid; NavFn fallback) were trialled with
+                 the Smac planner and removed with it (D-104); NavFn replans at 1 Hz as in the Stage 5 gate. -->
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="{selected_planner}" error_code_id="{compute_path_error_code}"/>
+            <Sequence>
+              <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+              <ClearCostmapAroundRobot name="ClearGlobalAroundRobot-Context" service_name="global_costmap/clear_around_global_costmap" reset_distance="1.5"/>
+            </Sequence>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <FollowPath path="{path}" controller_id="{selected_controller}" error_code_id="{follow_path_error_code}"/>
+          <Sequence>
+            <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+            <ClearEntireCostmap name="ClearLocalCostmap-Context" service_name="local_costmap/clear_entirely_local_costmap"/>
+          </Sequence>
+        </RecoveryNode>
+      </PipelineSequence>
+      <Sequence>
+        <Fallback>
+          <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+          <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+        </Fallback>
+        <ReactiveFallback name="RecoveryFallback">
+          <GoalUpdated/>
+          <RoundRobin name="RecoveryActions">
+            <BackUp backup_dist="0.30" backup_speed="0.10" error_code_id="{backup_code_id}"/>
+            <Sequence name="ClearingActions">
+              <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap"/>
+              <ClearCostmapAroundRobot name="ClearGlobalAroundRobot-Subtree" service_name="global_costmap/clear_around_global_costmap" reset_distance="1.5"/>
+            </Sequence>
+            <Wait wait_duration="5.0"/>
+            <Spin spin_dist="1.57" error_code_id="{spin_error_code}"/>
+          </RoundRobin>
+        </ReactiveFallback>
+      </Sequence>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

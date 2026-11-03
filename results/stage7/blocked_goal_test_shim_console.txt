@@ -1,0 +1,6 @@
+A {'goal_world': [8.0, 6.1, -3.1416], 'result': 'SUCCEEDED', 'sim_time_s': 67.4, 'path_m': 10.7, 'pos_err_m': 0.031, 'yaw_err_deg': 5.19, 'amcl_err_end_m': 0.1685, 'amcl_err_max_m': 0.2633, 'pass': True}
+B {'goal_world': [6.0, 5.45, -3.1416], 'result': 'FAILED', 'sim_time_s': 26.4, 'path_m': 1.31, 'pos_err_m': 2.4398, 'yaw_err_deg': 110.4, 'amcl_err_end_m': 0.1352, 'amcl_err_max_m': 0.214, 'min_footprint_clearance_m': 0.823, 'min_clearance_pump_m': 0.823, 'min_clearance_box_m': 1.104, 'pass': True}
+C {'goal_world': [2.2, 2.0, 0.0], 'result': 'SUCCEEDED', 'sim_time_s': 128.7, 'path_m': 15.61, 'pos_err_m': 0.4348, 'yaw_err_deg': -4.95, 'amcl_err_end_m': 0.1026, 'amcl_err_max_m': 0.3517, 'pass': True}
+D {'goal_world': [2.2, 2.0, 0.0], 'result': 'SUCCEEDED', 'sim_time_s': 109.1, 'path_m': 11.74, 'pos_err_m': 0.3105, 'yaw_err_deg': -4.65, 'amcl_err_end_m': 0.1342, 'amcl_err_max_m': 0.2459, 'min_footprint_clearance_m': 0.042, 'teleported': True, 'start_world': [7.005, 6.051, -2.591], 'start_clearance_pump_m': 0.121, 'pass': True}
+BLOCKED GOAL TEST DONE pass=True
+BLOCKED_GOAL_SCRIPT_DONE

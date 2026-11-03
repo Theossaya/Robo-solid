@@ -1,0 +1,24 @@
+[mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+[mission] NAVIGATE IP-01 {'attempt': 1}
+[mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+[mission] SCAN IP-01 {'attempt': 1}
+[mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+[mission] LOG IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18665}
+[mission] NEXT IP-01 {'outcome': 'inspected'}
+[mission] NAVIGATE IP-04 {'attempt': 1}
+[mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+[mission] SCAN IP-04 {'attempt': 1}
+[mission] ANALYSE IP-04 {'attempt': 1, 'ok': True}
+[mission] LOG IP-04 {'grade': 'moderate', 'corroded_area_ratio': 0.14039}
+[mission] NEXT IP-04 {'outcome': 'inspected'}
+[mission] NAVIGATE IP-05 {'attempt': 1}
+[mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+[mission] SCAN IP-05 {'attempt': 1}
+[mission] ANALYSE IP-05 {'attempt': 1, 'ok': True}
+[mission] LOG IP-05 {'grade': 'mild', 'corroded_area_ratio': 0.12856}
+[mission] NEXT IP-05 {'outcome': 'inspected'}
+[mission] RETURN_HOME  {'reason': 'low battery (SoC 0.215 < 0.25)'}
+[mission] DOCK  {}
+[mission] DONE  {'home_reached': True, 'docked': False}
+[mission_executive.py-30] [INFO] [1792798891.679595867] [mission_executive]: MISSION COMPLETE {'inspected': 3, 'skipped_low_battery': 2} aborted=low battery (SoC 0.215 < 0.25) dock={'ok': False, 'charging': False, 'prealign': [[0.178, -11.0, 1.252], [-0.084, -8.1, 1.09], [0.016, -1.5, 1.088]]}
+[mission_executive.py-30] MISSION COMPLETE {"inspected": 3, "skipped_low_battery": 2} aborted=low battery (SoC 0.215 < 0.25)

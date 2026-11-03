@@ -1,0 +1,33 @@
+# Low-battery mission attempt 1 (2026-10-23): INVALID. sim_battery.py died at start: drain_scale:=10 arrived as an INTEGER parameter (InvalidParameterTypeException). With no /battery_state the executive saw SoC unknown, which by design never aborts, so it kept inspecting. Fixed: dynamic-typed parameters cast to float; the executive now warns and reports battery_monitored=false. Stopped manually at IP-02.
+wall 1792710679 [mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+wall 1792710679 [mission] NAVIGATE IP-01 {'attempt': 1}
+wall 1792710829 [mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+wall 1792710854 [mission] SCAN IP-01 {'attempt': 1}
+wall 1792710854 [mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+wall 1792710854 [mission] LOG IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18829}
+wall 1792710854 [mission] NEXT IP-01 {'outcome': 'inspected'}
+wall 1792710854 [mission] NAVIGATE IP-04 {'attempt': 1}
+wall 1792711002 [mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+wall 1792711029 [mission] SCAN IP-04 {'attempt': 1}
+wall 1792711030 [mission] ANALYSE IP-04 {'attempt': 1, 'ok': True}
+wall 1792711030 [mission] LOG IP-04 {'grade': 'moderate', 'corroded_area_ratio': 0.14248}
+wall 1792711030 [mission] NEXT IP-04 {'outcome': 'inspected'}
+wall 1792711030 [mission] NAVIGATE IP-05 {'attempt': 1}
+wall 1792711342 [mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+wall 1792711351 [mission] SCAN IP-05 {'attempt': 1}
+wall 1792711351 [mission] ANALYSE IP-05 {'attempt': 1, 'ok': True}
+wall 1792711351 [mission] LOG IP-05 {'grade': 'mild', 'corroded_area_ratio': 0.14857}
+wall 1792711351 [mission] NEXT IP-05 {'outcome': 'inspected'}
+wall 1792711351 [mission] NAVIGATE IP-03 {'attempt': 1}
+wall 1792711736 [mission] ALIGN IP-03 {'attempt': 1, 'pan': -90.0, 'tilt': 10.0}
+wall 1792711762 [mission] SCAN IP-03 {'attempt': 1}
+wall 1792711762 [mission] ANALYSE IP-03 {'attempt': 1, 'ok': True}
+wall 1792711762 [mission] LOG IP-03 {'grade': 'none', 'corroded_area_ratio': 0.0}
+wall 1792711762 [mission] NEXT IP-03 {'outcome': 'inspected'}
+wall 1792711762 [mission] NAVIGATE IP-02 {'attempt': 1}
+wall 1792711831 [mission] ALIGN IP-02 {'attempt': 1, 'pan': -90.0, 'tilt': -30.0}
+wall 1792711849 [mission] SCAN IP-02 {'attempt': 1}
+wall 1792711849 [mission] ANALYSE IP-02 {'attempt': 1, 'ok': True}
+wall 1792711849 [mission] LOG IP-02 {'grade': 'moderate', 'corroded_area_ratio': 0.02504}
+wall 1792711849 [mission] NEXT IP-02 {'outcome': 'inspected'}
+wall 1792711849 [mission] RETURN_HOME  {}

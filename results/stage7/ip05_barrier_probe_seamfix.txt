@@ -1,0 +1,12 @@
+[INFO] [1793615575.358820976] [ip05_probe]: Publishing Initial Pose
+[fresh] plan IP-04 -> IP-05: error 0, poses 498; (13.85, 0.3) -> (13.85, 0.0): error 0, poses 11
+[INFO] [1793615600.820298347] [ip05_probe]: Navigating to goal: 5.8 1.5750000000000002...
+drove to IP-01: SUCCEEDED
+[at IP-01] plan IP-04 -> IP-05: error 0, poses 498; (13.85, 0.3) -> (13.85, 0.0): error 0, poses 11
+[INFO] [1793615760.095099233] [ip05_probe]: Navigating to goal: 11.0 3.0...
+drove to IP-04: SUCCEEDED
+[at IP-04] plan IP-04 -> IP-05: error 0, poses 501; (13.85, 0.3) -> (13.85, 0.0): error 0, poses 11
+[INFO] [1793616010.528957119] [ip05_probe]: Navigating to goal: 13.85 -0.6499999999999999...
+BT goal IP-04 -> IP-05: SUCCEEDED in 40.9 s sim, arrival error 0.1105 m
+[after IP-05 goal] plan IP-04 -> IP-05: error 0, poses 505; (13.85, 0.3) -> (13.85, 0.0): error 0, poses 11
+IP05 PROBE DONE

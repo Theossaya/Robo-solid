@@ -7,9 +7,12 @@ Outputs (all carry a DO-NOT-EDIT header):
 
 Usage:  python tools/gen_params.py [--check]   (--check: fail if any output is out of date)
 """
+import json
 import math
 import sys
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -24,6 +27,7 @@ OUT_CONTROLLERS = ROOT / "ros2_ws/src/rover_control/config/controllers.yaml"
 OUT_EQUATIONS = ROOT / "cad/params/equations.txt"
 OUT_CAD_JSON = ROOT / "cad/params/cad_params.json"
 OUT_NAV2 = ROOT / "ros2_ws/src/rover_navigation/config/nav2_params.yaml"
+OUT_BATTERY = ROOT / "ros2_ws/src/rover_gazebo/config/sim_battery.yaml"
 
 # Mass items carried by links other than the chassis (fractions of each item).
 LINK_SHARES = {
@@ -155,6 +159,25 @@ def xacro(p: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def sim_battery(p: dict) -> str:
+    """Simulated battery model (Stage 7, sim-only): pack from battery.*, hotel load from power.hotel_loads, drive power
+    coefficients from the Stage 1 phase budget (calculations/results/stage1_results.json, itself generated from this
+    YAML): electrical drive W per m/s from the max-speed cruise phase, W per rad/s from the point-turn phase."""
+    b, pw = p["battery"], p["power"]
+    pack_wh = b["nominal_voltage"] * b["capacity_ah"]
+    hotel = sum(pw["hotel_loads"].values())
+    st1 = json.loads((ROOT / "calculations/results/stage1_results.json").read_text())["battery_selected"]["budget"]["phases"]
+    v_max = pw["duty_profile"]["cruise_max_speed"]["speed"]
+    w_turn = pw["duty_profile"]["point_turn"]["yaw_rate"]
+    params = {"capacity_wh": round(pack_wh, 2), "usable_fraction": b["usable_fraction"], "nominal_voltage": b["nominal_voltage"],
+              "hotel_w": round(hotel, 2),
+              "drive_w_per_mps": round(st1["cruise_max_speed"]["P_elec_W"] / v_max, 2),
+              "turn_w_per_radps": round(st1["point_turn"]["P_elec_W"] / w_turn, 2),
+              "charge_w": round(0.4 * b["nominal_voltage"] * b["capacity_ah"], 2)}   # 0.4 C charge (A)
+    body = yaml.safe_dump({"sim_battery": {"ros__parameters": {"use_sim_time": True, **params}}}, sort_keys=False)
+    return f"# {HEADER}\n# Sim-only battery model (Stage 7); see tools/gen_params.py sim_battery().\n" + body
+
+
 def controllers(p: dict) -> str:
     g, sim, req = p["geometry"], p["simulation"], p["requirements"]
     vmax = val(req, "max_speed")
@@ -283,6 +306,7 @@ def main() -> int:
     import gen_nav
     outputs = {OUT_XACRO: xacro(p), OUT_CONTROLLERS: controllers(p), OUT_EQUATIONS: equations(p),
                OUT_CAD_JSON: cad_params_json(p), OUT_NAV2: gen_nav.nav2_params(p, HEADER),
+               OUT_BATTERY: sim_battery(p),
                }
     mask_pgm, mask_yaml = gen_nav.keepout_mask(HEADER)
     outputs[gen_nav.MAPS / "keepout_mask.pgm"] = mask_pgm

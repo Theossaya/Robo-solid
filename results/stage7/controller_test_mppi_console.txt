@@ -1,0 +1,2 @@
+straight_1m {'goal_world': [2.2, 2.0, 0.0], 'result': 'CANCELED', 'sim_time_s': 120.1, 'path_m': 0.99, 'pos_err_m': 0.8415, 'yaw_err_deg': 41.43, 'amcl_err_end_m': 0.079, 'amcl_err_max_m': 0.1348, 'cmd_count': 18333, 'cmd_mean_abs_v': 0.008, 'cmd_near_zero_share': 0.941, 'pass': False}
+offset {'goal_world': [3.7, 2.5, 0.0], 'result': 'CANCELED', 'sim_time_s': 120.1, 'path_m': 1.98, 'pos_err_m': 2.5249, 'yaw_err_deg': -149.28, 'amcl_err_end_m': 0.0912, 'amcl_err_max_m': 0.1484, 'cmd_count': 10236, 'cmd_mean_abs_v': 0.013, 'cmd_near_zero_share': 0.722, 'pass': False}

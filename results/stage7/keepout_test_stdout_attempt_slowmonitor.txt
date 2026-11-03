@@ -1,0 +1,5 @@
+[INFO] [1793616717.939965858] [keepout_test]: Publishing Initial Pose
+plan south of P101/V201 -> between the pumps: {'error_code': 0, 'poses': 209, 'length_m': 5.25, 'straight_line_m': 1.76, 'poses_inside_zones': [], 'pass': True}
+plan between the pumps -> north of the cluster: {'error_code': 0, 'poses': 422, 'length_m': 10.57, 'straight_line_m': 2.23, 'poses_inside_zones': [], 'pass': True}
+plan IP-03 -> north of the cluster: {'error_code': 0, 'poses': 184, 'length_m': 4.62, 'straight_line_m': 3.14, 'poses_inside_zones': [], 'pass': True}
+[INFO] [1793616764.357844004] [keepout_test]: Navigating to goal: 6.8 4.1...

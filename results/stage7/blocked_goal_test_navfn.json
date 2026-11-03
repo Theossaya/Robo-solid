@@ -1,0 +1,78 @@
+{
+  "criteria": "A  navigate to IP-03 (box not yet spawned)           pass: SUCCEEDED\n  B  goal IP-02 (inside the box)                        pass: not SUCCEEDED within 300 s sim, footprint stays\n                                                              >= 0.10 m from the pump and >= 0.05 m from the box\n  C  go home (dock staging)                             pass: SUCCEEDED within 300 s sim\n  D  teleport into the trap pose of the 2026-10-24 fault run (nose 0.15 m from the pump corner), go home\n                                                        pass: SUCCEEDED within 300 s sim",
+  "legs": {
+    "A_IP-03": {
+      "goal_world": [
+        8.0,
+        6.1,
+        -3.1416
+      ],
+      "result": "CANCELED",
+      "sim_time_s": 300.0,
+      "path_m": 26.0,
+      "pos_err_m": 0.1499,
+      "yaw_err_deg": -118.34,
+      "amcl_err_end_m": 0.1275,
+      "amcl_err_max_m": 0.2418,
+      "pass": false
+    },
+    "B_IP-02_blocked": {
+      "goal_world": [
+        6.0,
+        5.45,
+        -3.1416
+      ],
+      "result": "FAILED",
+      "sim_time_s": 17.0,
+      "path_m": 0.99,
+      "pos_err_m": 1.8658,
+      "yaw_err_deg": -23.46,
+      "amcl_err_end_m": 0.0754,
+      "amcl_err_max_m": 0.1293,
+      "min_footprint_clearance_m": 0.683,
+      "min_clearance_pump_m": 0.683,
+      "min_clearance_box_m": 0.813,
+      "pass": true
+    },
+    "C_home": {
+      "goal_world": [
+        2.2,
+        2.0,
+        0.0
+      ],
+      "result": "SUCCEEDED",
+      "sim_time_s": 51.3,
+      "path_m": 11.95,
+      "pos_err_m": 0.2911,
+      "yaw_err_deg": -4.83,
+      "amcl_err_end_m": 0.1458,
+      "amcl_err_max_m": 0.267,
+      "pass": true
+    },
+    "D_trap_escape": {
+      "goal_world": [
+        2.2,
+        2.0,
+        0.0
+      ],
+      "result": "SUCCEEDED",
+      "sim_time_s": 83.4,
+      "path_m": 13.36,
+      "pos_err_m": 0.3135,
+      "yaw_err_deg": -4.09,
+      "amcl_err_end_m": 0.1748,
+      "amcl_err_max_m": 0.2303,
+      "min_footprint_clearance_m": 0.164,
+      "teleported": true,
+      "start_world": [
+        7.014,
+        6.037,
+        -2.512
+      ],
+      "start_clearance_pump_m": 0.165,
+      "pass": true
+    }
+  },
+  "blocker_spawned": true,
+  "pass": false
+}

@@ -52,7 +52,14 @@ class Perception(Node):
         self.declare_parameter("output_dir", str(home / "inspections"))
         self.declare_parameter("max_image_age_s", 2.0)
         self.declare_parameter("min_corroded_ratio", 0.01)
+        # TEST-ONLY fault injection (Stage 7 fault tests), off by default: "IP-03:1,IP-04:2" = fail the next n
+        # inspections at that point; "IP-05:200" = delay inspections at that point by that many sim seconds.
+        self.declare_parameter("inject_fail", "")
+        self.declare_parameter("inject_delay_s", "")
         g = lambda n: self.get_parameter(n).value  # noqa: E731
+        parse = lambda s: {k: float(v) for k, v in (kv.split(":") for kv in s.split(",") if kv)}  # noqa: E731
+        self.inj_fail = {k: int(v) for k, v in parse(g("inject_fail")).items()}
+        self.inj_delay = parse(g("inject_delay_s"))
         import openvino as ov
         core = ov.Core()
         self.model_xml = g("model_xml")
@@ -115,6 +122,14 @@ class Perception(Node):
                 "yaw_deg": round(math.degrees(yaw), 2)}
 
     def on_inspect(self, req, res):
+        if self.inj_delay.get(req.point_id):
+            t_end = self.get_clock().now().nanoseconds * 1e-9 + self.inj_delay[req.point_id]
+            while rclpy.ok() and self.get_clock().now().nanoseconds * 1e-9 < t_end:
+                time.sleep(0.05)
+        if self.inj_fail.get(req.point_id, 0) > 0:
+            self.inj_fail[req.point_id] -= 1
+            res.success, res.message = False, "injected failure (test)"
+            return res
         try:
             img, src = self.capture(req.point_id)
             cls, pmax, dt = self.infer(img)

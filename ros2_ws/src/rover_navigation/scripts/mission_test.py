@@ -23,7 +23,7 @@ from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 from rclpy.duration import Duration
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nav_common import REPO, AmclPose, DockAligner, GroundTruth, dist_to_box, footprint_points, pose_stamped, stations, wrap  # noqa: E402
+from nav_common import REPO, AmclPose, DockAligner, GroundTruth, prealign, dist_to_box, footprint_points, pose_stamped, stations, wait_nav2_ready, wrap  # noqa: E402
 
 # Ground-truth contact check, per robot charging contact (robot_params packaging.charging_contacts, CAD): the contact must
 # overlap its dock pad laterally and sit within DOCK_TRAVEL of its nominal docked position along the docking axis
@@ -56,8 +56,16 @@ def go(nav, gt, goal_w, home, timeout_s=600, monitor=None, amcl=None):
     path = 0.0
     last = gt.world()
     max_loc = 0.0
+    seen = gt.msg
     while not nav.isTaskComplete():
         rclpy.spin_once(nav, timeout_sec=0.1)
+        if nav.get_clock().now() - t0 > Duration(seconds=timeout_s):
+            nav.cancelTask()
+        # once per ground-truth message: re-checking the same pose on every wake-up took ~40 % of a core and slowed
+        # the sim on the throttled host (keepout test, 2026-11-02)
+        if gt.msg is seen:
+            continue
+        seen = gt.msg
         e = loc_err(gt, amcl)
         if e is not None:
             max_loc = max(max_loc, e)
@@ -67,8 +75,6 @@ def go(nav, gt, goal_w, home, timeout_s=600, monitor=None, amcl=None):
         last = w
         if monitor and w:
             min_clear = min(min_clear, monitor(w))
-        if nav.get_clock().now() - t0 > Duration(seconds=timeout_s):
-            nav.cancelTask()
     res = nav.getResult()
     w = gt.world()
     out = {"goal_world": [x, y, round(yaw, 4)], "result": str(res).split(".")[-1],
@@ -110,40 +116,6 @@ def contact_check(ax, lat, dyaw):
         ok = abs(d_ax) <= pads["travel"] and abs(d_lat) <= (c["width"] + pads["width"]) / 2
         res.append({"side": "left" if sy > 0 else "right", "axial_m": round(d_ax, 4), "lateral_m": round(d_lat, 4), "ok": ok})
     return res
-
-
-def prealign(nav, aligner, tries=3):
-    """Dock-relative staging: correct the staging pose from the dock detection until on the dock axis (D-080)."""
-    log = []
-    for _ in range(tries):
-        t0 = nav.get_clock().now()
-        while aligner.offset() is None and nav.get_clock().now() - t0 < Duration(seconds=3.0):
-            rclpy.spin_once(nav, timeout_sec=0.1)
-        o = aligner.offset()
-        log.append(None if o is None else [round(o[0], 3), round(math.degrees(o[1]), 1), round(o[2], 3)])
-        if o is None or aligner.aligned():
-            break
-        goal = aligner.staging_goal(nav)
-        if goal is None:
-            break
-        nav.goToPose(goal)
-        while not nav.isTaskComplete():
-            rclpy.spin_once(nav, timeout_sec=0.1)
-    # heading trim: a staging goal only gets within Nav2's yaw tolerance (5.7 deg), and the reversing approach does not
-    # remove it; spin in place by the measured heading error (small spin -> ~0.21 m/rad sideways pivot drift, D-061)
-    for _ in range(2):
-        o = aligner.offset()
-        if o is None or abs(o[1]) <= math.radians(2.0):
-            break
-        nav.spin(spin_dist=-o[1], time_allowance=20)
-        while not nav.isTaskComplete():
-            rclpy.spin_once(nav, timeout_sec=0.1)
-        t0 = nav.get_clock().now()
-        while nav.get_clock().now() - t0 < Duration(seconds=1.0):
-            rclpy.spin_once(nav, timeout_sec=0.1)
-        o2 = aligner.offset()
-        log.append(["trim"] + (None if o2 is None else [round(o2[0], 3), round(math.degrees(o2[1]), 1), round(o2[2], 3)]))
-    return log
 
 
 def dock(nav, gt, home, dock_id="home_dock", nav_to_dock=True, amcl=None, cmd=None, aligner=None):
@@ -209,7 +181,7 @@ def main():
     amcl = AmclPose(nav, home)
     aligner = DockAligner(nav, st["home_dock"].get("staging_offset", 0.7))
     nav.setInitialPose(pose_stamped(nav, 0.0, 0.0, 0.0))
-    nav.waitUntilNav2Active()
+    wait_nav2_ready(nav, amcl, gt)       # not waitUntilNav2Active(): see nav_common.wait_nav2_ready
     t_wall = time.time()
     out = {"label": a.label, "runs": []}
     so = st["home_dock"].get("staging_offset", 0.7)

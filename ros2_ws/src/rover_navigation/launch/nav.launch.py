@@ -48,6 +48,8 @@ def generate_launch_description():
         DeclareLaunchArgument("gui", default_value="false"),
         DeclareLaunchArgument("cameras", default_value="false"),
         DeclareLaunchArgument("payload", default_value="false"),
+        DeclareLaunchArgument("initial_soc", default_value="0.9", description="sim battery state of charge at start"),
+        DeclareLaunchArgument("drain_scale", default_value="1.0", description="sim battery drain multiplier (fault tests)"),
         sim,
         TimerAction(period=20.0, actions=[GroupAction([SetParameter("bond_timeout", bond_timeout), nav2,
             # keepout zones (D-084): mask server + filter info for the costmaps' KeepoutFilter
@@ -62,6 +64,8 @@ def generate_launch_description():
         # F5: LiDAR dock target -> /detected_dock_pose for opennav_docking (tested alone: dock_detector_test.py)
         Node(package="rover_navigation", executable="dock_detector.py", name="dock_detector", output="screen",
              parameters=[{"use_sim_time": True}]),
-        # SIM-ONLY: dock pad contact sensors -> /battery_state charging, standing in for the charger / battery monitor
-        Node(package="rover_gazebo", executable="sim_charger.py", name="sim_charger", output="screen"),
+        # SIM-ONLY: battery model (SoC from the Stage 1 power budget) + charging on dock contact closure -> /battery_state
+        Node(package="rover_gazebo", executable="sim_battery.py", name="sim_battery", output="screen",
+             parameters=[PathJoinSubstitution([FindPackageShare("rover_gazebo"), "config", "sim_battery.yaml"]),
+                         {"initial_soc": LaunchConfiguration("initial_soc"), "drain_scale": LaunchConfiguration("drain_scale")}]),
     ])

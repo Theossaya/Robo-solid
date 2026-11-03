@@ -1,0 +1,21 @@
+# Low-battery mission attempt 3 (2026-10-23): abort worked again ('low battery (SoC 0.227 < 0.25)' after IP-05; IP-03, IP-02 skipped). During RETURN_HOME the laptop was on battery (CPU ~65 % clock, Defender scanning): velocity commands reached the controller ~0.9 s late and were dropped, so the robot fumbled 0.15 m from staging. The host then slept at 11:26 local (Kernel-Power 42 'Application API' after an InputAccelerometer transition, i.e. lid/movement) and hibernated. No mission_report.json.
+wall 1792741831 [mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+wall 1792741831 [mission] NAVIGATE IP-01 {'attempt': 1}
+wall 1792742554 [mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+wall 1792742677 [mission] SCAN IP-01 {'attempt': 1}
+wall 1792742679 [mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+wall 1792742679 [mission] LOG IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18923}
+wall 1792742679 [mission] NEXT IP-01 {'outcome': 'inspected'}
+wall 1792742679 [mission] NAVIGATE IP-04 {'attempt': 1}
+wall 1792743511 [mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+wall 1792743660 [mission] SCAN IP-04 {'attempt': 1}
+wall 1792743661 [mission] ANALYSE IP-04 {'attempt': 1, 'ok': True}
+wall 1792743661 [mission] LOG IP-04 {'grade': 'moderate', 'corroded_area_ratio': 0.14557}
+wall 1792743661 [mission] NEXT IP-04 {'outcome': 'inspected'}
+wall 1792743661 [mission] NAVIGATE IP-05 {'attempt': 1}
+wall 1792745591 [mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+wall 1792745644 [mission] SCAN IP-05 {'attempt': 1}
+wall 1792745646 [mission] ANALYSE IP-05 {'attempt': 1, 'ok': True}
+wall 1792745646 [mission] LOG IP-05 {'grade': 'mild', 'corroded_area_ratio': 0.10558}
+wall 1792745646 [mission] NEXT IP-05 {'outcome': 'inspected'}
+wall 1792745646 [mission] RETURN_HOME  {'reason': 'low battery (SoC 0.227 < 0.25)'}

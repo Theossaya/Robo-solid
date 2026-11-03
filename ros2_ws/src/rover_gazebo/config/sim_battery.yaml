@@ -1,0 +1,12 @@
+# GENERATED from config/robot_params.yaml by tools/gen_params.py - DO NOT EDIT
+# Sim-only battery model (Stage 7); see tools/gen_params.py sim_battery().
+sim_battery:
+  ros__parameters:
+    use_sim_time: true
+    capacity_wh: 256.0
+    usable_fraction: 0.9
+    nominal_voltage: 25.6
+    hotel_w: 50.5
+    drive_w_per_mps: 25.7
+    turn_w_per_radps: 96.13
+    charge_w: 102.4

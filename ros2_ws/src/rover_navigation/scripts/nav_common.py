@@ -95,6 +95,19 @@ def dist_to_box(pts, cx, cy, sx, sy):
     return best
 
 
+def wait_nav2_ready(nav, amcl, gt, settle_s=3.0):
+    """Wait until goals can be sent: the NavigateToPose action server is up, AMCL publishes a pose (map->odom exists)
+    and ground truth arrives, then settle_s of sim time. Replaces BasicNavigator.waitUntilNav2Active() in the tests:
+    on this loaded host a lost /amcl/get_state response left it waiting forever (D-106 verification, 2026-11-01)."""
+    import rclpy
+    nav.nav_to_pose_client.wait_for_server()
+    while amcl.world() is None or gt.world() is None:
+        rclpy.spin_once(nav, timeout_sec=0.1)
+    t0 = nav.get_clock().now()
+    while (nav.get_clock().now() - t0).nanoseconds < settle_s * 1e9:
+        rclpy.spin_once(nav, timeout_sec=0.1)
+
+
 class DockAligner:
     """Dock-relative staging (F5). After a mission AMCL can be ~0.15 m off, so a staging pose taken from the map leaves
     the robot up to ~0.2 m off the dock axis, and the reversing approach then reaches the pads 20 deg askew (sim point
@@ -153,3 +166,47 @@ class DockAligner:
         mx = t.transform.translation.x + math.cos(ty) * sx - math.sin(ty) * sy
         my = t.transform.translation.y + math.sin(ty) * sx + math.cos(ty) * sy
         return pose_stamped(nav, mx, my, wrap(ty + out))
+
+
+def _dur(seconds):
+    from rclpy.duration import Duration
+    return Duration(seconds=seconds)
+
+
+def _spin(node, timeout_sec):
+    import rclpy
+    rclpy.spin_once(node, timeout_sec=timeout_sec)
+
+
+def prealign(nav, aligner, tries=3):
+    """Dock-relative staging: correct the staging pose from the dock detection until on the dock axis (D-080)."""
+    log = []
+    for _ in range(tries):
+        t0 = nav.get_clock().now()
+        while aligner.offset() is None and nav.get_clock().now() - t0 < _dur(3.0):
+            _spin(nav, timeout_sec=0.1)
+        o = aligner.offset()
+        log.append(None if o is None else [round(o[0], 3), round(math.degrees(o[1]), 1), round(o[2], 3)])
+        if o is None or aligner.aligned():
+            break
+        goal = aligner.staging_goal(nav)
+        if goal is None:
+            break
+        nav.goToPose(goal)
+        while not nav.isTaskComplete():
+            _spin(nav, timeout_sec=0.1)
+    # heading trim: a staging goal only gets within Nav2's yaw tolerance (5.7 deg), and the reversing approach does not
+    # remove it; spin in place by the measured heading error (small spin -> ~0.21 m/rad sideways pivot drift, D-061)
+    for _ in range(2):
+        o = aligner.offset()
+        if o is None or abs(o[1]) <= math.radians(2.0):
+            break
+        nav.spin(spin_dist=-o[1], time_allowance=20)
+        while not nav.isTaskComplete():
+            _spin(nav, timeout_sec=0.1)
+        t0 = nav.get_clock().now()
+        while nav.get_clock().now() - t0 < _dur(1.0):
+            _spin(nav, timeout_sec=0.1)
+        o2 = aligner.offset()
+        log.append(["trim"] + (None if o2 is None else [round(o2[0], 3), round(math.degrees(o2[1]), 1), round(o2[2], 3)]))
+    return log

@@ -1,0 +1,21 @@
+# Low-battery mission attempt 2 (2026-10-23): abort worked (RETURN_HOME, 'low battery (SoC 0.226 < 0.25)' before IP-03) but the Windows host entered sleep at 00:52 local (Kernel-Power 42, reason 'Application API') during the return; no mission_report.json.
+wall 1792712013 [mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+wall 1792712013 [mission] NAVIGATE IP-01 {'attempt': 1}
+wall 1792712163 [mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+wall 1792712189 [mission] SCAN IP-01 {'attempt': 1}
+wall 1792712189 [mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+wall 1792712189 [mission] LOG IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18467}
+wall 1792712189 [mission] NEXT IP-01 {'outcome': 'inspected'}
+wall 1792712190 [mission] NAVIGATE IP-04 {'attempt': 1}
+wall 1792712352 [mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+wall 1792712380 [mission] SCAN IP-04 {'attempt': 1}
+wall 1792712380 [mission] ANALYSE IP-04 {'attempt': 1, 'ok': True}
+wall 1792712380 [mission] LOG IP-04 {'grade': 'moderate', 'corroded_area_ratio': 0.14049}
+wall 1792712380 [mission] NEXT IP-04 {'outcome': 'inspected'}
+wall 1792712380 [mission] NAVIGATE IP-05 {'attempt': 1}
+wall 1792712732 [mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+wall 1792712742 [mission] SCAN IP-05 {'attempt': 1}
+wall 1792712742 [mission] ANALYSE IP-05 {'attempt': 1, 'ok': True}
+wall 1792712742 [mission] LOG IP-05 {'grade': 'mild', 'corroded_area_ratio': 0.12303}
+wall 1792712742 [mission] NEXT IP-05 {'outcome': 'inspected'}
+wall 1792712742 [mission] RETURN_HOME  {'reason': 'low battery (SoC 0.226 < 0.25)'}

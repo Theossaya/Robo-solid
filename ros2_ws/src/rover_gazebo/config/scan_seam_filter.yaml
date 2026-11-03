@@ -1,0 +1,7 @@
+# Simulated LiDAR render-seam beams (D-106): measured with tools/wsl/scan_seam_check.py on /scan_raw
+# (results/stage7/scan_seam_check.json). Re-measure if the LiDAR FOV or sample count changes.
+scan_seam_filter:
+  ros__parameters:
+    use_sim_time: true
+    seam_angles_deg: [-135.0, -45.0]
+    halfwidth_beams: 0

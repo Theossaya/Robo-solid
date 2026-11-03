@@ -1,0 +1,36 @@
+[mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+[mission] NAVIGATE IP-01 {'attempt': 1}
+[mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+[mission] SCAN IP-01 {'attempt': 1}
+[mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+[mission] LOG IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18228}
+[mission] NEXT IP-01 {'outcome': 'inspected'}
+[mission] NAVIGATE IP-04 {'attempt': 1}
+[mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+[mission] SCAN IP-04 {'attempt': 1}
+[mission] ANALYSE IP-04 {'attempt': 1, 'ok': True}
+[mission] LOG IP-04 {'grade': 'moderate', 'corroded_area_ratio': 0.13767}
+[mission] NEXT IP-04 {'outcome': 'inspected'}
+[mission] NAVIGATE IP-05 {'attempt': 1}
+[mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+[mission] SCAN IP-05 {'attempt': 1}
+[mission] ANALYSE IP-05 {'attempt': 1, 'ok': True}
+[mission] LOG IP-05 {'grade': 'mild', 'corroded_area_ratio': 0.11771}
+[mission] NEXT IP-05 {'outcome': 'inspected'}
+[mission] NAVIGATE IP-03 {'attempt': 1}
+[mission] ALIGN IP-03 {'attempt': 1, 'pan': -90.0, 'tilt': 10.0}
+[mission] SCAN IP-03 {'attempt': 1}
+[mission] ANALYSE IP-03 {'attempt': 1, 'ok': True}
+[mission] LOG IP-03 {'grade': 'none', 'corroded_area_ratio': 0.0}
+[mission] NEXT IP-03 {'outcome': 'inspected'}
+[mission] NAVIGATE IP-02 {'attempt': 1}
+[mission] ALIGN IP-02 {'attempt': 1, 'pan': -90.0, 'tilt': -30.0}
+[mission] SCAN IP-02 {'attempt': 1}
+[mission] ANALYSE IP-02 {'attempt': 1, 'ok': True}
+[mission] LOG IP-02 {'grade': 'moderate', 'corroded_area_ratio': 0.02479}
+[mission] NEXT IP-02 {'outcome': 'inspected'}
+[mission] RETURN_HOME  {}
+[mission] DOCK  {}
+[mission] DONE  {'home_reached': True, 'docked': True}
+[mission_executive.py-31] [INFO] [1792654812.455495796] [mission_executive]: MISSION COMPLETE {'inspected': 5} aborted=None dock={'ok': True, 'charging': True, 'prealign': [[0.116, -10.2, 1.256], [0.053, -3.8, 1.083], [-0.022, -7.4, 1.053], ['trim', 0.018, 9.0, 1.049], ['trim', -0.02, -2.4, 1.052]]}
+[mission_executive.py-31] MISSION COMPLETE {"inspected": 5} aborted=None

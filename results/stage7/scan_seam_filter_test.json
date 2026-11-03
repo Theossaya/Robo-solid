@@ -1,0 +1,20 @@
+{
+  "beams": 700,
+  "seam_angles_deg": [
+    -135.0,
+    -45.0
+  ],
+  "seam_indices": [
+    80,
+    260
+  ],
+  "scans": 20,
+  "checks": {
+    "one output per input": true,
+    "seam beams NaN": true,
+    "other beams unchanged": true,
+    "header and metadata unchanged": true,
+    "blanked beams are the seam angles": true
+  },
+  "pass": true
+}

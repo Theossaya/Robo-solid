@@ -1,0 +1,3 @@
+A {'goal_world': [8.0, 6.1, -3.1416], 'result': 'FAILED', 'sim_time_s': 0.2, 'path_m': 0.0, 'pos_err_m': 7.9404, 'yaw_err_deg': 180.0, 'amcl_err_end_m': 0.0, 'amcl_err_max_m': 0.0, 'pass': False}
+B {'goal_world': [6.0, 5.45, -3.1416], 'result': 'FAILED', 'sim_time_s': 0.1, 'path_m': 0.0, 'pos_err_m': 5.9112, 'yaw_err_deg': 180.0, 'amcl_err_end_m': 0.0, 'amcl_err_max_m': 0.0, 'min_footprint_clearance_m': 5.043, 'min_clearance_pump_m': 5.565, 'min_clearance_box_m': 5.043, 'pass': True}
+C {'goal_world': [2.2, 2.0, 0.0], 'result': 'FAILED', 'sim_time_s': 0.1, 'path_m': 0.0, 'pos_err_m': 1.0, 'yaw_err_deg': 0.0, 'amcl_err_end_m': 0.0, 'amcl_err_max_m': 0.0, 'pass': False}

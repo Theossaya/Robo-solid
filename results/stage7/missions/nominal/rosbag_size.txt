@@ -1,0 +1,1 @@
+72M	/home/blue/missions/nominal/rosbag

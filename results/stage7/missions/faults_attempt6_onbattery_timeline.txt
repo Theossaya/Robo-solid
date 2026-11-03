@@ -1,0 +1,34 @@
+# Fault mission attempt 6 (2026-10-25, with the D-098 trap fix): points as expected (IP-01 inspected; IP-04 perception_failed; IP-05 inspection_timeout; IP-03 inspected on retry; IP-02 inaccessible, attempt 1 failed by Nav2 itself). RETURN_HOME: attempt 1 timed out at the east end of the IP-01 corridor (map 9.78, 1.54) on the detour route; attempt 2 stopped by hand. The laptop ran on BATTERY from 03:06 (AC lost), slept at 06:46 and 11:00 and was at 23 % when stopped: return-home timing not usable.
+wall 1792889146 [mission] IDLE  {'detail': 'mission start', 'points': ['IP-01', 'IP-04', 'IP-05', 'IP-03', 'IP-02']}
+wall 1792889146 [mission] NAVIGATE IP-01 {'attempt': 1}
+wall 1792889281 [mission] ALIGN IP-01 {'attempt': 1, 'pan': -90.0, 'tilt': -44.0}
+wall 1792889304 [mission] SCAN IP-01 {'attempt': 1}
+wall 1792889305 [mission] ANALYSE IP-01 {'attempt': 1, 'ok': True}
+wall 1792889305 [mission] LOG IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18297}
+wall 1792889305 [mission] NEXT IP-01 {'outcome': 'inspected'}
+wall 1792889305 [mission] NAVIGATE IP-04 {'attempt': 1}
+wall 1792889443 [mission] ALIGN IP-04 {'attempt': 1, 'pan': 0.0, 'tilt': -39.0}
+wall 1792889465 [mission] SCAN IP-04 {'attempt': 1}
+wall 1792889465 [mission] ANALYSE IP-04 {'attempt': 1, 'ok': False}
+wall 1792889465 [mission] ALIGN IP-04 {'attempt': 2, 'pan': 0.0, 'tilt': -39.0}
+wall 1792889470 [mission] SCAN IP-04 {'attempt': 2}
+wall 1792889470 [mission] ANALYSE IP-04 {'attempt': 2, 'ok': False}
+wall 1792889470 [mission] NEXT IP-04 {'outcome': 'perception_failed'}
+wall 1792889470 [mission] NAVIGATE IP-05 {'attempt': 1}
+wall 1792889911 [mission] ALIGN IP-05 {'attempt': 1, 'pan': 0.0, 'tilt': -25.0}
+wall 1792889927 [mission] SCAN IP-05 {'attempt': 1}
+wall 1792891745 [mission] ANALYSE IP-05 {'attempt': 1, 'ok': False}
+wall 1792891745 [mission] NEXT IP-05 {'outcome': 'inspection_timeout'}
+wall 1792891745 [mission] NAVIGATE IP-03 {'attempt': 1}
+wall 1792893047 [mission] ALIGN IP-03 {'attempt': 1, 'pan': -90.0, 'tilt': 10.0}
+wall 1792893104 [mission] SCAN IP-03 {'attempt': 1}
+wall 1792893104 [mission] ANALYSE IP-03 {'attempt': 1, 'ok': False}
+wall 1792893104 [mission] ALIGN IP-03 {'attempt': 2, 'pan': -90.0, 'tilt': 10.0}
+wall 1792893113 [mission] SCAN IP-03 {'attempt': 2}
+wall 1792893113 [mission] ANALYSE IP-03 {'attempt': 2, 'ok': True}
+wall 1792893113 [mission] LOG IP-03 {'grade': 'none', 'corroded_area_ratio': 0.0}
+wall 1792893113 [mission] NEXT IP-03 {'outcome': 'inspected'}
+wall 1792893113 [mission] NAVIGATE IP-02 {'attempt': 1}
+wall 1792893394 [mission] NAVIGATE IP-02 {'attempt': 2}
+wall 1792893968 [mission] NEXT IP-02 {'outcome': 'inaccessible'}
+wall 1792893968 [mission] RETURN_HOME  {}
