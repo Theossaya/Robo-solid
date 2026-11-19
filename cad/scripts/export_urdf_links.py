@@ -123,6 +123,13 @@ def main():
             if rc != 0 or not stl.exists():
                 raise RuntimeError(f"STL export failed for {path} (code {rc})")
             stl_cache[path] = read_stl(stl)
+            # close the part's window again (the assembly keeps the part loaded). With every window left open,
+            # ActivateDoc3 hung after ~32 parts once the rover reached 36 part files (Stage 8 rev1, 2026-11-09)
+            sw.ActivateDoc3(get0(asm, "GetTitle"), False, 0, err)
+            sw.CloseDoc(get0(mdoc, "GetTitle"))
+            mdoc = get0(comp, "GetModelDoc2")
+            if mdoc is None:
+                raise RuntimeError(f"part {path} unloaded after closing its window")
         tris = stl_cache[path]
         t = np.array(list(comp.Transform2.ArrayData))
         Rm, tr = t[:9].reshape(3, 3), t[9:12]

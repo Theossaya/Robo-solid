@@ -1,5 +1,5 @@
 # Requirements Specification — Autonomous Inspection Rover
-*Generated from `config/robot_params.yaml` v1.2.0 (stage1-approved) by `python -m calculations.run_all`. Edit the YAML, not this file.*
+*Generated from `config/robot_params.yaml` v1.3.0 (stage1-approved) by `python -m calculations.run_all`. Edit the YAML, not this file.*
 
 ## 1. Mission
 Patrol an indoor or semi-structured oil & gas facility. Carry visual and thermal inspection sensors, stop at predefined inspection points, capture images of pipes and equipment, detect visible corrosion, record location and severity, and return results to an operator.
@@ -27,6 +27,8 @@ Patrol an indoor or semi-structured oil & gas facility. Carry visual and thermal
 | camera_axis_height | 1.0 | m | Assumption | Typical pipe-rack lower tier; tilt covers higher tiers |
 | point_turn_on_flat | True | - | Assumption | Point turns required on level floor; on slopes only arc turns (R >= 1 m) |
 | cross_axle_limit | 0.01 | m | Assumption | OPERATING LIMIT (X-001): rigid chassis lifts a wheel above 11.2 mm warp; cross diagonal obstacles > 10 mm at <= 0.2 m/s and square-on |
+| step_crossing_max_speed | 0.4 | m/s | **Required** | OPERATING REQUIREMENT (user, 2026-11-08; D-112): steps up to step_height are crossed at <= 0.4 m/s. The Stage 8 vertical factor (4.19) assumes it; above 0.77 m/s a wheel leaves the edge and n_z reaches 9.8. Also a drive condition (user, 2026-11-14; D-117): at the 0.5 m/s smoother cap the shaft (1.38) and 6202 (s0 1.47) fall below 1.5 |
+| tyre_radial_stiffness_max | 49.0 | kN/m | **Required** | PROCUREMENT REQUIREMENT (user, 2026-11-14; D-117): radial stiffness of the selected tyre at the design wheel load, from its datasheet or a test. The Stage 8 drive checks (shaft, 6202 in LC2) pass only up to 49.6 kN/m; the design assumption is drivetrain.tyre_radial_stiffness (40 kN/m) |
 
 ## 3. Operating environment
 

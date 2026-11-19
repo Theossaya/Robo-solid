@@ -1,0 +1,544 @@
+{
+  "config": {
+    "nav_attempts": 2,
+    "perception_attempts": 2,
+    "battery_abort_soc": 0.25,
+    "inspection_timeout_s": 120.0
+  },
+  "points": [
+    {
+      "point_id": "IP-01",
+      "asset_id": "PIPE-RACK-R1",
+      "status": "inspected",
+      "nav_attempts": 1,
+      "perception_attempts": 1,
+      "record": {
+        "point_id": "IP-01",
+        "asset_id": "PIPE-RACK-R1",
+        "time_utc": "20261113T131850531040Z",
+        "sim_time_s": 23.3,
+        "robot_pose": {
+          "frame": "map",
+          "x": 5.709,
+          "y": 1.574,
+          "yaw_deg": 2.02
+        },
+        "camera_aim_deg": {
+          "pan": -90.0,
+          "tilt": -44.0
+        },
+        "image_source": {
+          "kind": "simulated camera",
+          "frame_id": "camera_optical_frame",
+          "image_age_s": 0.144
+        },
+        "result": {
+          "corroded_area_ratio": 0.18188,
+          "class_area_ratio": {
+            "mild": 0.0,
+            "moderate": 0.18188,
+            "severe": 0.0
+          },
+          "severity_index": 2.0,
+          "severity_grade": "moderate",
+          "confidence": 0.6974
+        },
+        "model": {
+          "file": "corrosion_seg.xml",
+          "input_px": 384,
+          "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+          "inference_ms": 594.2
+        },
+        "files": {
+          "image": "20261113T131850531040Z_IP-01_image.jpg",
+          "overlay": "20261113T131850531040Z_IP-01_overlay.jpg"
+        },
+        "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+      },
+      "faults": [],
+      "t_start": 1.5,
+      "t_end": 23.3
+    },
+    {
+      "point_id": "IP-04",
+      "asset_id": "PIPE-RACK-R2",
+      "status": "inspected",
+      "nav_attempts": 1,
+      "perception_attempts": 1,
+      "record": {
+        "point_id": "IP-04",
+        "asset_id": "PIPE-RACK-R2",
+        "time_utc": "20261113T133839683573Z",
+        "sim_time_s": 46.4,
+        "robot_pose": {
+          "frame": "map",
+          "x": 10.968,
+          "y": 2.875,
+          "yaw_deg": -3.65
+        },
+        "camera_aim_deg": {
+          "pan": -0.0,
+          "tilt": -39.0
+        },
+        "image_source": {
+          "kind": "simulated camera",
+          "frame_id": "camera_optical_frame",
+          "image_age_s": 0.142
+        },
+        "result": {
+          "corroded_area_ratio": 0.14014,
+          "class_area_ratio": {
+            "mild": 0.0,
+            "moderate": 0.14014,
+            "severe": 0.0
+          },
+          "severity_index": 2.0,
+          "severity_grade": "moderate",
+          "confidence": 0.7507
+        },
+        "model": {
+          "file": "corrosion_seg.xml",
+          "input_px": 384,
+          "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+          "inference_ms": 266.2
+        },
+        "files": {
+          "image": "20261113T133839683573Z_IP-04_image.jpg",
+          "overlay": "20261113T133839683573Z_IP-04_overlay.jpg"
+        },
+        "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+      },
+      "faults": [],
+      "t_start": 23.3,
+      "t_end": 46.400000000000006
+    },
+    {
+      "point_id": "IP-05",
+      "asset_id": "VALVE-XV305",
+      "status": "inspected",
+      "nav_attempts": 1,
+      "perception_attempts": 1,
+      "record": {
+        "point_id": "IP-05",
+        "asset_id": "VALVE-XV305",
+        "time_utc": "20261113T140152434429Z",
+        "sim_time_s": 87.7,
+        "robot_pose": {
+          "frame": "map",
+          "x": 13.823,
+          "y": -0.565,
+          "yaw_deg": -91.93
+        },
+        "camera_aim_deg": {
+          "pan": -0.0,
+          "tilt": -25.0
+        },
+        "image_source": {
+          "kind": "simulated camera",
+          "frame_id": "camera_optical_frame",
+          "image_age_s": 0.122
+        },
+        "result": {
+          "corroded_area_ratio": 0.12181,
+          "class_area_ratio": {
+            "mild": 0.12059,
+            "moderate": 0.00122,
+            "severe": 0.0
+          },
+          "severity_index": 1.01,
+          "severity_grade": "mild",
+          "confidence": 0.5539
+        },
+        "model": {
+          "file": "corrosion_seg.xml",
+          "input_px": 384,
+          "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+          "inference_ms": 3336.7
+        },
+        "files": {
+          "image": "20261113T140152434429Z_IP-05_image.jpg",
+          "overlay": "20261113T140152434429Z_IP-05_overlay.jpg"
+        },
+        "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+      },
+      "faults": [],
+      "t_start": 46.400000000000006,
+      "t_end": 87.7
+    },
+    {
+      "point_id": "IP-03",
+      "asset_id": "VESSEL-V201",
+      "status": "inspected",
+      "nav_attempts": 1,
+      "perception_attempts": 1,
+      "record": {
+        "point_id": "IP-03",
+        "asset_id": "VESSEL-V201",
+        "time_utc": "20261113T143359155697Z",
+        "sim_time_s": 158.9,
+        "robot_pose": {
+          "frame": "map",
+          "x": 6.896,
+          "y": 4.122,
+          "yaw_deg": 178.18
+        },
+        "camera_aim_deg": {
+          "pan": -90.0,
+          "tilt": 10.0
+        },
+        "image_source": {
+          "kind": "simulated camera",
+          "frame_id": "camera_optical_frame",
+          "image_age_s": 0.334
+        },
+        "result": {
+          "corroded_area_ratio": 0.0,
+          "class_area_ratio": {
+            "mild": 0.0,
+            "moderate": 0.0,
+            "severe": 0.0
+          },
+          "severity_index": 0.0,
+          "severity_grade": "none",
+          "confidence": 0.8506
+        },
+        "model": {
+          "file": "corrosion_seg.xml",
+          "input_px": 384,
+          "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+          "inference_ms": 663.0
+        },
+        "files": {
+          "image": "20261113T143359155697Z_IP-03_image.jpg",
+          "overlay": "20261113T143359155697Z_IP-03_overlay.jpg"
+        },
+        "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+      },
+      "faults": [],
+      "t_start": 87.7,
+      "t_end": 158.9
+    },
+    {
+      "point_id": "IP-02",
+      "asset_id": "PUMP-P101",
+      "status": "inspected",
+      "nav_attempts": 1,
+      "perception_attempts": 1,
+      "record": {
+        "point_id": "IP-02",
+        "asset_id": "PUMP-P101",
+        "time_utc": "20261113T143715122051Z",
+        "sim_time_s": 168.4,
+        "robot_pose": {
+          "frame": "map",
+          "x": 4.89,
+          "y": 3.482,
+          "yaw_deg": -179.57
+        },
+        "camera_aim_deg": {
+          "pan": -90.0,
+          "tilt": -30.0
+        },
+        "image_source": {
+          "kind": "simulated camera",
+          "frame_id": "camera_optical_frame",
+          "image_age_s": 0.188
+        },
+        "result": {
+          "corroded_area_ratio": 0.02354,
+          "class_area_ratio": {
+            "mild": 0.00338,
+            "moderate": 0.02016,
+            "severe": 0.0
+          },
+          "severity_index": 1.857,
+          "severity_grade": "moderate",
+          "confidence": 0.5614
+        },
+        "model": {
+          "file": "corrosion_seg.xml",
+          "input_px": 384,
+          "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+          "inference_ms": 162.7
+        },
+        "files": {
+          "image": "20261113T143715122051Z_IP-02_image.jpg",
+          "overlay": "20261113T143715122051Z_IP-02_overlay.jpg"
+        },
+        "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+      },
+      "faults": [],
+      "t_start": 158.9,
+      "t_end": 168.4
+    }
+  ],
+  "status_counts": {
+    "inspected": 5
+  },
+  "aborted": null,
+  "home_reached": true,
+  "dock": {
+    "ok": true,
+    "charging": true,
+    "prealign": [
+      [
+        0.156,
+        -10.5,
+        1.25
+      ],
+      [
+        -0.043,
+        -7.8,
+        1.099
+      ],
+      [
+        0.02,
+        -1.3,
+        1.102
+      ]
+    ]
+  },
+  "events": [
+    {
+      "t": 1.5,
+      "state": "IDLE",
+      "point": null,
+      "detail": "mission start",
+      "points": [
+        "IP-01",
+        "IP-04",
+        "IP-05",
+        "IP-03",
+        "IP-02"
+      ]
+    },
+    {
+      "t": 1.5,
+      "state": "NAVIGATE",
+      "point": "IP-01",
+      "attempt": 1
+    },
+    {
+      "t": 19.9,
+      "state": "ALIGN",
+      "point": "IP-01",
+      "attempt": 1,
+      "pan": -90.0,
+      "tilt": -44.0
+    },
+    {
+      "t": 23.23,
+      "state": "SCAN",
+      "point": "IP-01",
+      "attempt": 1
+    },
+    {
+      "t": 23.3,
+      "state": "ANALYSE",
+      "point": "IP-01",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "t": 23.3,
+      "state": "LOG",
+      "point": "IP-01",
+      "grade": "moderate",
+      "corroded_area_ratio": 0.18188
+    },
+    {
+      "t": 23.3,
+      "state": "NEXT",
+      "point": "IP-01",
+      "outcome": "inspected"
+    },
+    {
+      "t": 23.3,
+      "state": "NAVIGATE",
+      "point": "IP-04",
+      "attempt": 1
+    },
+    {
+      "t": 43.0,
+      "state": "ALIGN",
+      "point": "IP-04",
+      "attempt": 1,
+      "pan": 0.0,
+      "tilt": -39.0
+    },
+    {
+      "t": 46.32,
+      "state": "SCAN",
+      "point": "IP-04",
+      "attempt": 1
+    },
+    {
+      "t": 46.4,
+      "state": "ANALYSE",
+      "point": "IP-04",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "t": 46.4,
+      "state": "LOG",
+      "point": "IP-04",
+      "grade": "moderate",
+      "corroded_area_ratio": 0.14014
+    },
+    {
+      "t": 46.4,
+      "state": "NEXT",
+      "point": "IP-04",
+      "outcome": "inspected"
+    },
+    {
+      "t": 46.4,
+      "state": "NAVIGATE",
+      "point": "IP-05",
+      "attempt": 1
+    },
+    {
+      "t": 86.43,
+      "state": "ALIGN",
+      "point": "IP-05",
+      "attempt": 1,
+      "pan": 0.0,
+      "tilt": -25.0
+    },
+    {
+      "t": 87.61,
+      "state": "SCAN",
+      "point": "IP-05",
+      "attempt": 1
+    },
+    {
+      "t": 87.7,
+      "state": "ANALYSE",
+      "point": "IP-05",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "t": 87.7,
+      "state": "LOG",
+      "point": "IP-05",
+      "grade": "mild",
+      "corroded_area_ratio": 0.12181
+    },
+    {
+      "t": 87.7,
+      "state": "NEXT",
+      "point": "IP-05",
+      "outcome": "inspected"
+    },
+    {
+      "t": 87.7,
+      "state": "NAVIGATE",
+      "point": "IP-03",
+      "attempt": 1
+    },
+    {
+      "t": 155.46,
+      "state": "ALIGN",
+      "point": "IP-03",
+      "attempt": 1,
+      "pan": -90.0,
+      "tilt": 10.0
+    },
+    {
+      "t": 158.81,
+      "state": "SCAN",
+      "point": "IP-03",
+      "attempt": 1
+    },
+    {
+      "t": 158.9,
+      "state": "ANALYSE",
+      "point": "IP-03",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "t": 158.9,
+      "state": "LOG",
+      "point": "IP-03",
+      "grade": "none",
+      "corroded_area_ratio": 0.0
+    },
+    {
+      "t": 158.9,
+      "state": "NEXT",
+      "point": "IP-03",
+      "outcome": "inspected"
+    },
+    {
+      "t": 158.9,
+      "state": "NAVIGATE",
+      "point": "IP-02",
+      "attempt": 1
+    },
+    {
+      "t": 166.45,
+      "state": "ALIGN",
+      "point": "IP-02",
+      "attempt": 1,
+      "pan": -90.0,
+      "tilt": -30.0
+    },
+    {
+      "t": 168.37,
+      "state": "SCAN",
+      "point": "IP-02",
+      "attempt": 1
+    },
+    {
+      "t": 168.4,
+      "state": "ANALYSE",
+      "point": "IP-02",
+      "attempt": 1,
+      "ok": true
+    },
+    {
+      "t": 168.4,
+      "state": "LOG",
+      "point": "IP-02",
+      "grade": "moderate",
+      "corroded_area_ratio": 0.02354
+    },
+    {
+      "t": 168.4,
+      "state": "NEXT",
+      "point": "IP-02",
+      "outcome": "inspected"
+    },
+    {
+      "t": 168.4,
+      "state": "RETURN_HOME",
+      "point": null
+    },
+    {
+      "t": 209.18,
+      "state": "DOCK",
+      "point": null
+    },
+    {
+      "t": 264.81,
+      "state": "DONE",
+      "point": null,
+      "home_reached": true,
+      "docked": true
+    }
+  ],
+  "preflight": {
+    "joint_states_pan_tilt": true,
+    "battery_state": true,
+    "aim_service": true,
+    "inspect_service": true
+  },
+  "battery_monitored": true,
+  "battery_soc_start": 0.8999146819114685,
+  "battery_soc_end": 0.8760537505149841,
+  "sim_duration_s": 263.5,
+  "stations_file": "/home/blue/rover_ws/install/rover_navigation/share/rover_navigation/config/stations.yaml"
+}

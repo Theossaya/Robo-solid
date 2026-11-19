@@ -3,3 +3,4 @@
 "bearing_housing_flange_thickness" = 6.000mm
 "bearing_housing_boss_length" = 20.000mm
 "bearing_housing_boss_diameter" = 45.000mm
+"bearing_housing_boss_fillet_radius" = 1.000mm

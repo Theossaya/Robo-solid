@@ -43,7 +43,7 @@ def hub(sw):
     pl, d = p.z_slab(-L("hub_length") / 2, L("hub_length") / 2, "hub")
     p.disc(pl, 0, 0, L("hub_diameter") / 2, d, r_in=L("shaft_diameter") / 2,
            d_out_expr='"hub_diameter"', d_in_expr='"shaft_diameter"', depth_expr='"hub_length"')
-    p.material("6061 Alloy")
+    p.material("6061-T6 (SS)")
     return p
 
 
@@ -75,14 +75,24 @@ def housing(sw):
     p.disc(pl, 0, 0, L("bearing_housing_boss_diameter") / 2, d, r_in=L("bearing_od") / 2,
            d_out_expr='"bearing_housing_boss_diameter"', d_in_expr='"bearing_od"',
            depth_expr='"bearing_housing_boss_length"')
-    p.material("6061 Alloy")
+    # F3 (D-113): machined fillet in the boss-to-flange corner (wall side), revolved about the axle (module Z axis).
+    # Top Plane sketch (u, v) = (X, -Z). The tub bore chamfer (bearing_bore_chamfer) clears it.
+    rf, rb = L("bearing_housing_boss_fillet_radius"), L("bearing_housing_boss_diameter") / 2
+    p.sketch_on("Top Plane")
+    p.sk.CreateLine(rb, -Z_WALL, 0, rb + rf, -Z_WALL, 0)
+    p.sk.CreateArc(rb + rf, -(Z_WALL + rf), 0, rb + rf, -Z_WALL, 0, rb, -(Z_WALL + rf), 0, 1)
+    p.sk.CreateLine(rb, -(Z_WALL + rf), 0, rb, -Z_WALL, 0)
+    p.centerline((0.0, -(Z_WALL - 0.01)), (0.0, -(Z_BOSS_END + 0.01)))
+    p.close_sketch()
+    p.revolve()
+    p.material("6061-T6 (SS)")
     return p
 
 
 def bearing(sw):
     p = Part(sw, "bearing_6202")
     bw = L("bearing_width")
-    z0 = Z_WALL + 0.004                                           # seated just inside the wall
+    z0 = Z_WALL + L("bearing_seat_offset")                        # D-116: outboard face (was 4 mm inside the wall)
     pl, d = p.z_slab(z0, z0 + bw, "brg")
     p.disc(pl, 0, 0, L("bearing_od") / 2, d, r_in=L("bearing_id") / 2,
            d_out_expr='"bearing_od"', d_in_expr='"bearing_id"', depth_expr='"bearing_width"')
@@ -118,7 +128,7 @@ def tail_bracket(sw):
     p.circle(0, 0, L("gearmotor_diameter") / 2)
     p.close_sketch()
     p.cut(two_sided=True)
-    p.material("6061 Alloy")
+    p.material("6061-T6 (SS)")
     return p
 
 

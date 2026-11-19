@@ -1,18 +1,18 @@
 {
   "meta": {
     "params_version": "1.3.0",
-    "git_commit": "b6b16c25b15014ad8ba94a1bd16232c0260cd46c",
-    "git_dirty": false,
-    "audit_script_sha256_12": "b1ae6b6f700d",
+    "git_commit": "b0c8e58897aef0715846ba6653ba3db55f4e20a6",
+    "git_dirty": true,
+    "audit_script_sha256_12": "6b6abf7c2669",
     "audit_script_last_commit": "b6b16c2",
     "solidworks_version": "34.0.0",
-    "timestamp": "2026-10-17T18:43:01+01:00"
+    "timestamp": "2026-11-13T23:29:43+01:00"
   },
-  "mass_kg_cad_empty": 28.831,
+  "mass_kg_cad_empty": 29.566,
   "cg_robot_m": {
-    "x": -0.0182,
+    "x": -0.0219,
     "y": 0.0001,
-    "z": 0.2389
+    "z": 0.2395
   },
   "checks": [
     {
@@ -49,7 +49,7 @@
       "margin": 5.0,
       "unit": "mm",
       "result": "PASS",
-      "note": "battery_hatch_cover-1"
+      "note": "chassis_tub-1"
     },
     {
       "check": "gearmotor to chassis-floor gap",
@@ -98,9 +98,9 @@
     },
     {
       "check": "mass (CAD empty + 11 kg spare payload)",
-      "measured": 39.83,
+      "measured": 40.57,
       "requirement": "<= 45.70 (budget)",
-      "margin": 5.87,
+      "margin": 5.13,
       "unit": "kg",
       "result": "PASS",
       "note": ""
@@ -116,16 +116,16 @@
     },
     {
       "check": "CG longitudinal offset |x| (empty)",
-      "measured": 18.2,
+      "measured": 21.9,
       "requirement": "<= 30",
-      "margin": 11.8,
+      "margin": 8.1,
       "unit": "mm",
       "result": "PASS",
       "note": ""
     },
     {
       "check": "CG height (empty)",
-      "measured": 238.9,
+      "measured": 239.5,
       "requirement": "info (Stage 1 est. 236 with payload)",
       "margin": "-",
       "unit": "mm",
@@ -139,7 +139,7 @@
       "margin": 7.0,
       "unit": "deg",
       "result": "PASS",
-      "note": "scan-plane intruders: lidar_guard-1 @ 180deg (7.6deg); mast_tube-1 @ 180deg (8.0deg)"
+      "note": "scan-plane intruders: mast_tube-1 @ 180deg (8.0deg); lidar_guard-1 @ 180deg (7.6deg)"
     },
     {
       "check": "battery slide-out: hatch side margin",
@@ -236,6 +236,105 @@
       "measured": 18.0,
       "requirement": ">= 10.0",
       "margin": 8.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "F4 doubler to A1 doubler frame (x gap)",
+      "measured": 5.0,
+      "requirement": ">= 3.0",
+      "margin": 2.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "F4 doubler to tub side wall",
+      "measured": 22.5,
+      "requirement": ">= 5.0",
+      "margin": 17.5,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "F4 doubler to tub rear wall",
+      "measured": 22.5,
+      "requirement": ">= 5.0",
+      "margin": 17.5,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "F4 doubler to lid edge bolt holes",
+      "measured": 10.2,
+      "requirement": ">= 3.0",
+      "margin": 7.2,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "F4 doubler hole to harness gland (radial)",
+      "measured": 3.0,
+      "requirement": ">= 2.0",
+      "margin": 1.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "F4 doubler to electronics box (vertical)",
+      "measured": 26.0,
+      "requirement": ">= 10.0",
+      "margin": 16.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "F3 hatch corner radius: battery clearance at the corners",
+      "measured": 10.0,
+      "requirement": ">= 5.0",
+      "margin": 5.0,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "F3 bore chamfer clears the housing boss fillet",
+      "measured": 0.2,
+      "requirement": ">= 0.0",
+      "margin": 0.2,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "D-116 housing bore outboard of the 6202 (retaining-ring land)",
+      "measured": 2.5,
+      "requirement": ">= 2.0",
+      "margin": 0.5,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "D-116 6202 inside the housing: inboard face to boss end",
+      "measured": 12.5,
+      "requirement": ">= 0.0",
+      "margin": 12.5,
+      "unit": "mm",
+      "result": "PASS",
+      "note": ""
+    },
+    {
+      "check": "D-116 A1 opening corner radius within the panel overlap",
+      "measured": 10.0,
+      "requirement": "<= 12.0",
+      "margin": 2.0,
       "unit": "mm",
       "result": "PASS",
       "note": ""

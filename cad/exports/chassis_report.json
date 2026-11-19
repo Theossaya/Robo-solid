@@ -1,6 +1,6 @@
 {
   "chassis_lid": {
-    "mass_kg": 2.065,
+    "mass_kg": 1.679,
     "driven_dims": 3
   },
   "electronics_tray": {
@@ -36,7 +36,11 @@
     "driven_dims": 0
   },
   "lid_doubler": {
-    "mass_kg": 0.123,
+    "mass_kg": 0.124,
     "driven_dims": 0
+  },
+  "mast_doubler": {
+    "mass_kg": 0.732,
+    "driven_dims": 4
   }
 }

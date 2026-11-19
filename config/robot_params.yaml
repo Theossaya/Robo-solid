@@ -29,6 +29,8 @@ requirements:
   camera_axis_height:      {value: 1.00, unit: m,     kind: A, note: "Typical pipe-rack lower tier; tilt covers higher tiers"}
   point_turn_on_flat:      {value: true, unit: "-",   kind: A, note: "Point turns required on level floor; on slopes only arc turns (R >= 1 m)"}
   cross_axle_limit:        {value: 0.010, unit: m,    kind: A, note: "OPERATING LIMIT (X-001): rigid chassis lifts a wheel above 11.2 mm warp; cross diagonal obstacles > 10 mm at <= 0.2 m/s and square-on"}
+  step_crossing_max_speed: {value: 0.4,  unit: m/s,   kind: R, note: "OPERATING REQUIREMENT (user, 2026-11-08; D-112): steps up to step_height are crossed at <= 0.4 m/s. The Stage 8 vertical factor (4.19) assumes it; above 0.77 m/s a wheel leaves the edge and n_z reaches 9.8. Also a drive condition (user, 2026-11-14; D-117): at the 0.5 m/s smoother cap the shaft (1.38) and 6202 (s0 1.47) fall below 1.5"}
+  tyre_radial_stiffness_max: {value: 49.0, unit: kN/m, kind: R, note: "PROCUREMENT REQUIREMENT (user, 2026-11-14; D-117): radial stiffness of the selected tyre at the design wheel load, from its datasheet or a test. The Stage 8 drive checks (shaft, 6202 in LC2) pass only up to 49.6 kN/m; the design assumption is drivetrain.tyre_radial_stiffness (40 kN/m)"}
 
 # --- Operating environment (assumptions) --------------------------------------
 environment:
@@ -142,6 +144,39 @@ cg_estimate:
 stability:
   max_braking_deceleration: 1.0   # m/s^2, emergency stop (A)
 
+# --- Stage 8: structural load cases and allowables (D-108). kind A unless noted ---------------
+# Design mass = CAD mass (cad/exports/mass_properties.json) + mass_budget.payload_allocation.spare_capacity on the deck.
+# Vertical factor (calculations/structures.py): a wheel pair rolls down requirements.step_height at
+# requirements.inspection_speed and lands on the tyres (drivetrain.tyre_radial_stiffness) with the effective mass of
+# the robot pitching about the other axle. Horizontal factors act at the same time as the vertical one (conservative).
+fea:
+  horizontal_accel_g: 0.70        # = environment.longitudinal_friction_coeff: the most the tyres can decelerate the robot
+  lateral_accel_g: 0.50           # = environment.lateral_friction_coeff: sideways skid
+  motor_torque_case: peak         # gearmotor reaction = motor.peak_torque x gear_ratio (wheel stalled), no gearbox loss
+  shaft_gearbox_support_offset: 0.010   # m past the boss end where the gearbox output carries the drive shaft (centre of the 20 mm engagement)
+  head_mass_height: 0.148         # m: pan/tilt head group (pan stage, yoke, sensor head, cable, status light, antenna) as one
+                                  # solid 6061 cylinder on the tube top, CG 74 mm above the pan axis (pan stage +17-39 mm,
+                                  # yoke ~+90 mm, sensor head +135 mm); diameter from its mass
+  mast_readout_above_weld: 0.100  # m: the FEA mast tube is split here (a bonded section) to read its stress where beam
+                                  # theory applies, clear of the weld-root corner and the head attachment
+  min_factor_of_safety: 1.5       # on the allowable below, under the design load case
+  allowables_mpa:                 # yield; welded = as-welded heat-affected zone (Aluminum Design Manual 2020, Table A.3.5;
+                                  # confirm against the design code chosen for manufacture)
+    "5052-H32": {yield: 195, welded: 65}      # tub (welded seams), lid
+    "6061-T6": {yield: 275, welded: 103}      # mast tube welded to its flange; machined housing (not welded)
+  mesh_convergence_tol: 0.05      # change of the monitored result between the two finest meshes
+  weld_filler: {name: "4043", shear_strength_mpa: 79}   # A: minimum fillet-weld shear strength of the filler (ADM 2020
+                                  # Table J.2.1, 11.5 ksi); confirm in the weld procedure specification
+  shaft_steel_min_yield_mpa: 234  # R (user decision 2026-11-13, D-116): procurement spec for the drive shaft steel (the CAD keeps
+                                  # SolidWorks "Plain Carbon Steel", 220.6 MPa, as a conservative placeholder)
+  gearmotor_requirement:          # F2 (D-112): selection requirement for the gearbox output (the shaft is overhung on one bearing)
+    design_margin: 1.5            # on the peak quasi-static radial load (= min_factor_of_safety)
+    service_life_h: 2500          # A: 5 years x 250 days x one 2 h mission
+  camera_stability:               # F4 (D-114): image-capture criterion; the robot is stationary when it inspects
+    pixel_budget_px: 1.0          # A: residual head vibration at capture <= 1 px of the RGB camera (sensors.camera)
+    damping_ratio: [0.02, 0.05]   # A: first mast mode, bolted aluminium structure (not measured: a ring-down test closes it)
+    stop_deceleration_mps2: 1.0   # = stability.max_braking_deceleration: a normal stop before the inspection
+
 # --- Mechanical packaging (Stage 3 CAD). kind A unless noted. ------------------
 packaging:
   chassis_wall_thickness: 0.0025      # 5052-H32 aluminium, welded tub
@@ -150,6 +185,7 @@ packaging:
   battery_envelope: [0.150, 0.230, 0.085]   # x, y, z: 8S LiFePO4 10 Ah pack + BMS + case
   battery_hatch_clearance: 0.010      # battery slides out sideways (left) through a hatch between the wheels
   battery_hatch_height: 0.105
+  battery_hatch_corner_radius: 0.010  # F3 (D-113): internal corners of the hatch cut-out; = battery_hatch_clearance, so the battery keeps 10 mm at the corners too
   electronics_envelope: [0.240, 0.180, 0.060]
   electronics_tray_height: 0.110      # tray top above chassis floor
   gearmotor_diameter: 0.056           # 24 V BLDC + 25:1 planetary
@@ -157,14 +193,22 @@ packaging:
   motor_bracket_thickness: 0.005
   shaft_diameter: 0.015               # torque: 5.24 N*m * 1.5 -> tau ~ 12 MPa, low
   bearing: {id: 0.015, od: 0.035, width: 0.011, designation: "6202-2RS"}
-  bearing_housing: {flange_diameter: 0.070, flange_thickness: 0.006, boss_length: 0.020, boss_diameter: 0.045}
+  bearing_seat_offset: -0.0035        # D-116: outboard face of the 6202 relative to the wall's outer face (+ = inboard; was +0.004).
+                                      # Bearing centre 2 mm inside the wall face: shaft support span 20.5 -> 28 mm, 6202 static
+                                      # safety s0 1.26 -> 1.7 in LC2; 2.5 mm of the 6 mm flange stays outboard for a retaining ring
+  bearing_housing: {flange_diameter: 0.070, flange_thickness: 0.006, boss_length: 0.020, boss_diameter: 0.045,
+                    boss_fillet_radius: 0.0010}   # F3 (D-113): machined fillet at the boss-to-flange corner
+  bearing_bore_chamfer: 0.0012        # F3 (D-113): 45 deg chamfer on the outer edge of the tub bearing bores; clears the boss fillet
   hub: {diameter: 0.060, length: 0.030}
   wheel_rim_diameter: 0.120           # semi-pneumatic tyre on a 120 mm rim
   lidar_envelope: {diameter: 0.077, height: 0.040}   # 2D lidar class (e.g. RPLIDAR S2 size)
   imu_envelope: [0.030, 0.030, 0.012]
   bumper: {depth: 0.040, height: 0.080, width_fraction: 1.0, bottom_above_floor: 0.075}
   ultrasonic_envelope: [0.045, 0.020, 0.020]
-  mast_tube: {od: 0.050, wall: 0.002, base_flange_diameter: 0.110, base_flange_thickness: 0.006}
+  mast_tube: {od: 0.050, wall: 0.002, base_flange_diameter: 0.110, base_flange_thickness: 0.006,
+              weld_leg: 0.003, flange_bore_gap: 0.0002}   # F3 (D-113): tube slip-fitted in the flange bore (0.2 mm radial root gap), joined by a 3 mm fillet weld all round on top
+  mast_doubler: {x_min: -0.275, x_max: -0.065, half_width: 0.165, thickness: 0.004, corner_radius: 0.010,
+                 hole_diameter: 0.034}   # F4 (D-114): 5052-H32 plate under the lid at the mast base, clamped by the mast-flange bolts; clear of the A1 opening frame (x >= -0.060), the lid edge bolts (|y| 0.178) and the harness gland (dia 28)
   pan_housing: {diameter: 0.090, height: 0.045, rotor_height: 0.012}   # top 12 mm is the rotating ring (pans with the yoke)
   lidar_spacer: {diameter: 0.050}                 # puck lifting the lidar scan plane to sensors.lidar height
   # --- Stage 3 closure additions (2026-10-17, approved list; all inside the existing envelope) ---
@@ -188,7 +232,8 @@ packaging:
   battery_hatch_cover: {thickness: 0.002, flange: 0.020, screw_hole: 0.0045, gasket: 0.001}   # 6x M4 captive screws, EPDM gasket
   # A1: electronics access panel in the lid (between the mast flange and the LiDAR guard post)
   access_panel: {opening_x_min: -0.040, opening_x_max: 0.160, opening_y: 0.240, overlap: 0.020, overlap_post_side: 0.012,
-                 thickness: 0.003, gasket: 0.001, doubler_width: 0.020, doubler_thickness: 0.003, screw_hole: 0.0055}
+                 thickness: 0.003, gasket: 0.001, doubler_width: 0.020, doubler_thickness: 0.003, screw_hole: 0.0055,
+                 opening_corner_radius: 0.010}   # D-116: internal corners of the lid opening (and the gasket/doubler frame inner edge)
   # C: IP67 M12 8-pin bulkhead for the LiDAR, right-angle plug (top must stay >= 10 mm below the scan plane)
   lidar_bulkhead: {x: 0.205, y: 0.050, hole: 0.0162, flange_diameter: 0.022, flange_height: 0.004,
                    body_diameter: 0.016, body_length: 0.025, plug_size: [0.022, 0.022, 0.025]}

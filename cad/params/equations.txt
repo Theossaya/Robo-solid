@@ -18,6 +18,7 @@
 "battery_envelope_z" = 85.000mm
 "battery_hatch_clearance" = 10.000mm
 "battery_hatch_height" = 105.000mm
+"battery_hatch_corner_radius" = 10.000mm
 "electronics_envelope_x" = 240.000mm
 "electronics_envelope_y" = 180.000mm
 "electronics_envelope_z" = 60.000mm
@@ -29,10 +30,13 @@
 "bearing_id" = 15.000mm
 "bearing_od" = 35.000mm
 "bearing_width" = 11.000mm
+"bearing_seat_offset" = -3.500mm
 "bearing_housing_flange_diameter" = 70.000mm
 "bearing_housing_flange_thickness" = 6.000mm
 "bearing_housing_boss_length" = 20.000mm
 "bearing_housing_boss_diameter" = 45.000mm
+"bearing_housing_boss_fillet_radius" = 1.000mm
+"bearing_bore_chamfer" = 1.200mm
 "hub_diameter" = 60.000mm
 "hub_length" = 30.000mm
 "wheel_rim_diameter" = 120.000mm
@@ -52,6 +56,14 @@
 "mast_tube_wall" = 2.000mm
 "mast_tube_base_flange_diameter" = 110.000mm
 "mast_tube_base_flange_thickness" = 6.000mm
+"mast_tube_weld_leg" = 3.000mm
+"mast_tube_flange_bore_gap" = 0.200mm
+"mast_doubler_x_min" = -275.000mm
+"mast_doubler_x_max" = -65.000mm
+"mast_doubler_half_width" = 165.000mm
+"mast_doubler_thickness" = 4.000mm
+"mast_doubler_corner_radius" = 10.000mm
+"mast_doubler_hole_diameter" = 34.000mm
 "pan_housing_diameter" = 90.000mm
 "pan_housing_height" = 45.000mm
 "pan_housing_rotor_height" = 12.000mm
@@ -123,6 +135,7 @@
 "access_panel_doubler_width" = 20.000mm
 "access_panel_doubler_thickness" = 3.000mm
 "access_panel_screw_hole" = 5.500mm
+"access_panel_opening_corner_radius" = 10.000mm
 "lidar_bulkhead_x" = 205.000mm
 "lidar_bulkhead_y" = 50.000mm
 "lidar_bulkhead_hole" = 16.200mm

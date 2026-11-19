@@ -1,0 +1,138 @@
+﻿=== 2026-11-13T23:05:46 rebuild_all
+=== 2026-11-13T23:29:44 gen_params + hand calcs
+wrote ros2_ws\src\rover_description\urdf\generated_params.xacro
+design mass 40.57 kg; n_z 4.19 (edge speed limit 0.77 m/s)
+mast root 5.2 MPa, f1 21.1 Hz
+bearing 1190 N, gearbox output 773 N, shaft vM 91 MPa, flange est. 24.5 MPa
+tub global 0.66 MPa, wall strip bound 286 MPa
+=== 2026-11-13T23:29:45 ROS build + unit tests
+=== 2026-11-13T23:30:41 fea_models.py
+{
+  "chassis": {
+    "file": "cad\\fea\\chassis_fea.SLDPRT",
+    "bodies": [
+      "housing_FL",
+      "housing_FR",
+      "housing_RL",
+      "housing_RR",
+      "lid",
+      "mast_doubler",
+      "mast_flange",
+      "mast_hs",
+      "mast_mid",
+      "mast_tube",
+      "mast_upper",
+      "mast_weld",
+      "tub"
+    ],
+    "remote_masses": {
+      "head": {
+        "mass_kg": 3.3760000000000003,
+        "cg_robot_m": [
+          -0.12,
+          0.0,
+          0.939
+        ],
+        "seat": "mast_top",
+        "rigid": true
+      },
+      "payload": {
+        "mass_kg": 12.0574,
+        "cg_robot_m": [
+          0.0,
+          0.0,
+          0.325
+        ],
+        "seat": "deck",
+        "rigid": false
+      },
+      "interior": {
+        "mass_kg": 6.992100000000001,
+        "cg_robot_m": [
+          0.0,
+          0.0,
+          0.15125
+        ],
+        "seat": "floor",
+        "rigid": false
+      },
+      "motor_FL": {
+        "mass_kg": 0.6,
+        "cg_robot_m": [
+          0.21,
+          0.03,
+          0.1
+        ],
+        "seat": "floor",
+        "rigid": false
+      },
+      "motor_FR": {
+        "mass_kg": 0.6,
+        "cg_robot_m": [
+          0.21,
+          -0.03,
+          0.1
+        ],
+        "seat": "floor",
+        "rigid": false
+      },
+      "motor_RL": {
+        "mass_kg": 0.6,
+        "cg_robot_m": [
+          -0.21,
+          0.03,
+          0.1
+        ],
+        "seat": "floor",
+        "rigid": false
+      },
+      "motor_RR": {
+        "mass_kg": 0.6,
+        "cg_robot_m": [
+          -0.21,
+          -0.03,
+          0.1
+        ],
+        "seat": "floor",
+        "rigid": false
+      }
+    },
+    "mass_assumptions": {
+      "head": "pan stage, rotor, yoke, sensor head, cable, status light and antenna lumped on the tube top",
+      "payload": "spare payload capacity + LiDAR, guard, bulkhead, gland, access panel and doubler, CG at cg_estimate spare_capacity height, spread over the deck",
+      "interior": "battery, electronics box and tray + tub fittings (bumpers, handles, e-stop, hatch cover, sensors), CG mid-way between floor and electronics top, spread over the floor",
+      "motor_tail": "half of each gearmotor through its tail bracket to the floor; the other half and the wheel, hub and shaft reach the ground through the bearing seat (the fixture)"
+    }
+  },
+  "housing": {
+    "file": "cad\\fea\\housing_fea.SLDPRT",
+    "bodies": [
+      "housing",
+      "wall_patch"
+    ],
+    "wall_patch_radius_m": 0.06,
+    "note": "solver material 6061-T6 for both bodies (the 5052 wall differs by < 1.5 % in E, nu); the wall patch is a local support model: its rim is fixed 25 mm outside the flange"
+  }
+}
+=== 2026-11-13T23:32:00 fea_studies.py housing LC3@3 LC3@2 LC3@1.4 LC3@1 tag=rev2
+LC3 3.0 mm: {'wall_patch': 12.18, 'housing': 11.29}
+LC3 2.0 mm: {'wall_patch': 14.26, 'housing': 15.17}
+LC3 1.4 mm: {'wall_patch': 16.86, 'housing': 18.01}
+LC3 1.0 mm: {'wall_patch': 19.13, 'housing': 19.62}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_housing_rev2.json
+=== 2026-11-14T00:08:51 fea_studies.py chassis LC1@4.5 tag=rev2_lc1
+LC1 4.5 mm: {'mast_mid': 10.85, 'housing_RR': 10.36, 'housing_FL': 10.79, 'housing_RL': 10.68, 'mast_doubler': 17.06, 'mast_hs': 14.5, 'lid': 21.36, 'mast_tube': 15.18, 'mast_upper': 4.95, 'tub': 45.24, 'housing_FR': 9.84, 'mast_weld': 15.6, 'mast_flange': 23.4} seam 26.99 section 4.966 top rel [2.3623, 0.0204, -0.458] {'roll': -0.00196, 'pitch': 0.23347}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev2_lc1.json
+=== 2026-11-14T01:06:22 fea_studies.py chassis LC1@4.5 ctl=mast_base:3,hatch:3,lid:3 tag=rev2_c3
+LC1 4.5 mm: {'mast_mid': 10.73, 'housing_RR': 10.36, 'housing_FL': 10.85, 'housing_RL': 10.73, 'mast_doubler': 24.13, 'mast_hs': 14.43, 'lid': 21.83, 'mast_tube': 15.88, 'mast_upper': 4.95, 'tub': 47.8, 'housing_FR': 9.84, 'mast_weld': 17.49, 'mast_flange': 24.77} seam 27.0 section 4.967 top rel [2.3671, 0.0204, -0.4588] {'roll': -0.00196, 'pitch': 0.23391}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev2_c3.json
+=== 2026-11-14T02:59:11 fea_studies.py chassis LC1@4.5 ctl=mast_base:2,hatch:2,lid:2 tag=rev2_c2
+LC1 4.5 mm: {'mast_mid': 10.57, 'housing_RR': 10.37, 'housing_FL': 10.75, 'housing_RL': 10.72, 'mast_doubler': 25.0, 'mast_hs': 14.75, 'lid': 20.64, 'mast_tube': 17.24, 'mast_upper': 4.95, 'tub': 46.19, 'housing_FR': 9.82, 'mast_weld': 18.91, 'mast_flange': 30.93} seam 29.4 section 4.967 top rel [2.3727, 0.0208, -0.4598] {'roll': -0.002, 'pitch': 0.23442}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev2_c2.json
+=== 2026-11-14T05:35:02 fea_studies.py chassis LC2@4.5 tag=rev2_lc2
+WATCHDOG: timeout after 14400 s
+=== 2026-11-14T09:35:08 CHAIN_DONE
+=== 2026-11-14T09:36:50 fea_studies.py chassis LC2@4.5 tag=rev2_lc2 (rerun: the first attempt was stopped by a critical-battery sleep 06:35-09:30)
+LC2 4.5 mm: {'mast_mid': 11.32, 'housing_RR': 10.82, 'housing_FL': 10.86, 'housing_RL': 11.28, 'mast_doubler': 15.25, 'mast_hs': 15.72, 'lid': 18.06, 'mast_tube': 11.44, 'mast_upper': 3.39, 'tub': 46.61, 'housing_FR': 9.86, 'mast_weld': 15.75, 'mast_flange': 20.26} seam 28.23 section 3.4 top rel [1.1276, 0.5796, -0.3567] {'roll': -0.0683, 'pitch': 0.10315}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev2_lc2.json
+=== 2026-11-14T10:35:14 LC2_RERUN_DONE

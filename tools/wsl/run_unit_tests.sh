@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Unit/consistency tests of every package with tests (Stage 7 suite): colcon test + per-test JUnit results.
-# Output: results/stage7/unit_tests.json (per package: tests, failures, errors, skipped; failing test names)
+# Output: results/stage7/unit_tests.json (or $UNIT_TESTS_OUT) (per package: tests, failures, errors, skipped; failing test names)
 source /mnt/c/Users/Blue/Robo-solid/tools/wsl/env.sh
 cd ~/rover_ws
 PKGS="rover_description rover_mission"
 rm -rf build/rover_description/test_results build/rover_mission/test_results
 colcon test --packages-select $PKGS --event-handlers console_direct- > /tmp/unit_tests.log 2>&1
 colcon test-result --all --verbose | tail -15
-python3 - "$ROVER_REPO/results/stage7/unit_tests.json" $PKGS <<'EOF'
+python3 - "${UNIT_TESTS_OUT:-$ROVER_REPO/results/stage7/unit_tests.json}" $PKGS <<'EOF'
 import json, sys, glob, xml.etree.ElementTree as ET
 out = {"what": "colcon test (pytest JUnit XML) on the ROS workspace", "packages": {}}
 for pkg in sys.argv[2:]:

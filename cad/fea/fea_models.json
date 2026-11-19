@@ -1,0 +1,107 @@
+{
+  "chassis": {
+    "file": "cad\\fea\\chassis_fea.SLDPRT",
+    "bodies": [
+      "housing_FL",
+      "housing_FR",
+      "housing_RL",
+      "housing_RR",
+      "lid",
+      "mast_doubler",
+      "mast_flange",
+      "mast_hs",
+      "mast_mid",
+      "mast_tube",
+      "mast_upper",
+      "mast_weld",
+      "tub"
+    ],
+    "remote_masses": {
+      "head": {
+        "mass_kg": 3.3760000000000003,
+        "cg_robot_m": [
+          -0.12,
+          0.0,
+          0.939
+        ],
+        "seat": "mast_top",
+        "rigid": true
+      },
+      "payload": {
+        "mass_kg": 12.0574,
+        "cg_robot_m": [
+          0.0,
+          0.0,
+          0.325
+        ],
+        "seat": "deck",
+        "rigid": false
+      },
+      "interior": {
+        "mass_kg": 6.992100000000001,
+        "cg_robot_m": [
+          0.0,
+          0.0,
+          0.15125
+        ],
+        "seat": "floor",
+        "rigid": false
+      },
+      "motor_FL": {
+        "mass_kg": 0.6,
+        "cg_robot_m": [
+          0.21,
+          0.03,
+          0.1
+        ],
+        "seat": "floor",
+        "rigid": false
+      },
+      "motor_FR": {
+        "mass_kg": 0.6,
+        "cg_robot_m": [
+          0.21,
+          -0.03,
+          0.1
+        ],
+        "seat": "floor",
+        "rigid": false
+      },
+      "motor_RL": {
+        "mass_kg": 0.6,
+        "cg_robot_m": [
+          -0.21,
+          0.03,
+          0.1
+        ],
+        "seat": "floor",
+        "rigid": false
+      },
+      "motor_RR": {
+        "mass_kg": 0.6,
+        "cg_robot_m": [
+          -0.21,
+          -0.03,
+          0.1
+        ],
+        "seat": "floor",
+        "rigid": false
+      }
+    },
+    "mass_assumptions": {
+      "head": "pan stage, rotor, yoke, sensor head, cable, status light and antenna lumped on the tube top",
+      "payload": "spare payload capacity + LiDAR, guard, bulkhead, gland, access panel and doubler, CG at cg_estimate spare_capacity height, spread over the deck",
+      "interior": "battery, electronics box and tray + tub fittings (bumpers, handles, e-stop, hatch cover, sensors), CG mid-way between floor and electronics top, spread over the floor",
+      "motor_tail": "half of each gearmotor through its tail bracket to the floor; the other half and the wheel, hub and shaft reach the ground through the bearing seat (the fixture)"
+    }
+  },
+  "housing": {
+    "file": "cad\\fea\\housing_fea.SLDPRT",
+    "bodies": [
+      "housing",
+      "wall_patch"
+    ],
+    "wall_patch_radius_m": 0.06,
+    "note": "solver material 6061-T6 for both bodies (the 5052 wall differs by < 1.5 % in E, nu); the wall patch is a local support model: its rim is fixed 25 mm outside the flange"
+  }
+}

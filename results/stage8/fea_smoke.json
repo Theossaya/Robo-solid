@@ -1,0 +1,88 @@
+{
+  "beam_theory": {
+    "F": {
+      "load": "100 N on the free end face",
+      "tip_m": 0.001956521739130434,
+      "midspan_stress_pa": 22499999.999999996
+    },
+    "G": {
+      "load": "100 g body acceleration",
+      "tip_m": 0.0011660038043478258,
+      "midspan_stress_pa": 8939362.5
+    },
+    "R": {
+      "load": "100 N remote load 0.1 m beyond the free end",
+      "tip_m": 0.0029347826086956515,
+      "midspan_stress_pa": 37499999.99999999
+    }
+  },
+  "geometry_m": {
+    "length": 0.3,
+    "depth": 0.02,
+    "width": 0.01
+  },
+  "bodies": 2,
+  "cases": {
+    "F": {
+      "mesh": {
+        "element_size_mm": 2.0,
+        "nodes": 102014,
+        "elements": 68018
+      },
+      "fea_tip_m": 0.0019585671834647655,
+      "fea_peak_von_mises_pa": 52555496.0,
+      "midspan_nodes": 255,
+      "fea_midspan_stress_pa": 22511110.0,
+      "tip_ratio": 1.001045449326436,
+      "midspan_ratio": 1.000493777777778,
+      "peak_over_root_theory": 1.1678999111111112,
+      "pass": true,
+      "reaction_sum_sw_n": [
+        0.00034542218782007694,
+        99.99511208082549,
+        -0.00801203865557909
+      ]
+    },
+    "G": {
+      "mesh": {
+        "element_size_mm": 2.0,
+        "nodes": 102014,
+        "elements": 68018
+      },
+      "fea_tip_m": 0.001166847301647067,
+      "fea_peak_von_mises_pa": 42249200.0,
+      "midspan_nodes": 255,
+      "fea_midspan_stress_pa": 8931707.0,
+      "tip_ratio": 1.0007234087025239,
+      "midspan_ratio": 0.99914361902205,
+      "peak_over_root_theory": 1.1815495791786048,
+      "pass": true,
+      "reaction_sum_sw_n": [
+        -0.0003482520114630461,
+        158.91860209032893,
+        -0.006939818616956472
+      ]
+    },
+    "R": {
+      "mesh": {
+        "element_size_mm": 2.0,
+        "nodes": 102014,
+        "elements": 68018
+      },
+      "fea_tip_m": 0.0029364307411015034,
+      "fea_peak_von_mises_pa": 69866328.0,
+      "midspan_nodes": 255,
+      "fea_midspan_stress_pa": 37523380.0,
+      "tip_ratio": 1.0005615858568089,
+      "midspan_ratio": 1.000623466666667,
+      "peak_over_root_theory": 0.9315510400000002,
+      "pass": true,
+      "reaction_sum_sw_n": [
+        1.4637596905231476e-05,
+        100.00000387430191,
+        -1.6940757632255554e-06
+      ]
+    }
+  },
+  "pass": true
+}

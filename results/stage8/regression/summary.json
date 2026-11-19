@@ -1,0 +1,184 @@
+{
+  "what": "Stage 8 rev1 (F4 doubler, base_link +0.732 kg) integration regression vs Stage 4 / Stage 7",
+  "drive_tests": {
+    "calibrated": {
+      "stage4": {
+        "dist_err_pct": 0.35673792114241376,
+        "turn_err_deg": 0.3265379393318426,
+        "spin_ratio": 0.9999990565420517,
+        "stop_s": 0.8520000000000039,
+        "gate_pass": true
+      },
+      "rev1": {
+        "dist_err_pct": 0.3111729882009584,
+        "turn_err_deg": 0.47039811942124743,
+        "spin_ratio": 0.9999991645716296,
+        "stop_s": 0.6119999999999948,
+        "gate_pass": true
+      }
+    },
+    "calibrated_cameras": {
+      "stage4": {
+        "dist_err_pct": 0.37076331155170283,
+        "turn_err_deg": 0.3818901549375653,
+        "spin_ratio": 0.9996658345854554,
+        "stop_s": 0.867999999999995,
+        "gate_pass": true
+      },
+      "rev1": {
+        "dist_err_pct": 0.20431492268953022,
+        "turn_err_deg": 0.2190954957304143,
+        "spin_ratio": 0.9999991645815832,
+        "stop_s": 0.6540000000000035,
+        "gate_pass": true
+      }
+    },
+    "calibrated_loaded": {
+      "stage4": {
+        "dist_err_pct": 0.3087068841564733,
+        "turn_err_deg": 0.3874509563470667,
+        "spin_ratio": 0.9999990565381595,
+        "stop_s": 0.8860000000000099,
+        "gate_pass": true
+      },
+      "rev1": {
+        "dist_err_pct": 0.3566342975296122,
+        "turn_err_deg": 0.506408451179297,
+        "spin_ratio": 0.999998585273482,
+        "stop_s": 0.6260000000000048,
+        "gate_pass": true
+      }
+    },
+    "uneven": {
+      "stage4": {
+        "dist_err_pct": 0.054179566797003524,
+        "yaw_drift_deg": 0.0368291412211245,
+        "max_roll_deg": 1.2133042146506898,
+        "max_pitch_deg": 1.454008963046401,
+        "lateral_mm": 2.3996924842513145,
+        "z_gain_mm": -0.00020039620702460567,
+        "gate_pass": true
+      },
+      "rev1": {
+        "dist_err_pct": -0.057427509667764554,
+        "yaw_drift_deg": 0.21678197292285437,
+        "max_roll_deg": 1.2002148471429248,
+        "max_pitch_deg": 1.4781134631436357,
+        "lateral_mm": 5.796968718041917,
+        "z_gain_mm": 0.0006408610538677917,
+        "gate_pass": true
+      }
+    },
+    "ramp10": {
+      "stage4": {
+        "dist_err_pct": -1.060680675711101,
+        "yaw_drift_deg": 0.0028895687567183906,
+        "max_roll_deg": 0.0003827154599833499,
+        "max_pitch_deg": 10.040049209174729,
+        "lateral_mm": -0.10755598083900253,
+        "z_gain_mm": 347.0239449824018,
+        "gate_pass": true
+      },
+      "rev1": {
+        "dist_err_pct": -1.0329660383740347,
+        "yaw_drift_deg": -0.002491285707551469,
+        "max_roll_deg": 0.000661597280578453,
+        "max_pitch_deg": 10.047409242619727,
+        "lateral_mm": -0.07966765429845434,
+        "z_gain_mm": 347.1519442233858,
+        "gate_pass": true
+      }
+    },
+    "ramp10_loaded": {
+      "stage4": {
+        "dist_err_pct": -0.9811752923089578,
+        "yaw_drift_deg": 0.10839329876277073,
+        "max_roll_deg": 0.06250122416918151,
+        "max_pitch_deg": 10.04438641080044,
+        "lateral_mm": 4.43485390257807,
+        "z_gain_mm": 346.92503658963983,
+        "gate_pass": true
+      },
+      "rev1": {
+        "dist_err_pct": -1.145519390199663,
+        "yaw_drift_deg": 1.3341417542064334e-08,
+        "max_roll_deg": 3.727752347406486e-09,
+        "max_pitch_deg": 10.034146363792297,
+        "lateral_mm": 3.0756464042269727e-07,
+        "z_gain_mm": 346.65579813531247,
+        "gate_pass": true
+      }
+    },
+    "cross_axle_20mm": {
+      "stage4": {
+        "dist_err_pct": -0.3014644183701698,
+        "yaw_drift_deg": 0.35986613344484725,
+        "max_roll_deg": 2.4130872361135673,
+        "max_pitch_deg": 2.907939450008683,
+        "lateral_mm": 0.5240018344281339,
+        "z_gain_mm": 8.978198612145827e-07,
+        "gate_pass": true
+      },
+      "rev1": {
+        "dist_err_pct": -0.4951145713669014,
+        "yaw_drift_deg": 0.2557783184633162,
+        "max_roll_deg": 2.436891126649126,
+        "max_pitch_deg": 2.906721049813476,
+        "lateral_mm": -0.18769834844434286,
+        "z_gain_mm": 0.0007698574530842746,
+        "gate_pass": true
+      }
+    },
+    "cross_axle_30mm": {
+      "stage4": {
+        "dist_err_pct": -1.128507050511196,
+        "yaw_drift_deg": 0.5080498697926372,
+        "max_roll_deg": 3.6076492265398734,
+        "max_pitch_deg": 4.24175600286443,
+        "lateral_mm": -2.619625930194047,
+        "z_gain_mm": 0.0007699355859535032,
+        "gate_pass": true
+      },
+      "rev1": {
+        "dist_err_pct": -1.014447251622581,
+        "yaw_drift_deg": 0.3043866644650176,
+        "max_roll_deg": 3.5936847145349358,
+        "max_pitch_deg": 4.212401117099015,
+        "lateral_mm": -7.6517948997860685,
+        "z_gain_mm": 0.0007699153168272447,
+        "gate_pass": true
+      }
+    }
+  },
+  "all_drive_gates_pass": true,
+  "mission": {
+    "stage7_nominal": {
+      "folder": "results/stage7/missions/nominal",
+      "report_present": true,
+      "inspected": 5,
+      "grades": [
+        "IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18228}",
+        "IP-04 {'grade': 'moderate', 'corroded_area_ratio': 0.13767}",
+        "IP-05 {'grade': 'mild', 'corroded_area_ratio': 0.11771}",
+        "IP-03 {'grade': 'none', 'corroded_area_ratio': 0.0}",
+        "IP-02 {'grade': 'moderate', 'corroded_area_ratio': 0.02479}"
+      ],
+      "complete_line": "[mission_executive.py-31] [INFO] [1792654812.455495796] [mission_executive]: MISSION COMPLETE {'inspected': 5} aborted=None dock={'ok': True, 'charging': True, 'prealign': [[0.116, -10.2, 1.256], [0.053, -3.8, 1.083], [-0.022, -7.4, 1.053], ['trim', 0.018, 9.0, 1.049], ['trim', -0.02, -2.4, 1.052]]}",
+      "done_line": "[mission] DONE  {'home_reached': True, 'docked': True}"
+    },
+    "rev1": {
+      "folder": "results/stage8/regression/missions/stage8_nominal",
+      "report_present": true,
+      "inspected": 5,
+      "grades": [
+        "IP-01 {'grade': 'moderate', 'corroded_area_ratio': 0.18188}",
+        "IP-04 {'grade': 'moderate', 'corroded_area_ratio': 0.14014}",
+        "IP-05 {'grade': 'mild', 'corroded_area_ratio': 0.12181}",
+        "IP-03 {'grade': 'none', 'corroded_area_ratio': 0.0}",
+        "IP-02 {'grade': 'moderate', 'corroded_area_ratio': 0.02354}"
+      ],
+      "complete_line": "[mission_executive.py-28] [INFO] [1794581930.792664044] [mission_executive]: MISSION COMPLETE {'inspected': 5} aborted=None dock={'ok': True, 'charging': True, 'prealign': [[0.156, -10.5, 1.25], [-0.043, -7.8, 1.099], [0.02, -1.3, 1.102]]}",
+      "done_line": "[mission] DONE  {'home_reached': True, 'docked': True}"
+    }
+  }
+}

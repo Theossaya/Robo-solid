@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Full inspection mission (Stage 7). Usage: run_full_mission.sh <label> [launch args, e.g. bag:=true initial_soc:=0.3]
 # Results: ~/missions/<label>/ (report, inspections, optional rosbag); report + records copied to results/stage7/missions/<label>/
+# (or $MISSION_OUT_ROOT/<label>/)
 source /mnt/c/Users/Blue/Robo-solid/tools/wsl/env.sh
 export PYTHONUNBUFFERED=1
 label=${1:-mission}; shift
-OUT=$ROVER_REPO/results/stage7/missions/$label
+OUT=${MISSION_OUT_ROOT:-$ROVER_REPO/results/stage7/missions}/$label   # MISSION_OUT_ROOT: e.g. the Stage 8 regression
 rm -rf $HOME/missions/$label $OUT; mkdir -p $OUT
 echo "$*" > $OUT/launch_args.txt
 # Nav2 bring-up sometimes hangs under load ("failed to send response to /controller_server/change_state"; Stage 5,

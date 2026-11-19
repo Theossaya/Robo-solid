@@ -1,0 +1,17 @@
+﻿=== 2026-11-12T19:35:33 fea_studies.py chassis LC2@4.5 tag=rev1_lc2
+LC2 4.5 mm: {'mast_weld': 15.75, 'mast_flange': 20.12, 'mast_mid': 11.32, 'housing_RR': 10.83, 'housing_FL': 10.88, 'housing_RL': 11.28, 'mast_doubler': 15.37, 'mast_hs': 15.72, 'lid': 19.44, 'mast_tube': 11.44, 'mast_upper': 3.41, 'tub': 46.54, 'housing_FR': 9.86} seam 28.18 section 3.417 top rel [1.1293, 0.5796, -0.3569] {'roll': -0.0683, 'pitch': 0.10331}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev1_lc2.json
+=== 2026-11-12T20:54:03 fea_studies.py chassis KX@6 KY@6 tag=rev1_k
+KX 6.0 mm: {'mast_weld': 43.91, 'mast_flange': 23.2, 'mast_mid': 33.85, 'housing_RR': 3.04, 'housing_FL': 2.59, 'housing_RL': 2.72, 'mast_doubler': 23.62, 'mast_hs': 46.28, 'lid': 31.08, 'mast_tube': 32.33, 'mast_upper': 16.8, 'tub': 15.17, 'housing_FR': 1.41} seam 2.44 section 16.892 top rel [5.0351, 0.011, -0.4238] {'roll': -0.00106, 'pitch': 0.53365}
+KY 6.0 mm: {'mast_weld': 41.68, 'mast_flange': 18.84, 'mast_mid': 28.08, 'housing_RR': 2.41, 'housing_FL': 0.87, 'housing_RL': 2.43, 'mast_doubler': 19.51, 'mast_hs': 40.91, 'lid': 25.36, 'mast_tube': 34.91, 'mast_upper': 16.29, 'tub': 6.39, 'housing_FR': 0.49} seam 1.34 section 16.289 top rel [0.0111, 3.1701, -0.0026] {'roll': -0.37891, 'pitch': 0.00101}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev1_k.json
+=== 2026-11-12T22:10:14 fea_studies.py chassis G1@6 tag=rev1_g1
+G1 6.0 mm: {'mast_weld': 2.24, 'mast_flange': 3.17, 'mast_mid': 1.52, 'housing_RR': 1.51, 'housing_FL': 1.71, 'housing_RL': 1.87, 'mast_doubler': 2.84, 'mast_hs': 2.09, 'lid': 3.64, 'mast_tube': 2.25, 'mast_upper': 0.28, 'tub': 11.07, 'housing_FR': 1.46} seam 6.39 section 0.282 top rel [0.2677, 0.0044, -0.0852] {'roll': -0.00042, 'pitch': 0.02449}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev1_g1.json
+=== 2026-11-12T22:40:30 fea_studies.py chassis LC1@4.5 ctl=mast_base:3,hatch:3,lid:3 tag=rev1_c3
+LC1 4.5 mm: {'mast_weld': 17.44, 'mast_flange': 23.85, 'mast_mid': 10.74, 'housing_RR': 10.34, 'housing_FL': 10.86, 'housing_RL': 10.74, 'mast_doubler': 25.26, 'mast_hs': 14.43, 'lid': 24.2, 'mast_tube': 15.88, 'mast_upper': 4.96, 'tub': 47.65, 'housing_FR': 9.84} seam 26.9 section 4.965 top rel [2.3704, 0.0204, -0.4594] {'roll': -0.00196, 'pitch': 0.23421}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev1_c3.json
+=== 2026-11-12T23:41:39 fea_studies.py chassis LC1@4.5 ctl=mast_base:2,hatch:2,lid:2 tag=rev1_c2
+LC1 4.5 mm: {'mast_weld': 18.9, 'mast_flange': 30.13, 'mast_mid': 10.58, 'housing_RR': 10.38, 'housing_FL': 10.74, 'housing_RL': 10.71, 'mast_doubler': 25.17, 'mast_hs': 14.74, 'lid': 32.32, 'mast_tube': 17.23, 'mast_upper': 4.95, 'tub': 46.17, 'housing_FR': 9.84} seam 29.4 section 4.967 top rel [2.376, 0.0208, -0.4604] {'roll': -0.00201, 'pitch': 0.23472}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_chassis_rev1_c2.json
+=== 2026-11-13T00:51:29 CHAIN_DONE

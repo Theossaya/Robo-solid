@@ -1,0 +1,22 @@
+{
+  "what": "colcon test (pytest JUnit XML) on the ROS workspace",
+  "packages": {
+    "rover_description": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed": [],
+      "pass": true
+    },
+    "rover_mission": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed": [],
+      "pass": true
+    }
+  },
+  "pass": true
+}

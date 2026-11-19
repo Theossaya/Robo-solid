@@ -1,0 +1,9 @@
+base_link            m= 19.875 kg com=[-0.0084 -0.0001 -0.0087] tris=12092
+head_link            m=  1.200 kg com=[-0.0003 -0.0002  0.    ] tris=1028
+left_front_wheel     m=  1.426 kg com=[ 0.     -0.0038  0.    ] tris=1532
+left_rear_wheel      m=  1.426 kg com=[ 0.     -0.0038  0.    ] tris=1532
+mast_link            m=  2.010 kg com=[-0.0009 -0.      0.4753] tris=1404
+pan_link             m=  0.776 kg com=[-0.      0.0073  0.0596] tris=576
+right_front_wheel    m=  1.426 kg com=[0.     0.0038 0.    ] tris=1532
+right_rear_wheel     m=  1.426 kg com=[0.     0.0038 0.    ] tris=1532
+total 29.565 kg (assembly 29.565); offdiag sign -1 (err 5.49e-06, other 2.89e-03); diag rel err vs mesh 0.007%; problems: none
