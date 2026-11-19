@@ -7,5 +7,7 @@
 "battery_envelope_x" = 150.000mm
 "battery_hatch_clearance" = 10.000mm
 "battery_hatch_height" = 105.000mm
+"battery_hatch_corner_radius" = 10.000mm
 "bearing_housing_boss_diameter" = 45.000mm
+"bearing_bore_chamfer" = 1.200mm
 "wheel_radius" = 100.000mm

@@ -1,0 +1,43 @@
+{
+  "point_id": "IP-05",
+  "asset_id": "VALVE-XV305",
+  "time_utc": "20261113T140152434429Z",
+  "sim_time_s": 87.7,
+  "robot_pose": {
+    "frame": "map",
+    "x": 13.823,
+    "y": -0.565,
+    "yaw_deg": -91.93
+  },
+  "camera_aim_deg": {
+    "pan": -0.0,
+    "tilt": -25.0
+  },
+  "image_source": {
+    "kind": "simulated camera",
+    "frame_id": "camera_optical_frame",
+    "image_age_s": 0.122
+  },
+  "result": {
+    "corroded_area_ratio": 0.12181,
+    "class_area_ratio": {
+      "mild": 0.12059,
+      "moderate": 0.00122,
+      "severe": 0.0
+    },
+    "severity_index": 1.01,
+    "severity_grade": "mild",
+    "confidence": 0.5539
+  },
+  "model": {
+    "file": "corrosion_seg.xml",
+    "input_px": 384,
+    "runtime": "OpenVINO 2026.4.1-22982-e213a147257-releases/2026/4 CPU",
+    "inference_ms": 3336.7
+  },
+  "files": {
+    "image": "20261113T140152434429Z_IP-05_image.jpg",
+    "overlay": "20261113T140152434429Z_IP-05_overlay.jpg"
+  },
+  "note": "Simulation output. Accuracy claims come only from the held-out real-image evaluation."
+}

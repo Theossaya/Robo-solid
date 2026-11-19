@@ -1,3 +1,4 @@
 "bearing_id" = 15.000mm
 "bearing_od" = 35.000mm
 "bearing_width" = 11.000mm
+"bearing_seat_offset" = -3.500mm

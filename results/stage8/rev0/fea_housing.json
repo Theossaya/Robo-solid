@@ -1,0 +1,223 @@
+{
+  "date": "2026-11-04",
+  "load_source": "calculations/structures.py (results/stage8/hand_calcs.json)",
+  "n_z": 4.185934355584903,
+  "model": "cad/fea/housing_fea.SLDPRT",
+  "loads": {
+    "bearing_n": 1595.7287399031109,
+    "gearbox_reaction_n": 1186.8232503029385,
+    "torque_nm": 24.0
+  },
+  "runs": [
+    {
+      "case": "LC3",
+      "mesh": {
+        "element_size_mm": 3.0,
+        "nodes": 16885,
+        "elements": 10108
+      },
+      "materials": {
+        "housing": "6061-T6 (SS)"
+      },
+      "peak": {
+        "max_pa": 10565821.0,
+        "max_node": 16056
+      },
+      "max_displacement_m": 4.2231658881064504e-06,
+      "reaction_sum_sw_n": [
+        0.018902255738794338,
+        -408.9184097821744,
+        4.0925360735855065e-06
+      ],
+      "bodies": {
+        "housing": {
+          "max_von_mises_pa": 10565821.0,
+          "nodes": 6628,
+          "top_faces": [
+            {
+              "max_pa": 10565821.0,
+              "bbox_sw_m": [
+                -0.0175,
+                -0.0175,
+                0.044,
+                0.0175,
+                0.0175,
+                0.07
+              ]
+            },
+            {
+              "max_pa": 8739368.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.07,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            },
+            {
+              "max_pa": 8378312.5,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.05,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "housing": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 26.027319599679004,
+          "intended": "6061-T6",
+          "fos_intended": 26.027319599679004
+        }
+      }
+    },
+    {
+      "case": "LC3",
+      "mesh": {
+        "element_size_mm": 2.0,
+        "nodes": 53240,
+        "elements": 34218
+      },
+      "materials": {
+        "housing": "6061-T6 (SS) (part material; not readable through the API)"
+      },
+      "peak": {
+        "max_pa": 10518236.0,
+        "max_node": 52065
+      },
+      "max_displacement_m": 4.25248299507075e-06,
+      "reaction_sum_sw_n": [
+        -0.03113158479033018,
+        -408.91525241329526,
+        0.027638145184937457
+      ],
+      "bodies": {
+        "housing": {
+          "max_von_mises_pa": 10518236.0,
+          "nodes": 15032,
+          "top_faces": [
+            {
+              "max_pa": 10518236.0,
+              "bbox_sw_m": [
+                -0.0175,
+                -0.0175,
+                0.044,
+                0.0175,
+                0.0175,
+                0.07
+              ]
+            },
+            {
+              "max_pa": 10080775.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.05,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            },
+            {
+              "max_pa": 8871165.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.07,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "housing": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 26.145068431626747,
+          "intended": "6061-T6",
+          "fos_intended": 26.145068431626747
+        }
+      }
+    },
+    {
+      "case": "LC3",
+      "mesh": {
+        "element_size_mm": 1.4,
+        "nodes": 133153,
+        "elements": 88638
+      },
+      "materials": {
+        "housing": "6061-T6 (SS)"
+      },
+      "peak": {
+        "max_pa": 12081563.0,
+        "max_node": 80545
+      },
+      "max_displacement_m": 4.2720066630863585e-06,
+      "reaction_sum_sw_n": [
+        0.04003081571930878,
+        -408.85334147689264,
+        -0.0008937069189869362
+      ],
+      "bodies": {
+        "housing": {
+          "max_von_mises_pa": 12081563.0,
+          "nodes": 29892,
+          "top_faces": [
+            {
+              "max_pa": 12081563.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.05,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            },
+            {
+              "max_pa": 10500431.0,
+              "bbox_sw_m": [
+                -0.0175,
+                -0.0175,
+                0.044,
+                0.0175,
+                0.0175,
+                0.07
+              ]
+            },
+            {
+              "max_pa": 9069061.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.07,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "housing": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 22.76195555161199,
+          "intended": "6061-T6",
+          "fos_intended": 22.76195555161199
+        }
+      }
+    }
+  ]
+}

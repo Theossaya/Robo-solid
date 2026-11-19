@@ -3,12 +3,12 @@
 | Item | Value |
 |---|---|
 | params_version | 1.3.0 |
-| git_commit | b6b16c25b15014ad8ba94a1bd16232c0260cd46c |
-| git_dirty | False |
-| audit_script_sha256_12 | b1ae6b6f700d |
+| git_commit | b0c8e58897aef0715846ba6653ba3db55f4e20a6 |
+| git_dirty | True |
+| audit_script_sha256_12 | 6b6abf7c2669 |
 | audit_script_last_commit | b6b16c2 |
 | solidworks_version | 34.0.0 |
-| timestamp | 2026-10-17T18:43:01+01:00 |
+| timestamp | 2026-11-13T23:29:43+01:00 |
 
 ## Checks
 
@@ -17,17 +17,17 @@
 | envelope length | 720.0 | <= 800.0 | 80.0 | mm | PASS |  |
 | envelope width | 540.0 | <= 600.0 | 60.0 | mm | PASS |  |
 | envelope height | 1045.0 | info (no requirement) | - | mm | PASS |  |
-| ground clearance (lowest non-wheel part) | 65.0 | >= 60.0 | 5.0 | mm | PASS | battery_hatch_cover-1 |
+| ground clearance (lowest non-wheel part) | 65.0 | >= 60.0 | 5.0 | mm | PASS | chassis_tub-1 |
 | gearmotor to chassis-floor gap | 4.5 | >= 3.0 | 1.5 | mm | PASS |  |
 | wheel centre position deviation | 0.0 | <= 0.1 | 0.1 | mm | PASS |  |
 | wheel contact (max |bottom z|) | 0.0 | <= 0.05 | 0.05 | mm | PASS |  |
 | static interference (count) | 0 | 0 | 0 |  | PASS |  |
 | left/right gearmotor tip gap | 10.0 | >= 8.0 | 2.0 | mm | PASS |  |
-| mass (CAD empty + 11 kg spare payload) | 39.83 | <= 45.70 (budget) | 5.87 | kg | PASS |  |
+| mass (CAD empty + 11 kg spare payload) | 40.57 | <= 45.70 (budget) | 5.13 | kg | PASS |  |
 | CG lateral offset |y| | 0.1 | <= 10 | 9.9 | mm | PASS |  |
-| CG longitudinal offset |x| (empty) | 18.2 | <= 30 | 11.8 | mm | PASS |  |
-| CG height (empty) | 238.9 | info (Stage 1 est. 236 with payload) | - | mm | PASS |  |
-| LiDAR occluded sector (union) | 8.0 | <= 15.0 | 7.0 | deg | PASS | scan-plane intruders: lidar_guard-1 @ 180deg (7.6deg); mast_tube-1 @ 180deg (8.0deg) |
+| CG longitudinal offset |x| (empty) | 21.9 | <= 30 | 8.1 | mm | PASS |  |
+| CG height (empty) | 239.5 | info (Stage 1 est. 236 with payload) | - | mm | PASS |  |
+| LiDAR occluded sector (union) | 8.0 | <= 15.0 | 7.0 | deg | PASS | scan-plane intruders: mast_tube-1 @ 180deg (8.0deg); lidar_guard-1 @ 180deg (7.6deg) |
 | battery slide-out: hatch side margin | 10.0 | >= 0 | 10.0 | mm | PASS |  |
 | battery slide-out: hatch top margin | 20.0 | >= 0 | 20.0 | mm | PASS |  |
 | battery slide-out: parts in path | 0 | 0 | 0 |  | PASS |  |
@@ -39,6 +39,17 @@
 | A1 panel edge to guard post | 4.0 | >= 3.0 | 1.0 | mm | PASS |  |
 | A1 access window coverage of electronics box (plan) | 66.7 | >= 60 | 6.7 | % | PASS |  |
 | C bulkhead plug top below LiDAR scan plane | 18.0 | >= 10.0 | 8.0 | mm | PASS |  |
+| F4 doubler to A1 doubler frame (x gap) | 5.0 | >= 3.0 | 2.0 | mm | PASS |  |
+| F4 doubler to tub side wall | 22.5 | >= 5.0 | 17.5 | mm | PASS |  |
+| F4 doubler to tub rear wall | 22.5 | >= 5.0 | 17.5 | mm | PASS |  |
+| F4 doubler to lid edge bolt holes | 10.2 | >= 3.0 | 7.2 | mm | PASS |  |
+| F4 doubler hole to harness gland (radial) | 3.0 | >= 2.0 | 1.0 | mm | PASS |  |
+| F4 doubler to electronics box (vertical) | 26.0 | >= 10.0 | 16.0 | mm | PASS |  |
+| F3 hatch corner radius: battery clearance at the corners | 10.0 | >= 5.0 | 5.0 | mm | PASS |  |
+| F3 bore chamfer clears the housing boss fillet | 0.2 | >= 0.0 | 0.2 | mm | PASS |  |
+| D-116 housing bore outboard of the 6202 (retaining-ring land) | 2.5 | >= 2.0 | 0.5 | mm | PASS |  |
+| D-116 6202 inside the housing: inboard face to boss end | 12.5 | >= 0.0 | 12.5 | mm | PASS |  |
+| D-116 A1 opening corner radius within the panel overlap | 10.0 | <= 12.0 | 2.0 | mm | PASS |  |
 
 ## Service access (report only, nothing changed)
 

@@ -265,13 +265,20 @@ class Part:
             self.drive(f"D1@{f.Name}", depth_expr)
         return f
 
-    def revolve(self, angle=2 * math.pi, merge=True):
-        """Revolve the active sketch about its (single) centerline."""
-        f = self.fm.FeatureRevolve2(True, True, False, False, False, False, 0, 0, angle, 0.0,
+    def revolve(self, angle=2 * math.pi, merge=True, cut=False):
+        """Revolve the active sketch about its (single) centerline; cut=True removes material."""
+        f = self.fm.FeatureRevolve2(True, True, False, cut, False, False, 0, 0, angle, 0.0,
                                     False, False, 0.0, 0.0, 0, 0.0, 0.0, merge, True, True)
         if f is None:
-            raise RuntimeError("revolve failed")
+            raise RuntimeError("revolve cut failed" if cut else "revolve failed")
         return f
+
+    def polygon(self, pts):
+        """Closed polyline through sketch points [(u, v), ...] (sketch must be active)."""
+        return [self.sk.CreateLine(a[0], a[1], 0, b[0], b[1], 0) for a, b in zip(pts, pts[1:] + pts[:1])]
+
+    def centerline(self, a, b):
+        return self.sk.CreateCenterLine(a[0], a[1], 0, b[0], b[1], 0)
 
     def shell_open_top(self, thickness, top_point):
         """Shell the body, removing the face picked at top_point (model coordinates)."""
@@ -380,7 +387,7 @@ class Part:
         return self.extrude(depth, depth_expr, merge=merge, both=both, reverse=reverse)
 
     # ---------------------------------------------------------------- finish
-    def material(self, name="6061 Alloy"):
+    def material(self, name="6061-T6 (SS)"):
         self.doc.SetMaterialPropertyName2("", "SOLIDWORKS Materials", name)
 
     def envelope_mass(self, kg: float) -> float:

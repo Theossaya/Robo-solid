@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "params_version": "1.3.0",
+    "solidworks_version": "34.0.0",
+    "timestamp": "2026-11-09T09:48:10+01:00",
+    "git": {
+      "commit": "b0c8e58897aef0715846ba6653ba3db55f4e20a6",
+      "dirty": true
+    },
+    "frame": "each link's URDF frame at zero joint angles (ROS axes)",
+    "inertia_convention": "tensor (off-diagonal = -integral(x*y dm)), about the link COM",
+    "solidworks_offdiag_sign_applied": -1,
+    "check_offdiag_abs_err_vs_mesh_kgm2": 5.493486011498919e-06,
+    "check_diag_rel_err_vs_mesh": 6.667637978455935e-05,
+    "stl_quality": "coarse",
+    "problems": []
+  },
+  "total_mass": 29.564539911292208,
+  "links": {
+    "base_link": {
+      "mass": 19.875149667170433,
+      "com": [
+        -0.008448874049423074,
+        -0.00013537878448882722,
+        -0.008723350857319245
+      ],
+      "inertia": {
+        "ixx": 0.3360411459581854,
+        "iyy": 0.7746900470542196,
+        "izz": 0.9068510291364031,
+        "ixy": -0.008856427806176362,
+        "ixz": 0.0035887289298529926,
+        "iyz": 0.0010920518332592352
+      },
+      "mesh": "base_link.stl",
+      "triangles": 12092,
+      "bbox": [
+        [
+          -0.36000001430511475,
+          -0.20999999344348907,
+          -0.1000000023841858
+        ],
+        [
+          0.36000001430511475,
+          0.20999999344348907,
+          0.18099998593330383
+        ]
+      ],
+      "parts": [
+        "chassis_tub-1",
+        "chassis_lid-1",
+        "battery_pack-1",
+        "electronics_tray-1",
+        "electronics_box-1",
+        "imu-1",
+        "battery_hatch_cover-1",
+        "charging_contacts-1",
+        "lidar-1",
+        "ultrasonic_array-1",
+        "bumpers-1",
+        "battery_connector-1",
+        "bumper_strips-1",
+        "estop-1",
+        "handles-1",
+        "lidar_guard-1",
+        "cable_gland-1",
+        "mast_doubler-1",
+        "drive_module-2/bearing_housing-1",
+        "drive_module-2/motor_tail_bracket-1",
+        "drive_module-2/bearing_6202-1",
+        "drive_module-2/gearmotor-1",
+        "access_panel-1",
+        "drive_module-1/bearing_housing-1",
+        "drive_module-1/motor_tail_bracket-1",
+        "drive_module-1/bearing_6202-1",
+        "drive_module-1/gearmotor-1",
+        "lid_doubler-1",
+        "lidar_bulkhead-1",
+        "drive_module-4/bearing_housing-1",
+        "drive_module-4/motor_tail_bracket-1",
+        "drive_module-4/bearing_6202-1",
+        "drive_module-4/gearmotor-1",
+        "drive_module-3/bearing_housing-1",
+        "drive_module-3/motor_tail_bracket-1",
+        "drive_module-3/bearing_6202-1",
+        "drive_module-3/gearmotor-1"
+      ]
+    },
+    "head_link": {
+      "mass": 1.2,
+      "com": [
+        -0.0003167637961673242,
+        -0.00019187369268242917,
+        0.0
+      ],
+      "inertia": {
+        "ixx": 0.003318109698385867,
+        "iyy": 0.0022808236030945842,
+        "izz": 0.0040562096816169355,
+        "ixy": 2.0042302176518425e-05,
+        "ixz": -3.2485486648147567e-19,
+        "iyz": -3.5510234128713756e-20
+      },
+      "mesh": "head_link.stl",
+      "triangles": 1028,
+      "bbox": [
+        [
+          -0.06299999833106995,
+          -0.07999999821186066,
+          -0.04500001668930054
+        ],
+        [
+          0.08700000017881393,
+          0.0860000029206276,
+          0.04499995708465576
+        ]
+      ],
+      "parts": [
+        "sensor_head-1"
+      ]
+    },
+    "left_front_wheel": {
+      "mass": 1.4259087133744925,
+      "com": [
+        0.0,
+        -0.0038078817867694785,
+        0.0
+      ],
+      "inertia": {
+        "ixx": 0.0036659208901411947,
+        "iyy": 0.006085056408074429,
+        "izz": 0.0036659208901411934,
+        "ixy": 7.534695743659454e-21,
+        "ixz": 1.974938522176202e-36,
+        "iyz": 1.899669794500022e-35
+      },
+      "mesh": "left_front_wheel.stl",
+      "triangles": 1532,
+      "bbox": [
+        [
+          -0.10000000149011612,
+          -0.09000000357627869,
+          -0.09965845197439194
+        ],
+        [
+          0.10000000149011609,
+          0.029999999329447746,
+          0.09965845197439194
+        ]
+      ],
+      "parts": [
+        "drive_module-1/drive_shaft-1",
+        "drive_module-1/wheel_hub-1",
+        "drive_module-1/wheel-1"
+      ]
+    },
+    "left_rear_wheel": {
+      "mass": 1.4259087133744925,
+      "com": [
+        0.0,
+        -0.0038078817867694785,
+        0.0
+      ],
+      "inertia": {
+        "ixx": 0.0036659208901411947,
+        "iyy": 0.006085056408074429,
+        "izz": 0.0036659208901411934,
+        "ixy": 7.534695743659454e-21,
+        "ixz": 1.974938522176202e-36,
+        "iyz": 1.899669794500022e-35
+      },
+      "mesh": "left_rear_wheel.stl",
+      "triangles": 1532,
+      "bbox": [
+        [
+          -0.10000000149011609,
+          -0.09000000357627869,
+          -0.09965845197439194
+        ],
+        [
+          0.10000000149011612,
+          0.029999999329447746,
+          0.09965845197439194
+        ]
+      ],
+      "parts": [
+        "drive_module-2/drive_shaft-1",
+        "drive_module-2/wheel_hub-1",
+        "drive_module-2/wheel-1"
+      ]
+    },
+    "mast_link": {
+      "mass": 2.009756593887042,
+      "com": [
+        -0.0009445632809208081,
+        -6.859318604891552e-19,
+        0.47532448114688
+      ],
+      "inertia": {
+        "ixx": 0.08686379430238628,
+        "iyy": 0.08697099853440436,
+        "izz": 0.001964667877714409,
+        "ixy": 1.7808759387878937e-20,
+        "ixz": 2.150145494196936e-05,
+        "iyz": -7.069706861656907e-19
+      },
+      "mesh": "mast_link.stl",
+      "triangles": 1404,
+      "bbox": [
+        [
+          -0.06600000441074372,
+          -0.054999999701976776,
+          0.0030000066757202015
+        ],
+        [
+          0.054955395758152004,
+          0.054999999701976776,
+          0.6330000019073486
+        ]
+      ],
+      "parts": [
+        "mast_tube-1",
+        "pan_housing-1",
+        "status_light-1",
+        "antenna_mount-1"
+      ]
+    },
+    "pan_link": {
+      "mass": 0.7759987967367583,
+      "com": [
+        -1.4356334792059624e-12,
+        0.007337381482235812,
+        0.05957902895410372
+      ],
+      "inertia": {
+        "ixx": 0.003963101832706285,
+        "iyy": 0.001021805521735875,
+        "izz": 0.003543783177883547,
+        "ixy": 5.494455827575962e-13,
+        "ixz": 9.859370659797441e-13,
+        "iyz": -0.00010281732230936662
+      },
+      "mesh": "pan_link.stl",
+      "triangles": 576,
+      "bbox": [
+        [
+          -0.044963498711586,
+          -0.10000000149011612,
+          0.03300000190734864
+        ],
+        [
+          0.044963504076004024,
+          0.1120000034570694,
+          0.14999998569488526
+        ]
+      ],
+      "parts": [
+        "tilt_yoke-1",
+        "pan_rotor-1",
+        "pt_cable-1"
+      ]
+    },
+    "right_front_wheel": {
+      "mass": 1.4259087133744925,
+      "com": [
+        0.0,
+        0.0038078817867694785,
+        0.0
+      ],
+      "inertia": {
+        "ixx": 0.0036659208901411947,
+        "iyy": 0.006085056408074429,
+        "izz": 0.0036659208901411934,
+        "ixy": -3.111718863145019e-19,
+        "ixz": -1.9749385221762048e-36,
+        "iyz": -1.899669794500022e-35
+      },
+      "mesh": "right_front_wheel.stl",
+      "triangles": 1532,
+      "bbox": [
+        [
+          -0.10000000149011612,
+          -0.029999999329447746,
+          -0.09965845197439194
+        ],
+        [
+          0.10000000149011609,
+          0.09000000357627869,
+          0.09965845197439194
+        ]
+      ],
+      "parts": [
+        "drive_module-3/drive_shaft-1",
+        "drive_module-3/wheel_hub-1",
+        "drive_module-3/wheel-1"
+      ]
+    },
+    "right_rear_wheel": {
+      "mass": 1.4259087133744925,
+      "com": [
+        0.0,
+        0.0038078817867694785,
+        0.0
+      ],
+      "inertia": {
+        "ixx": 0.0036659208901411947,
+        "iyy": 0.006085056408074429,
+        "izz": 0.0036659208901411934,
+        "ixy": -3.111718863145019e-19,
+        "ixz": -1.9749385221762048e-36,
+        "iyz": -1.899669794500022e-35
+      },
+      "mesh": "right_rear_wheel.stl",
+      "triangles": 1532,
+      "bbox": [
+        [
+          -0.10000000149011609,
+          -0.029999999329447746,
+          -0.09965845197439194
+        ],
+        [
+          0.10000000149011612,
+          0.09000000357627869,
+          0.09965845197439194
+        ]
+      ],
+      "parts": [
+        "drive_module-4/drive_shaft-1",
+        "drive_module-4/wheel_hub-1",
+        "drive_module-4/wheel-1"
+      ]
+    }
+  }
+}

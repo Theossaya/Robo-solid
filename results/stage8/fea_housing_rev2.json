@@ -1,0 +1,489 @@
+{
+  "date": "2026-11-13",
+  "load_source": "calculations/structures.py (results/stage8/hand_calcs.json)",
+  "n_z": 4.1859066423892015,
+  "model": "cad/fea/housing_fea.SLDPRT",
+  "bodies": [
+    "wall_patch",
+    "housing"
+  ],
+  "loads": {
+    "bearing_n": 1189.8557770117097,
+    "gearbox_reaction_n": 773.4062550576114,
+    "torque_nm": 24.0
+  },
+  "runs": [
+    {
+      "case": "LC3",
+      "support": "tub wall patch, outer rim fixed",
+      "mesh": {
+        "element_size_mm": 3.0,
+        "nodes": 53770,
+        "elements": 31736
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "housing": "6061-T6 (SS) (part material; not readable through the API)",
+        "wall_patch": "6061-T6 (SS) (part material; not readable through the API)"
+      },
+      "peak": {
+        "max_pa": 12176282.0,
+        "max_node": 47914
+      },
+      "max_displacement_m": 1.4049464880372398e-05,
+      "reaction_sum_sw_n": [
+        -0.005452121316920966,
+        -416.3621282610111,
+        0.06704847095534205
+      ],
+      "bodies": {
+        "wall_patch": {
+          "max_von_mises_pa": 12176282.0,
+          "nodes": 11580,
+          "top_faces": [
+            {
+              "max_pa": 12176282.0,
+              "bbox_sw_m": [
+                -0.06,
+                -0.06,
+                0.05,
+                0.06,
+                0.06,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 10188597.0,
+              "bbox_sw_m": [
+                -0.06,
+                -0.06,
+                0.0525,
+                0.06,
+                0.06,
+                0.0525
+              ]
+            },
+            {
+              "max_pa": 7832721.5,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.0512,
+                0.0225,
+                0.0225,
+                0.0525
+              ]
+            }
+          ]
+        },
+        "housing": {
+          "max_von_mises_pa": 11290558.0,
+          "nodes": 10772,
+          "top_faces": [
+            {
+              "max_pa": 11290558.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.051,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            },
+            {
+              "max_pa": 10416267.0,
+              "bbox_sw_m": [
+                -0.035,
+                -0.035,
+                0.05,
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 10416267.0,
+              "bbox_sw_m": [
+                -0.035,
+                -0.035,
+                0.044,
+                0.035,
+                0.035,
+                0.05
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "wall_patch": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 16.01474078869067,
+          "intended": "5052-H32",
+          "fos_intended": 16.01474078869067
+        },
+        "housing": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 24.356634986508194,
+          "intended": "6061-T6",
+          "fos_intended": 24.356634986508194
+        }
+      }
+    },
+    {
+      "case": "LC3",
+      "support": "tub wall patch, outer rim fixed",
+      "mesh": {
+        "element_size_mm": 2.0,
+        "nodes": 135156,
+        "elements": 84298
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "housing": "6061-T6 (SS)",
+        "wall_patch": "6061-T6 (SS) (part material; not readable through the API)"
+      },
+      "peak": {
+        "max_pa": 15165285.0,
+        "max_node": 64854
+      },
+      "max_displacement_m": 1.447398062737193e-05,
+      "reaction_sum_sw_n": [
+        -0.01885489088454051,
+        -416.5051595834084,
+        -0.0017730935069266707
+      ],
+      "bodies": {
+        "wall_patch": {
+          "max_von_mises_pa": 14258524.0,
+          "nodes": 26444,
+          "top_faces": [
+            {
+              "max_pa": 14258524.0,
+              "bbox_sw_m": [
+                -0.06,
+                -0.06,
+                0.05,
+                0.06,
+                0.06,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 10937606.0,
+              "bbox_sw_m": [
+                -0.06,
+                -0.06,
+                0.0525,
+                0.06,
+                0.06,
+                0.0525
+              ]
+            },
+            {
+              "max_pa": 9090972.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.0512,
+                0.0225,
+                0.0225,
+                0.0525
+              ]
+            }
+          ]
+        },
+        "housing": {
+          "max_von_mises_pa": 15165285.0,
+          "nodes": 18380,
+          "top_faces": [
+            {
+              "max_pa": 15165285.0,
+              "bbox_sw_m": [
+                -0.035,
+                -0.035,
+                0.05,
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 15165285.0,
+              "bbox_sw_m": [
+                -0.035,
+                -0.035,
+                0.044,
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 9930601.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.051,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "wall_patch": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 13.676029861155333,
+          "intended": "5052-H32",
+          "fos_intended": 13.676029861155333
+        },
+        "housing": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 18.133520075620076,
+          "intended": "6061-T6",
+          "fos_intended": 18.133520075620076
+        }
+      }
+    },
+    {
+      "case": "LC3",
+      "support": "tub wall patch, outer rim fixed",
+      "mesh": {
+        "element_size_mm": 1.4,
+        "nodes": 307185,
+        "elements": 198125
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "housing": "6061-T6 (SS)",
+        "wall_patch": "6061-T6 (SS)"
+      },
+      "peak": {
+        "max_pa": 18014522.0,
+        "max_node": 146095
+      },
+      "max_displacement_m": 1.4595239917980507e-05,
+      "reaction_sum_sw_n": [
+        0.005618790819426067,
+        -416.4458917203592,
+        -0.0104714386689011
+      ],
+      "bodies": {
+        "wall_patch": {
+          "max_von_mises_pa": 16858456.0,
+          "nodes": 53436,
+          "top_faces": [
+            {
+              "max_pa": 16858456.0,
+              "bbox_sw_m": [
+                -0.06,
+                -0.06,
+                0.05,
+                0.06,
+                0.06,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 10981181.0,
+              "bbox_sw_m": [
+                -0.06,
+                -0.06,
+                0.0525,
+                0.06,
+                0.06,
+                0.0525
+              ]
+            },
+            {
+              "max_pa": 10583940.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.0512,
+                0.0225,
+                0.0225,
+                0.0525
+              ]
+            }
+          ]
+        },
+        "housing": {
+          "max_von_mises_pa": 18014522.0,
+          "nodes": 32324,
+          "top_faces": [
+            {
+              "max_pa": 18014522.0,
+              "bbox_sw_m": [
+                -0.035,
+                -0.035,
+                0.05,
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 18014522.0,
+              "bbox_sw_m": [
+                -0.035,
+                -0.035,
+                0.044,
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 9743572.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.051,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "wall_patch": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 11.566895568609604,
+          "intended": "5052-H32",
+          "fos_intended": 11.566895568609604
+        },
+        "housing": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 15.265461942315206,
+          "intended": "6061-T6",
+          "fos_intended": 15.265461942315206
+        }
+      }
+    },
+    {
+      "case": "LC3",
+      "support": "tub wall patch, outer rim fixed",
+      "mesh": {
+        "element_size_mm": 1.0,
+        "nodes": 741369,
+        "elements": 493689
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "housing": "6061-T6 (SS)",
+        "wall_patch": "6061-T6 (SS) (part material; not readable through the API)"
+      },
+      "peak": {
+        "max_pa": 19622338.0,
+        "max_node": 175211
+      },
+      "max_displacement_m": 1.469812195864506e-05,
+      "reaction_sum_sw_n": [
+        0.025126253407506738,
+        -416.45299060902107,
+        0.018129313946701586
+      ],
+      "bodies": {
+        "wall_patch": {
+          "max_von_mises_pa": 19129304.0,
+          "nodes": 105020,
+          "top_faces": [
+            {
+              "max_pa": 19129304.0,
+              "bbox_sw_m": [
+                -0.06,
+                -0.06,
+                0.05,
+                0.06,
+                0.06,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 14755988.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.0512,
+                0.0225,
+                0.0225,
+                0.0525
+              ]
+            },
+            {
+              "max_pa": 14755988.0,
+              "bbox_sw_m": [
+                -0.06,
+                -0.06,
+                0.0525,
+                0.06,
+                0.06,
+                0.0525
+              ]
+            }
+          ]
+        },
+        "housing": {
+          "max_von_mises_pa": 19622338.0,
+          "nodes": 61908,
+          "top_faces": [
+            {
+              "max_pa": 19622338.0,
+              "bbox_sw_m": [
+                -0.035,
+                -0.035,
+                0.05,
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 19622338.0,
+              "bbox_sw_m": [
+                -0.035,
+                -0.035,
+                0.044,
+                0.035,
+                0.035,
+                0.05
+              ]
+            },
+            {
+              "max_pa": 10042326.0,
+              "bbox_sw_m": [
+                -0.0225,
+                -0.0225,
+                0.051,
+                0.0225,
+                0.0225,
+                0.07
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "wall_patch": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 10.193784363508469,
+          "intended": "5052-H32",
+          "fos_intended": 10.193784363508469
+        },
+        "housing": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 14.014639845669766,
+          "intended": "6061-T6",
+          "fos_intended": 14.014639845669766
+        }
+      }
+    }
+  ]
+}

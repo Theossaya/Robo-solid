@@ -1,0 +1,162 @@
+{
+  "design_mass": {
+    "cad_kg": 28.831027663586344,
+    "spare_payload_kg": 11.0,
+    "design_kg": 39.83102766358634,
+    "x_cg_m": -0.013139177453489376,
+    "z_cg_m": 0.2627035213526922,
+    "iyy_cg_kgm2": 3.0388562554057077,
+    "payload_z_m": 0.325
+  },
+  "mass_groups_kg": {
+    "head": 3.376,
+    "mast": 0.6083,
+    "lid": 1.6785,
+    "deck_kit": 1.0565,
+    "interior": 5.6625,
+    "tub_fittings": 1.3296000000000001,
+    "tub": 3.9454,
+    "drive_modules": 11.1744
+  },
+  "vertical_factor": {
+    "speed_mps": 0.4,
+    "edge_speed_limit_mps": 0.7672027111526654,
+    "leaves_edge": false,
+    "landing_vz_mps": 0.32,
+    "front": {
+      "m_eff_per_wheel_kg": 20.78044076627626,
+      "static_wheel_load_n": 91.5736507169122,
+      "peak_wheel_load_n": 383.32129060225486,
+      "factor": 4.185934355584903
+    },
+    "rear": {
+      "m_eff_per_wheel_kg": 22.02650491062556,
+      "static_wheel_load_n": 103.79753997297884,
+      "peak_wheel_load_n": 404.16492188040615,
+      "factor": 3.8937813168368023
+    },
+    "n_z": 4.185934355584903
+  },
+  "sensitivity": {
+    "free_rolling_pivot": 3.5188089017956035,
+    "effective_mass_x1.5": 4.901956762592876,
+    "max_speed_step_down_misuse": {
+      "speed_mps": 1.0,
+      "edge_speed_limit_mps": 0.7672027111526654,
+      "leaves_edge": true,
+      "landing_vz_mps": 0.885889383614004,
+      "front": {
+        "m_eff_per_wheel_kg": 20.78044076627626,
+        "static_wheel_load_n": 91.5736507169122,
+        "peak_wheel_load_n": 899.2490784321204,
+        "factor": 9.81995444532434
+      },
+      "rear": {
+        "m_eff_per_wheel_kg": 22.02650491062556,
+        "static_wheel_load_n": 103.79753997297884,
+        "peak_wheel_load_n": 935.3358987721131,
+        "factor": 9.011156709644611
+      },
+      "n_z": 9.81995444532434
+    }
+  },
+  "load_cases": {
+    "LC1": {
+      "vertical_g": 4.185934355584903,
+      "horizontal_g": 0.7,
+      "direction": "forward"
+    },
+    "LC2": {
+      "vertical_g": 4.185934355584903,
+      "horizontal_g": 0.5,
+      "direction": "left"
+    },
+    "LC3": {
+      "torque": "peak motor torque x gear ratio",
+      "with": "LC1 wheel load"
+    }
+  },
+  "mast": {
+    "tube_length_m": 0.591,
+    "section": {
+      "area_m2": 0.0003015928947446207,
+      "i_m4": 8.700955013382299e-08,
+      "z_m3": 3.4803820053529197e-06,
+      "j_m4": 1.7401910026764598e-07
+    },
+    "head_kg": 3.376,
+    "tube_kg": 0.48125178214399117,
+    "cases": {
+      "LC1": {
+        "horizontal_accel_mps2": 6.867,
+        "base_moment_nm": 16.39324507444891,
+        "axial_n": 158.39424900710293,
+        "root_stress_pa": 5235377.806219638,
+        "readout_section_moment_nm": 13.772429294161485,
+        "readout_section_stress_pa": 4471265.199885239,
+        "tip_deflection_m": 0.0003298088172154933,
+        "fos_welded_6061_t6": 19.673842807989104
+      },
+      "LC2": {
+        "horizontal_accel_mps2": 4.905,
+        "base_moment_nm": 11.70946076746351,
+        "axial_n": 158.39424900710293,
+        "root_stress_pa": 3889610.502578367,
+        "readout_section_moment_nm": 9.837449495829635,
+        "readout_section_stress_pa": 3340647.9882458993,
+        "tip_deflection_m": 0.00023557772658249526,
+        "fos_welded_6061_t6": 26.480800566463603
+      }
+    },
+    "f1_hz_rigid_base": 21.079011861869716,
+    "note": "rigid base: the lid's flexibility under the flange lowers the real frequency and raises the tip deflection (the FEA includes it)"
+  },
+  "drive": {
+    "z_m": {
+      "wall": 0.04999999999999999,
+      "bearing": 0.05949999999999999,
+      "boss_end": 0.06999999999999999,
+      "gearbox_support": 0.07999999999999999
+    },
+    "design_wheel_load_n": 408.90548960017213,
+    "bearing_load_n": 1595.7287399031109,
+    "gearbox_output_radial_n": 1186.8232503029385,
+    "bearing_load_ratio": 3.9024390243902443,
+    "gearbox_load_ratio": 2.902439024390244,
+    "static_gearbox_output_radial_n": 283.52648404996376,
+    "reaction_torque_nm": 24.0,
+    "shaft": {
+      "bending_nm": 24.329876631210237,
+      "sigma_pa": 73428766.9223936,
+      "tau_pa": 36216591.49468908,
+      "von_mises_pa": 96574884.46911423,
+      "fos_plain_carbon_steel": 2.2842377830703016,
+      "rotating_bending_normal_running_pa": 17541786.536720153
+    },
+    "housing": {
+      "root_moment_nm": 20.445274480008603,
+      "boss_bending_pa": 3604393.6575108375,
+      "boss_torsion_pa": 2115536.4743291945,
+      "flange_bending_estimate_pa": 24103455.528621845,
+      "fos_flange_6061_t6": 11.409152504023707
+    },
+    "bearing_6202_static_rating_n": 3750.0,
+    "note": "the gearbox output carries 2.9x the wheel load; its radial rating must be checked at gearmotor selection"
+  },
+  "tub": {
+    "section": {
+      "i_m4": 8.052319598454303e-06,
+      "neutral_axis_above_floor_m": 0.052217741935483876,
+      "z_min_m3": 5.4487728797180545e-05
+    },
+    "sprung_kg": 28.65662766358634,
+    "midspan_moment_nm": 35.30268653082563,
+    "global_bending_pa": 647901.597481383,
+    "fos_global_welded": 100.3238767317096,
+    "wall_moment_per_wheel_nm": 20.445274480008603,
+    "wall_bending_strip_estimate_pa": 280392335.7258322,
+    "fos_wall_strip_welded": 0.23181803394068887,
+    "note": "the strip estimate puts the whole overhung wheel moment into a 70 mm wide strip of the 2.5 mm wall (no help from the floor below the flange or from the boss in the bore): an upper bound; the FEA resolves it"
+  },
+  "min_factor_of_safety": 1.5
+}

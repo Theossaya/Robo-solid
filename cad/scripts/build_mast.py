@@ -20,12 +20,22 @@ def mast(sw):
     p = Part(sw, "mast_tube")
     pl = p.plane("Top Plane", LID_TOP, "LidTop")
     # base flange and tube as separate bodies (welded joint), so audits see the tube's true section
+    # F3 (D-113): the tube slip-fits in the flange bore with a radial root gap and is joined by a fillet weld all round
+    # on top (a separate body, so audits and the FEA see the weld); the tube end and the flange both bear on the lid
+    gap, leg = L("mast_tube_flange_bore_gap"), L("mast_tube_weld_leg")
+    ro = L("mast_tube_od") / 2
     p.disc(pl, MX, 0, L("mast_tube_base_flange_diameter") / 2, L("mast_tube_base_flange_thickness"),
-           r_in=L("mast_tube_od") / 2, d_out_expr='"mast_tube_base_flange_diameter"',
+           r_in=ro + gap, d_out_expr='"mast_tube_base_flange_diameter"',
            depth_expr='"mast_tube_base_flange_thickness"')
-    p.disc(pl, MX, 0, L("mast_tube_od") / 2, PAN_Z - LID_TOP, r_in=L("mast_tube_od") / 2 - L("mast_tube_wall"),
+    p.disc(pl, MX, 0, ro, PAN_Z - LID_TOP, r_in=ro - L("mast_tube_wall"),
            d_out_expr='"mast_tube_od"', depth_expr='"mast_height_above_deck" - "lid_thickness"', merge=False)
-    p.material("6061 Alloy")
+    z_ft = LID_TOP + L("mast_tube_base_flange_thickness")
+    p.sketch_on("Front Plane")                          # Front Plane sketch (u, v) = robot (x, z); tube axis u = MX
+    p.polygon([(MX + ro, z_ft), (MX + ro + leg, z_ft), (MX + ro, z_ft + leg)])
+    p.centerline((MX, z_ft - 0.01), (MX, z_ft + 0.02))
+    p.close_sketch()
+    p.revolve(merge=False)
+    p.material("6061-T6 (SS)")
     return p
 
 
@@ -74,7 +84,7 @@ def tilt_yoke(sw):
     p.dim_circle(c, (MX, TILT_Z), L("tilt_yoke_cable_bore") / 2, '"tilt_yoke_cable_bore"')
     p.close_sketch()
     p.cut(t + 0.004, both=True)
-    p.material("6061 Alloy")
+    p.material("6061-T6 (SS)")
     return p
 
 

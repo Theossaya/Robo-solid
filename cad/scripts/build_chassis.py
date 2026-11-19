@@ -27,6 +27,17 @@ def tub(sw):
         p.dim_circle(c, (sx * wb / 2, r), L("bearing_housing_boss_diameter") / 2, '"bearing_housing_boss_diameter"')
     p.close_sketch()
     p.cut(two_sided=True)
+    # F3 (D-113): 45 deg chamfer on the outer edge of each bore, so the bearing housing's boss fillet seats clear of
+    # the wall. Revolve cut about each axle line, on a plane through it (both walls in one sketch).
+    c = L("bearing_bore_chamfer")
+    rb = L("bearing_housing_boss_diameter") / 2
+    for i, sx in enumerate((1, -1)):
+        p.sketch_on(p.plane("Right Plane", sx * wb / 2, f"BoreChamfer{i}"))
+        for su in (1, -1):                           # Right Plane sketch u runs along SW Z (both walls, symmetric)
+            p.polygon([(su * cw / 2, r + rb), (su * cw / 2, r + rb + c), (su * (cw / 2 - c), r + rb)])
+        p.centerline((-cw, r), (cw, r))
+        p.close_sketch()
+        p.revolve(cut=True)
 
     # Battery hatch in the LEFT wall (robot +y = SolidWorks -Z): battery slides out sideways
     hw = L("battery_envelope_x") + 2 * L("battery_hatch_clearance")
@@ -34,6 +45,7 @@ def tub(sw):
     p.sketch_on("Front Plane")
     segs = p.rect(0, gc + t + hh / 2, hw, hh)
     p.dim_rect(segs, '"battery_envelope_x" + 2 * "battery_hatch_clearance"', '"battery_hatch_height"')
+    p.fillet_rect_corners(segs, L("battery_hatch_corner_radius"))   # F3 (D-113): no sharp internal corners
     p.close_sketch()
     # NB: a Front-Plane cut with reverse=False goes towards -Z (robot left); verified by
     # check_tub_hatch.py (left outer wall loses the hatch area).
@@ -78,7 +90,7 @@ def access_panel(sw):
     gpl = p.plane("Top Plane", lid_top, "GasketBase")
     p.sketch_on(gpl)
     p.rect((px0 + px1) / 2, 0.0, px1 - px0, 2 * py)
-    p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy)
+    p.fillet_rect_corners(p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy), L("access_panel_opening_corner_radius"))   # D-116
     p.close_sketch()
     p.extrude(gk, merge=False)
     ppl = p.plane("Top Plane", lid_top + gk, "PanelBase")
@@ -102,7 +114,7 @@ def lid_doubler(sw):
     pl = p.plane("Top Plane", deck - t, "DoublerBase")
     p.sketch_on(pl)
     p.rect((px0 + px1) / 2, 0.0, px1 - px0, 2 * py)
-    p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy)
+    p.fillet_rect_corners(p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy), L("access_panel_opening_corner_radius"))   # D-116
     p.close_sketch()
     p.extrude(t, merge=False)
     p.sketch_on(p.plane("Top Plane", deck - t / 2, "DoublerMid"))
@@ -185,7 +197,7 @@ def lid(sw):
     p.circle(L("lidar_bulkhead_x"), L("lidar_bulkhead_y"), L("lidar_bulkhead_hole") / 2)
     # A1: electronics access opening + 8 panel screw holes (clinch nuts in the doubler)
     x0, x1, oy = access_opening()
-    p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy)
+    p.fillet_rect_corners(p.rect((x0 + x1) / 2, 0.0, x1 - x0, oy), L("access_panel_opening_corner_radius"))   # D-116: no sharp corners
     for x, y in access_panel_screws():
         p.circle(x, y, L("access_panel_screw_hole") / 2)
     # M5 clearance holes into the tub wall flange line, 10 around the edge
@@ -232,11 +244,32 @@ def electronics(sw):
     return p
 
 
+def mast_doubler(sw):
+    """F4 (D-114): 5052 plate under the lid around the mast base, clamped with the lid by the mast-flange bolts, so the
+    mast moment spreads over a stiffer region of the deck. Clear of the A1 opening frame, the lid edge bolts and the
+    harness gland (clearance hole); corners rounded."""
+    p = Part(sw, "mast_doubler")
+    t = L("mast_doubler_thickness")
+    x0, x1, hw = L("mast_doubler_x_min"), L("mast_doubler_x_max"), L("mast_doubler_half_width")
+    deck = L("ground_clearance") + L("chassis_height")
+    p.sketch_on(p.plane("Top Plane", deck - t, "DoublerBase"))
+    segs = p.rect((x0 + x1) / 2, 0.0, x1 - x0, 2 * hw)
+    p.dim_rect(segs, '"mast_doubler_x_max" - "mast_doubler_x_min"', '2 * "mast_doubler_half_width"')
+    p.fillet_rect_corners(segs, L("mast_doubler_corner_radius"))
+    c = p.circle(L("mast_x"), 0.0, L("mast_doubler_hole_diameter") / 2)
+    p.dim_circle(c, (L("mast_x"), 0.0), L("mast_doubler_hole_diameter") / 2, '"mast_doubler_hole_diameter"')
+    p.close_sketch()
+    p.extrude(t, '"mast_doubler_thickness"')
+    p.material("5052-H32")
+    return p
+
+
 def main(only=None):
     sw = connect()
     out = ROOT / "cad" / "exports" / "chassis_report.json"
     report = json.loads(out.read_text()) if out.exists() else {}
-    for build in (tub, lid, tray, battery, electronics, hatch_cover, battery_connector, access_panel, lid_doubler):
+    for build in (tub, lid, tray, battery, electronics, hatch_cover, battery_connector, access_panel, lid_doubler,
+                  mast_doubler):
         if only and build.__name__ not in only:
             continue
         p = build(sw)

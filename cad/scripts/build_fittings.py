@@ -67,7 +67,7 @@ def handles(sw):
         for sy in (1, -1):                                         # legs
             p.block(pl, wall + sx * so / 2, yc + sy * (ln / 2 - bd / 2), so, bd, bd)
         p.block(pl, wall + sx * (so - bd / 2), yc, bd, ln, bd)     # grip bar
-    p.material("6061 Alloy")
+    p.material("6061-T6 (SS)")
     return p
 
 
@@ -111,7 +111,7 @@ def lidar_guard(sw):
     ppl = p.plane("Top Plane", LID_TOP, "PostBase")
     p.disc(ppl, lx - L("lidar_guard_post_radius"), 0, L("lidar_guard_post_diameter") / 2, cap_z - LID_TOP,
            d_out_expr='"lidar_guard_post_diameter"')
-    p.material("6061 Alloy")
+    p.material("6061-T6 (SS)")
     return p
 
 

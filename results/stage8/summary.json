@@ -1,0 +1,1565 @@
+{
+  "inputs": [
+    "results/stage8/hand_calcs.json",
+    "results/stage8/rev0/hand_calcs.json",
+    "results/stage8/rev0/fea_chassis_rev0x.json",
+    "results/stage8/fea_chassis_rev1_c2.json",
+    "results/stage8/fea_chassis_rev1_c3.json",
+    "results/stage8/fea_chassis_rev1_g1.json",
+    "results/stage8/fea_chassis_rev1_k.json",
+    "results/stage8/fea_chassis_rev1_lc1.json",
+    "results/stage8/fea_chassis_rev1_lc2.json",
+    "results/stage8/fea_housing.json",
+    "results/stage8/rev0/fea_housing.json",
+    "results/stage8/fea_chassis_rev2_c2.json",
+    "results/stage8/fea_chassis_rev2_c3.json",
+    "results/stage8/fea_chassis_rev2_lc1.json",
+    "results/stage8/fea_chassis_rev2_lc2.json",
+    "results/stage8/fea_housing_rev2.json"
+  ],
+  "note": "rev0 FEA loads used the rev0 design mass (39.83 kg, results/stage8/rev0/hand_calcs.json); rev1 includes the 0.73 kg doubler (40.56 kg). The hand-calculation comparisons for rev0 use the rev1 hand values (head and mast loads are unchanged by the doubler)",
+  "mast_section": {
+    "rev0": {
+      "LC1": {
+        "hand_bending_mpa": 3.9571602407376916,
+        "hand_axial_mpa": -0.514101555488978,
+        "hand_total_mpa": 4.471261796226669,
+        "fea_bending_mpa": 4.373213375,
+        "fea_axial_mpa": -0.455269625,
+        "fea_sy_max_mpa": 3.91794375,
+        "fea_sy_min_mpa": -4.828483,
+        "fea_von_mises_max_mpa": 5.082577,
+        "bending_ratio_fea_over_hand": 1.1051393193480454,
+        "axial_ratio_fea_over_hand": 0.8855636014697115,
+        "von_mises_over_sy_max": 1.0526239814865248,
+        "compressive_fibre_hand_mpa": -4.471261796226669,
+        "compressive_fibre_fea_mpa": -4.828483
+      },
+      "LC2": {
+        "hand_bending_mpa": 2.826543029098351,
+        "hand_axial_mpa": -0.514101555488978,
+        "hand_total_mpa": 3.340644584587329,
+        "fea_bending_mpa": 3.04636825,
+        "fea_axial_mpa": -0.57037625,
+        "fea_sy_max_mpa": 2.475992,
+        "fea_sy_min_mpa": -3.6167445,
+        "fea_von_mises_max_mpa": 3.46103075,
+        "bending_ratio_fea_over_hand": 1.0777717581648745,
+        "axial_ratio_fea_over_hand": 1.1094622140512636,
+        "von_mises_over_sy_max": 0.956946433456939,
+        "compressive_fibre_hand_mpa": -3.340644584587329,
+        "compressive_fibre_fea_mpa": -3.6167445
+      },
+      "KX": {
+        "hand_bending_mpa": 16.23385016733838,
+        "fea_bending_mpa": 16.6085185,
+        "fea_axial_mpa": 0.4018575,
+        "bending_ratio_fea_over_hand": 1.0230794499640898
+      },
+      "KY": {
+        "hand_bending_mpa": 16.23385016733838,
+        "fea_bending_mpa": 16.256006,
+        "fea_axial_mpa": 0.008762,
+        "bending_ratio_fea_over_hand": 1.0013647922355593
+      },
+      "G1": {
+        "hand_axial_mpa": -0.12281725308511486,
+        "fea_axial_mpa": -0.121386001953125,
+        "fea_nonuniform_half_range_mpa": 0.093267748046875,
+        "scaled_to_n_z_mpa": 0.39041008607009653
+      }
+    },
+    "rev1": {
+      "LC1": {
+        "hand_bending_mpa": 3.9571602407376916,
+        "hand_axial_mpa": -0.514101555488978,
+        "hand_total_mpa": 4.471261796226669,
+        "fea_bending_mpa": 4.289669875,
+        "fea_axial_mpa": -0.442862625,
+        "fea_sy_max_mpa": 3.84680725,
+        "fea_sy_min_mpa": -4.7325325,
+        "fea_von_mises_max_mpa": 4.972757,
+        "bending_ratio_fea_over_hand": 1.0840273362799993,
+        "axial_ratio_fea_over_hand": 0.8614302374144338,
+        "von_mises_over_sy_max": 1.0507602430622505,
+        "compressive_fibre_hand_mpa": -4.471261796226669,
+        "compressive_fibre_fea_mpa": -4.7325325
+      },
+      "LC2": {
+        "hand_bending_mpa": 2.826543029098351,
+        "hand_axial_mpa": -0.514101555488978,
+        "hand_total_mpa": 3.340644584587329,
+        "fea_bending_mpa": 3.017086625,
+        "fea_axial_mpa": -0.555684125,
+        "fea_sy_max_mpa": 2.4614025,
+        "fea_sy_min_mpa": -3.57277075,
+        "fea_von_mises_max_mpa": 3.4170035,
+        "bending_ratio_fea_over_hand": 1.0674122395944672,
+        "axial_ratio_fea_over_hand": 1.0808839597294577,
+        "von_mises_over_sy_max": 0.9564015547317163,
+        "compressive_fibre_hand_mpa": -3.340644584587329,
+        "compressive_fibre_fea_mpa": -3.57277075
+      },
+      "KX": {
+        "hand_bending_mpa": 16.23385016733838,
+        "fea_bending_mpa": 16.3257655,
+        "fea_axial_mpa": 0.4507185,
+        "bending_ratio_fea_over_hand": 1.0056619552179031
+      },
+      "KY": {
+        "hand_bending_mpa": 16.23385016733838,
+        "fea_bending_mpa": 16.2347885,
+        "fea_axial_mpa": 0.0434245,
+        "bending_ratio_fea_over_hand": 1.0000578009931067
+      },
+      "G1": {
+        "hand_axial_mpa": -0.12281725308511486,
+        "fea_axial_mpa": -0.1203913837890625,
+        "fea_nonuniform_half_range_mpa": 0.0909079287109375,
+        "scaled_to_n_z_mpa": 0.3805321026369573
+      }
+    }
+  },
+  "kinematics": {
+    "rev0": {
+      "LC1": {
+        "top_translation_mm": [
+          9.5034,
+          0.1657,
+          -1.8112
+        ],
+        "top_rel_tub_translation_mm": [
+          9.5011,
+          0.1645,
+          -1.8093
+        ],
+        "top_rotation_deg": {
+          "roll": -0.01585,
+          "pitch": 0.88912
+        },
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.01582,
+          "pitch": 0.88898
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.01529,
+          "pitch": 0.85088
+        },
+        "tube_bending_rotation_deg": {
+          "roll": -0.00053,
+          "pitch": 0.0381
+        },
+        "tub_rotation_deg": {
+          "roll": -2e-05,
+          "pitch": 0.00014
+        },
+        "max_resultant_displacement_mm": 9.759734384715557
+      },
+      "LC2": {
+        "top_translation_mm": [
+          3.9276,
+          2.6721,
+          -1.4299
+        ],
+        "top_rel_tub_translation_mm": [
+          3.9262,
+          2.6656,
+          -1.4283
+        ],
+        "top_rotation_deg": {
+          "roll": -0.2686,
+          "pitch": 0.36024
+        },
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.26852,
+          "pitch": 0.36012
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.21758,
+          "pitch": 0.36954
+        },
+        "tube_bending_rotation_deg": {
+          "roll": -0.05094,
+          "pitch": -0.00941
+        },
+        "tub_rotation_deg": {
+          "roll": -8e-05,
+          "pitch": 0.00012
+        },
+        "max_resultant_displacement_mm": 5.022733006626368
+      },
+      "G1": {
+        "top_translation_mm": [
+          0.9218,
+          0.0313,
+          -0.3371
+        ],
+        "top_rel_tub_translation_mm": [
+          0.9215,
+          0.0315,
+          -0.3381
+        ],
+        "top_rotation_deg": {
+          "roll": -0.00299,
+          "pitch": 0.08455
+        },
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.00303,
+          "pitch": 0.08452
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.00446,
+          "pitch": 0.08566
+        },
+        "tube_bending_rotation_deg": {
+          "roll": 0.00143,
+          "pitch": -0.00114
+        },
+        "tub_rotation_deg": {
+          "roll": 4e-05,
+          "pitch": 3e-05
+        },
+        "max_resultant_displacement_mm": 0.9959181770682335
+      }
+    },
+    "rev1": {
+      "LC1": {
+        "top_translation_mm": [
+          2.3666,
+          0.0213,
+          -0.461
+        ],
+        "top_rel_tub_translation_mm": [
+          2.3656,
+          0.0204,
+          -0.4585
+        ],
+        "top_rotation_deg": {
+          "roll": -0.00202,
+          "pitch": 0.23375
+        },
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.00196,
+          "pitch": 0.23376
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.00321,
+          "pitch": 0.19459
+        },
+        "tube_bending_rotation_deg": {
+          "roll": 0.00125,
+          "pitch": 0.03916
+        },
+        "tub_rotation_deg": {
+          "roll": -6e-05,
+          "pitch": -1e-05
+        },
+        "max_resultant_displacement_mm": 2.4338169023394585
+      },
+      "LC2": {
+        "top_translation_mm": [
+          1.1282,
+          0.5832,
+          -0.3591
+        ],
+        "top_rel_tub_translation_mm": [
+          1.1293,
+          0.5796,
+          -0.3569
+        ],
+        "top_rotation_deg": {
+          "roll": -0.0684,
+          "pitch": 0.10317
+        },
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.0683,
+          "pitch": 0.10331
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.03037,
+          "pitch": 0.10952
+        },
+        "tube_bending_rotation_deg": {
+          "roll": -0.03793,
+          "pitch": -0.00621
+        },
+        "tub_rotation_deg": {
+          "roll": -0.0001,
+          "pitch": -0.00015
+        },
+        "max_resultant_displacement_mm": 1.5031486982479692
+      },
+      "G1": {
+        "top_translation_mm": [
+          0.2674,
+          0.0044,
+          -0.0852
+        ],
+        "top_rel_tub_translation_mm": [
+          0.2677,
+          0.0044,
+          -0.0852
+        ],
+        "top_rotation_deg": {
+          "roll": -0.00041,
+          "pitch": 0.02445
+        },
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.00042,
+          "pitch": 0.02449
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.00028,
+          "pitch": 0.02487
+        },
+        "tube_bending_rotation_deg": {
+          "roll": -0.00014,
+          "pitch": -0.00038
+        },
+        "tub_rotation_deg": {
+          "roll": 1e-05,
+          "pitch": -4e-05
+        },
+        "max_resultant_displacement_mm": 0.35478637437336147
+      }
+    }
+  },
+  "stiffness": {
+    "rev0": {
+      "m_eff_kg": 3.4915004277145583,
+      "probe_force_n": 100.0,
+      "KX": {
+        "head_translation_mm": 22.5715,
+        "head_rotation_deg": 2.1439,
+        "stiffness_n_per_m": 4430.3657266907385,
+        "rotation_deg_per_n": 0.021439,
+        "f1_estimate_hz": 5.669357858807168,
+        "relative_to_tub_mm": 22.5721,
+        "base_rotation_share": 0.8977564252063996
+      },
+      "KY": {
+        "head_translation_mm": 14.082,
+        "head_rotation_deg": 1.42464,
+        "stiffness_n_per_m": 7101.264024996449,
+        "rotation_deg_per_n": 0.0142464,
+        "f1_estimate_hz": 7.177643961360876,
+        "relative_to_tub_mm": 14.0832,
+        "base_rotation_share": 0.8017464061096138
+      }
+    },
+    "rev1": {
+      "m_eff_kg": 3.4915004277145583,
+      "probe_force_n": 100.0,
+      "KX": {
+        "head_translation_mm": 5.0397,
+        "head_rotation_deg": 0.53393,
+        "stiffness_n_per_m": 19842.450939540053,
+        "rotation_deg_per_n": 0.0053393,
+        "f1_estimate_hz": 11.998079615284677,
+        "relative_to_tub_mm": 5.0351,
+        "base_rotation_share": 0.6132639109995692
+      },
+      "KY": {
+        "head_translation_mm": 3.172,
+        "head_rotation_deg": 0.37887,
+        "stiffness_n_per_m": 31525.85119798234,
+        "rotation_deg_per_n": 0.0037887,
+        "f1_estimate_hz": 15.123332218424615,
+        "relative_to_tub_mm": 3.1701,
+        "base_rotation_share": 0.4048090374006916
+      }
+    }
+  },
+  "camera": {
+    "rev0": {
+      "stop_deceleration_mps2": 1.0,
+      "settle_s": 0.5,
+      "budget_deg": 0.109375,
+      "axes": {
+        "pitch (stop while driving forward)": {
+          "initial_rotation_deg": 0.072378064,
+          "f1_hz": 5.669357858807168,
+          "zeta_0.02": {
+            "residual_at_settle_deg": 0.05068788918954043,
+            "time_to_budget_s": 0.0,
+            "meets": true
+          },
+          "zeta_0.05": {
+            "residual_at_settle_deg": 0.029706403245650312,
+            "time_to_budget_s": 0.0,
+            "meets": true
+          }
+        },
+        "roll": {
+          "initial_rotation_deg": 0.0480958464,
+          "f1_hz": 7.177643961360876,
+          "zeta_0.02": {
+            "residual_at_settle_deg": 0.030637083342532113,
+            "time_to_budget_s": 0.0,
+            "meets": true
+          },
+          "zeta_0.05": {
+            "residual_at_settle_deg": 0.015576044779943956,
+            "time_to_budget_s": 0.0,
+            "meets": true
+          }
+        }
+      },
+      "note": "single-mode estimate with the seats fixed; the robot's rigid-body modes on its tyres (7.6 Hz pitch, 9.4 Hz roll, 10.0 Hz bounce) also move the camera and are not included; damping is assumed, not measured"
+    },
+    "rev1": {
+      "stop_deceleration_mps2": 1.0,
+      "settle_s": 0.5,
+      "budget_deg": 0.109375,
+      "axes": {
+        "pitch (stop while driving forward)": {
+          "initial_rotation_deg": 0.018025476800000002,
+          "f1_hz": 11.998079615284677,
+          "zeta_0.02": {
+            "residual_at_settle_deg": 0.008481815844100061,
+            "time_to_budget_s": 0.0,
+            "meets": true
+          },
+          "zeta_0.05": {
+            "residual_at_settle_deg": 0.0027377384493723327,
+            "time_to_budget_s": 0.0,
+            "meets": true
+          }
+        },
+        "roll": {
+          "initial_rotation_deg": 0.012790651200000001,
+          "f1_hz": 15.123332218424615,
+          "zeta_0.02": {
+            "residual_at_settle_deg": 0.004945546829013031,
+            "time_to_budget_s": 0.0,
+            "meets": true
+          },
+          "zeta_0.05": {
+            "residual_at_settle_deg": 0.0011890409517713437,
+            "time_to_budget_s": 0.0,
+            "meets": true
+          }
+        }
+      },
+      "note": "single-mode estimate with the seats fixed; the robot's rigid-body modes on its tyres (7.6 Hz pitch, 9.4 Hz roll, 10.0 Hz bounce) also move the camera and are not included; damping is assumed, not measured"
+    }
+  },
+  "reconciliation": {
+    "rev0": {
+      "LC1": {
+        "model_mass_kg": 31.374574684791153,
+        "unsprung_per_corner_kg": 2.114113244698797,
+        "fea_seat_fz_n": {
+          "FL": 329.0762905353149,
+          "FR": 359.1167284548701,
+          "RL": 310.96941332019924,
+          "RR": 289.20360542659546
+        },
+        "fea_seat_fz_sum_n": 1288.3660377369797,
+        "fea_plus_unsprung_n": {
+          "FL": 415.89027070124206,
+          "FR": 445.93070862079725,
+          "RL": 397.7833934861264,
+          "RR": 376.0175855925226
+        },
+        "hand_wheel_load_n": {
+          "FL": 468.862456877426,
+          "FR": 468.862456877426,
+          "RL": 348.9485223229183,
+          "RR": 348.9485223229183
+        },
+        "ratio": {
+          "FL": 0.8870197743513673,
+          "FR": 0.95109067079213,
+          "RL": 1.1399486400977394,
+          "RR": 1.0775732279632768
+        },
+        "fea_seat_horizontal_n": {
+          "FL": [
+            -56.768390648067,
+            97.00985299731838
+          ],
+          "FR": [
+            -72.35139643355069,
+            -96.75688696438738
+          ],
+          "RL": [
+            -50.33301418830524,
+            70.97519542607915
+          ],
+          "RR": [
+            -35.94263020790095,
+            -71.23442645414616
+          ]
+        },
+        "fea_transfer_per_wheel_n": 22.00500006084758,
+        "hand_transfer_per_wheel_n": 85.54116627517114,
+        "note": "the FEA fixes the four bearing bores: the horizontal inertia force is reacted at axle height (not at the ground) and each clamped bore also carries moments, so the vertical split and the load transfer differ from the per-wheel hand loads (ground contact on four tyres); the totals agree. The hand per-wheel loads remain the design loads for wheel, shaft, bearing and gearmotor"
+      },
+      "LC2": {
+        "model_mass_kg": 31.374485583467102,
+        "unsprung_per_corner_kg": 2.1141355200298095,
+        "fea_seat_fz_n": {
+          "FL": 320.3490933358553,
+          "FR": 274.5555358759884,
+          "RL": 414.45298000748153,
+          "RR": 279.00476965945563
+        },
+        "fea_seat_fz_sum_n": 1288.3623788787809,
+        "fea_plus_unsprung_n": {
+          "FL": 407.1639882163322,
+          "FR": 361.37043075646534,
+          "RL": 501.26787488795844,
+          "RR": 365.81966453993255
+        },
+        "hand_wheel_load_n": {
+          "FL": 436.7845195242368,
+          "FR": 329.8580616802729,
+          "RL": 487.95291752007137,
+          "RR": 381.02645967610744
+        },
+        "ratio": {
+          "FL": 0.9321850249176219,
+          "FR": 1.095533117837626,
+          "RL": 1.0272873814046606,
+          "RR": 0.9600899235473005
+        },
+        "fea_seat_horizontal_n": {
+          "FL": [
+            18.822359770769253,
+            66.8802708035364
+          ],
+          "FR": [
+            0.8234854697948322,
+            -135.05716789330472
+          ],
+          "RL": [
+            -16.449623046100896,
+            40.344034047884634
+          ],
+          "RR": [
+            -3.2138756933272816,
+            -126.06865115919209
+          ]
+        },
+        "fea_transfer_per_wheel_n": 45.31044195197319,
+        "hand_transfer_per_wheel_n": 53.463228921981965,
+        "note": "the FEA fixes the four bearing bores: the horizontal inertia force is reacted at axle height (not at the ground) and each clamped bore also carries moments, so the vertical split and the load transfer differ from the per-wheel hand loads (ground contact on four tyres); the totals agree. The hand per-wheel loads remain the design loads for wheel, shaft, bearing and gearmotor"
+      }
+    },
+    "rev1": {
+      "LC1": {
+        "model_mass_kg": 32.10688769353613,
+        "unsprung_per_corner_kg": 2.114413054439014,
+        "fea_seat_fz_n": {
+          "FL": 323.8700852629554,
+          "FR": 358.78803021486965,
+          "RL": 332.60953881858495,
+          "RR": 303.19976499479526
+        },
+        "fea_seat_fz_sum_n": 1318.4674192912053,
+        "fea_plus_unsprung_n": {
+          "FL": 410.6983306479196,
+          "FR": 445.61627559983384,
+          "RL": 419.43778420354914,
+          "RR": 390.02801037975945
+        },
+        "hand_wheel_load_n": {
+          "FL": 471.8611560854853,
+          "FR": 471.8611560854853,
+          "RL": 361.02904433004585,
+          "RR": 361.02904433004585
+        },
+        "ratio": {
+          "FL": 0.8703796134757804,
+          "FR": 0.9443800784464302,
+          "RL": 1.161784046992372,
+          "RR": 1.0803230834337065
+        },
+        "fea_seat_horizontal_n": {
+          "FL": [
+            -46.23324219856295,
+            113.66649759924803
+          ],
+          "FR": [
+            -60.54627870634431,
+            -116.62005449050775
+          ],
+          "RL": [
+            -66.89134478124106,
+            106.59307198772149
+          ],
+          "RR": [
+            -46.834903904324165,
+            -103.65716122945014
+          ]
+        },
+        "fea_transfer_per_wheel_n": 11.71220291611121,
+        "hand_transfer_per_wheel_n": 87.11876364698249,
+        "note": "the FEA fixes the four bearing bores: the horizontal inertia force is reacted at axle height (not at the ground) and each clamped bore also carries moments, so the vertical split and the load transfer differ from the per-wheel hand loads (ground contact on four tyres); the totals agree. The hand per-wheel loads remain the design loads for wheel, shaft, bearing and gearmotor"
+      },
+      "LC2": {
+        "model_mass_kg": 32.10548309471646,
+        "unsprung_per_corner_kg": 2.114764204143931,
+        "fea_seat_fz_n": {
+          "FL": 316.4180382416962,
+          "FR": 273.2352520257009,
+          "RL": 439.3492634864524,
+          "RR": 289.4071857709896
+        },
+        "fea_seat_fz_sum_n": 1318.409739524839,
+        "fea_plus_unsprung_n": {
+          "FL": 403.2607035682519,
+          "FR": 360.07791735225663,
+          "RL": 526.1919288130082,
+          "RR": 376.24985109754533
+        },
+        "hand_wheel_load_n": {
+          "FL": 439.19161971786684,
+          "FR": 330.29316515913877,
+          "RL": 502.59703525639236,
+          "RR": 393.6985806976643
+        },
+        "ratio": {
+          "FL": 0.9181885205990573,
+          "FR": 1.0901767137045275,
+          "RL": 1.0469459465565276,
+          "RR": 0.9556799784007388
+        },
+        "fea_seat_horizontal_n": {
+          "FL": [
+            36.62914799351711,
+            76.11473010422196
+          ],
+          "FR": [
+            6.095316565973917,
+            -151.14337634249023
+          ],
+          "RL": [
+            -40.66786498215515,
+            70.68390497809742
+          ],
+          "RR": [
+            -2.109461561209173,
+            -153.1974916621366
+          ]
+        },
+        "fea_transfer_per_wheel_n": 48.28121598286452,
+        "hand_transfer_per_wheel_n": 54.44922727936406,
+        "note": "the FEA fixes the four bearing bores: the horizontal inertia force is reacted at axle height (not at the ground) and each clamped bore also carries moments, so the vertical split and the load transfer differ from the per-wheel hand loads (ground contact on four tyres); the totals agree. The hand per-wheel loads remain the design loads for wheel, shaft, bearing and gearmotor"
+      }
+    }
+  },
+  "convergence_rev1": {
+    "controls_mm": [
+      {},
+      {
+        "mast_base": 3.0,
+        "hatch": 3.0,
+        "lid": 3.0
+      },
+      {
+        "mast_base": 2.0,
+        "hatch": 2.0,
+        "lid": 2.0
+      }
+    ],
+    "nodes": [
+      754424,
+      834733,
+      878174
+    ],
+    "values": {
+      "mast_section_vm_mpa": [
+        4.972757,
+        4.965439,
+        4.967164
+      ],
+      "hot_spot_sy_mpa": [
+        6.627918169999998,
+        12.15685147,
+        16.809632179999998
+      ],
+      "hs04_sy_mpa": [
+        9.153516,
+        12.635137,
+        15.206286
+      ],
+      "tub_seam_mpa": [
+        26.946774,
+        26.896304,
+        29.40018
+      ],
+      "lid_peak_mpa": [
+        23.063058,
+        24.199226,
+        32.315474
+      ],
+      "tub_peak_mpa": [
+        45.16308,
+        47.654108,
+        46.167452
+      ],
+      "mast_flange_peak_mpa": [
+        23.67702,
+        23.85417,
+        30.127684
+      ],
+      "mast_weld_peak_mpa": [
+        15.609508,
+        17.44453,
+        18.896558
+      ],
+      "mast_doubler_peak_mpa": [
+        17.049316,
+        25.262198,
+        25.17164
+      ],
+      "mast_top_rel_rotation_pitch_deg": [
+        0.23376,
+        0.23421,
+        0.23472
+      ]
+    },
+    "change_last_step": {
+      "mast_section_vm_mpa": {
+        "change": 0.00034740130731651734,
+        "converged": true,
+        "trend": "stable"
+      },
+      "hot_spot_sy_mpa": {
+        "change": 0.3827290907914661,
+        "converged": false,
+        "trend": "growing"
+      },
+      "hs04_sy_mpa": {
+        "change": 0.20349197638300243,
+        "converged": false,
+        "trend": "growing"
+      },
+      "tub_seam_mpa": {
+        "change": 0.0930936830577167,
+        "converged": false,
+        "trend": "growing"
+      },
+      "lid_peak_mpa": {
+        "change": 0.335392875788672,
+        "converged": false,
+        "trend": "growing"
+      },
+      "tub_peak_mpa": {
+        "change": 0.03119680678945881,
+        "converged": true,
+        "trend": "stable"
+      },
+      "mast_flange_peak_mpa": {
+        "change": 0.26299443661213107,
+        "converged": false,
+        "trend": "growing"
+      },
+      "mast_weld_peak_mpa": {
+        "change": 0.08323686565358875,
+        "converged": false,
+        "trend": "growing"
+      },
+      "mast_doubler_peak_mpa": {
+        "change": 0.003584723704564483,
+        "converged": true,
+        "trend": "growing"
+      },
+      "mast_top_rel_rotation_pitch_deg": {
+        "change": 0.0021775329832202316,
+        "converged": true,
+        "trend": "stable"
+      }
+    }
+  },
+  "stress_before_after": {
+    "LC1": {
+      "mesh_mm": [
+        4.5,
+        4.5
+      ],
+      "mpa_rev0_rev1": {
+        "housing_FL": [
+          7.98,
+          10.8
+        ],
+        "housing_FR": [
+          7.55,
+          9.84
+        ],
+        "housing_RL": [
+          11.63,
+          10.68
+        ],
+        "housing_RR": [
+          8.94,
+          10.36
+        ],
+        "lid": [
+          70.41,
+          23.06
+        ],
+        "mast_doubler": [
+          null,
+          17.05
+        ],
+        "mast_flange": [
+          56.46,
+          23.68
+        ],
+        "mast_hs": [
+          null,
+          14.5
+        ],
+        "mast_mid": [
+          null,
+          10.85
+        ],
+        "mast_tube": [
+          22.43,
+          15.19
+        ],
+        "mast_upper": [
+          5.07,
+          4.96
+        ],
+        "mast_weld": [
+          null,
+          15.61
+        ],
+        "tub": [
+          57.63,
+          45.16
+        ],
+        "tub_seam": [
+          31.87,
+          26.95
+        ]
+      }
+    },
+    "LC2": {
+      "mesh_mm": [
+        4.5,
+        4.5
+      ],
+      "mpa_rev0_rev1": {
+        "housing_FL": [
+          8.68,
+          10.88
+        ],
+        "housing_FR": [
+          6.87,
+          9.86
+        ],
+        "housing_RL": [
+          11.72,
+          11.28
+        ],
+        "housing_RR": [
+          6.47,
+          10.83
+        ],
+        "lid": [
+          63.64,
+          19.44
+        ],
+        "mast_doubler": [
+          null,
+          15.37
+        ],
+        "mast_flange": [
+          45.49,
+          20.12
+        ],
+        "mast_hs": [
+          null,
+          15.72
+        ],
+        "mast_mid": [
+          null,
+          11.32
+        ],
+        "mast_tube": [
+          21.7,
+          11.44
+        ],
+        "mast_upper": [
+          3.44,
+          3.41
+        ],
+        "mast_weld": [
+          null,
+          15.75
+        ],
+        "tub": [
+          58.89,
+          46.54
+        ],
+        "tub_seam": [
+          33.01,
+          28.18
+        ]
+      }
+    },
+    "G1": {
+      "mesh_mm": [
+        6.0,
+        6.0
+      ],
+      "mpa_rev0_rev1": {
+        "housing_FL": [
+          0.87,
+          1.71
+        ],
+        "housing_FR": [
+          1.21,
+          1.46
+        ],
+        "housing_RL": [
+          1.16,
+          1.87
+        ],
+        "housing_RR": [
+          1.08,
+          1.51
+        ],
+        "lid": [
+          10.85,
+          3.64
+        ],
+        "mast_doubler": [
+          null,
+          2.84
+        ],
+        "mast_flange": [
+          6.64,
+          3.17
+        ],
+        "mast_hs": [
+          null,
+          2.09
+        ],
+        "mast_mid": [
+          null,
+          1.52
+        ],
+        "mast_tube": [
+          2.57,
+          2.25
+        ],
+        "mast_upper": [
+          0.29,
+          0.28
+        ],
+        "mast_weld": [
+          null,
+          2.24
+        ],
+        "tub": [
+          11.35,
+          11.07
+        ],
+        "tub_seam": [
+          7.27,
+          6.39
+        ]
+      }
+    },
+    "KX": {
+      "mesh_mm": [
+        6.0,
+        6.0
+      ],
+      "mpa_rev0_rev1": {
+        "housing_FL": [
+          4.12,
+          2.59
+        ],
+        "housing_FR": [
+          3.82,
+          1.41
+        ],
+        "housing_RL": [
+          6.31,
+          2.72
+        ],
+        "housing_RR": [
+          4.35,
+          3.04
+        ],
+        "lid": [
+          137.2,
+          31.08
+        ],
+        "mast_doubler": [
+          null,
+          23.62
+        ],
+        "mast_flange": [
+          63.33,
+          23.2
+        ],
+        "mast_hs": [
+          null,
+          46.28
+        ],
+        "mast_mid": [
+          null,
+          33.85
+        ],
+        "mast_tube": [
+          60.45,
+          32.33
+        ],
+        "mast_upper": [
+          17.05,
+          16.8
+        ],
+        "mast_weld": [
+          null,
+          43.91
+        ],
+        "tub": [
+          35.72,
+          15.17
+        ],
+        "tub_seam": [
+          8.21,
+          2.44
+        ]
+      }
+    },
+    "KY": {
+      "mesh_mm": [
+        6.0,
+        6.0
+      ],
+      "mpa_rev0_rev1": {
+        "housing_FL": [
+          1.93,
+          0.87
+        ],
+        "housing_FR": [
+          1.61,
+          0.49
+        ],
+        "housing_RL": [
+          7.09,
+          2.43
+        ],
+        "housing_RR": [
+          5.83,
+          2.41
+        ],
+        "lid": [
+          109.96,
+          25.36
+        ],
+        "mast_doubler": [
+          null,
+          19.51
+        ],
+        "mast_flange": [
+          57.18,
+          18.84
+        ],
+        "mast_hs": [
+          null,
+          40.91
+        ],
+        "mast_mid": [
+          null,
+          28.08
+        ],
+        "mast_tube": [
+          50.61,
+          34.91
+        ],
+        "mast_upper": [
+          16.3,
+          16.29
+        ],
+        "mast_weld": [
+          null,
+          41.68
+        ],
+        "tub": [
+          25.24,
+          6.39
+        ],
+        "tub_seam": [
+          6.38,
+          1.34
+        ]
+      }
+    }
+  },
+  "bonded_doubler": {
+    "lid_m": 0.003,
+    "doubler_m": 0.004,
+    "composite_ratio": 12.703703703703706,
+    "non_composite_ratio": 3.3703703703703707,
+    "note": "the FEA result (bonded) is the composite upper bound; the real joint is clamped only by the mast-flange bolts, so its stiffness lies between the two ratios until a bolted-contact model or a stiffness test qualifies it"
+  },
+  "rev2": {
+    "note": "D-116: 6202 moved outboard (support span 20.5 -> 28 mm) and an R10 corner radius on the A1 lid opening; KX/KY/G1 not rerun (neither change touches the mast load path)",
+    "stress_rev1_rev2": {
+      "LC1": {
+        "mesh_mm": [
+          4.5,
+          4.5
+        ],
+        "mpa_rev0_rev1": {
+          "housing_FL": [
+            10.8,
+            10.79
+          ],
+          "housing_FR": [
+            9.84,
+            9.84
+          ],
+          "housing_RL": [
+            10.68,
+            10.68
+          ],
+          "housing_RR": [
+            10.36,
+            10.36
+          ],
+          "lid": [
+            23.06,
+            21.36
+          ],
+          "mast_doubler": [
+            17.05,
+            17.06
+          ],
+          "mast_flange": [
+            23.68,
+            23.4
+          ],
+          "mast_hs": [
+            14.5,
+            14.5
+          ],
+          "mast_mid": [
+            10.85,
+            10.85
+          ],
+          "mast_tube": [
+            15.19,
+            15.18
+          ],
+          "mast_upper": [
+            4.96,
+            4.95
+          ],
+          "mast_weld": [
+            15.61,
+            15.6
+          ],
+          "tub": [
+            45.16,
+            45.24
+          ],
+          "tub_seam": [
+            26.95,
+            26.99
+          ]
+        }
+      },
+      "LC2": {
+        "mesh_mm": [
+          4.5,
+          4.5
+        ],
+        "mpa_rev0_rev1": {
+          "housing_FL": [
+            10.88,
+            10.86
+          ],
+          "housing_FR": [
+            9.86,
+            9.86
+          ],
+          "housing_RL": [
+            11.28,
+            11.28
+          ],
+          "housing_RR": [
+            10.83,
+            10.82
+          ],
+          "lid": [
+            19.44,
+            18.06
+          ],
+          "mast_doubler": [
+            15.37,
+            15.25
+          ],
+          "mast_flange": [
+            20.12,
+            20.26
+          ],
+          "mast_hs": [
+            15.72,
+            15.72
+          ],
+          "mast_mid": [
+            11.32,
+            11.32
+          ],
+          "mast_tube": [
+            11.44,
+            11.44
+          ],
+          "mast_upper": [
+            3.41,
+            3.39
+          ],
+          "mast_weld": [
+            15.75,
+            15.75
+          ],
+          "tub": [
+            46.54,
+            46.61
+          ],
+          "tub_seam": [
+            28.18,
+            28.23
+          ]
+        }
+      }
+    },
+    "kinematics": {
+      "LC1": {
+        "top_translation_mm": [
+          2.3633,
+          0.0213,
+          -0.4605
+        ],
+        "top_rel_tub_translation_mm": [
+          2.3623,
+          0.0204,
+          -0.458
+        ],
+        "top_rotation_deg": {
+          "roll": -0.00202,
+          "pitch": 0.23346
+        },
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.00196,
+          "pitch": 0.23347
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.00321,
+          "pitch": 0.19426
+        },
+        "tube_bending_rotation_deg": {
+          "roll": 0.00124,
+          "pitch": 0.03921
+        },
+        "tub_rotation_deg": {
+          "roll": -6e-05,
+          "pitch": -1e-05
+        },
+        "max_resultant_displacement_mm": 2.430449705570936
+      },
+      "LC2": {
+        "top_translation_mm": [
+          1.1264,
+          0.5832,
+          -0.3589
+        ],
+        "top_rel_tub_translation_mm": [
+          1.1276,
+          0.5796,
+          -0.3567
+        ],
+        "top_rotation_deg": {
+          "roll": -0.06841,
+          "pitch": 0.10301
+        },
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.0683,
+          "pitch": 0.10315
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.03036,
+          "pitch": 0.10935
+        },
+        "tube_bending_rotation_deg": {
+          "roll": -0.03795,
+          "pitch": -0.0062
+        },
+        "tub_rotation_deg": {
+          "roll": -0.0001,
+          "pitch": -0.00015
+        },
+        "max_resultant_displacement_mm": 1.5030511422082782
+      }
+    },
+    "mast_section": {
+      "LC1": {
+        "hand_bending_mpa": 3.9571602407376916,
+        "hand_axial_mpa": -0.514101555488978,
+        "hand_total_mpa": 4.471261796226669,
+        "fea_bending_mpa": 4.285482875,
+        "fea_axial_mpa": -0.456050625,
+        "fea_sy_max_mpa": 3.82943225,
+        "fea_sy_min_mpa": -4.7415335,
+        "fea_von_mises_max_mpa": 4.965966,
+        "bending_ratio_fea_over_hand": 1.0829692542855183,
+        "axial_ratio_fea_over_hand": 0.88708275656983,
+        "von_mises_over_sy_max": 1.047333315266042,
+        "compressive_fibre_hand_mpa": -4.471261796226669,
+        "compressive_fibre_fea_mpa": -4.7415335
+      },
+      "LC2": {
+        "hand_bending_mpa": 2.826543029098351,
+        "hand_axial_mpa": -0.514101555488978,
+        "hand_total_mpa": 3.340644584587329,
+        "fea_bending_mpa": 3.009921375,
+        "fea_axial_mpa": -0.549367875,
+        "fea_sy_max_mpa": 2.4605535,
+        "fea_sy_min_mpa": -3.55928925,
+        "fea_von_mises_max_mpa": 3.400482,
+        "bending_ratio_fea_over_hand": 1.0648772525356338,
+        "axial_ratio_fea_over_hand": 1.0685979630570834,
+        "von_mises_over_sy_max": 0.9553823140392426,
+        "compressive_fibre_hand_mpa": -3.340644584587329,
+        "compressive_fibre_fea_mpa": -3.55928925
+      }
+    },
+    "reconciliation": {
+      "LC1": {
+        "model_mass_kg": 32.1094976346241,
+        "unsprung_per_corner_kg": 2.1141635941332897,
+        "fea_seat_fz_n": {
+          "FL": 323.62136883533094,
+          "FR": 359.04680994074624,
+          "RL": 332.8300620547743,
+          "RR": 303.03795520249696
+        },
+        "fea_seat_fz_sum_n": 1318.5361960333485,
+        "fea_plus_unsprung_n": {
+          "FL": 410.4368417810924,
+          "FR": 445.8622828865077,
+          "RL": 419.6455350005358,
+          "RR": 389.85342814825844
+        },
+        "hand_wheel_load_n": {
+          "FL": 471.87454918141015,
+          "FR": 471.87454918141015,
+          "RL": 361.02449472678694,
+          "RR": 361.02449472678694
+        },
+        "ratio": {
+          "FL": 0.8698007605900816,
+          "FR": 0.9448746147889784,
+          "RL": 1.1623741356334052,
+          "RR": 1.0798531231053683
+        },
+        "fea_seat_horizontal_n": {
+          "FL": [
+            -46.180278692016145,
+            113.68087743791693
+          ],
+          "FR": [
+            -60.72824514019885,
+            -116.57958871336814
+          ],
+          "RL": [
+            -66.77908293789369,
+            106.58985538488923
+          ],
+          "RR": [
+            -46.78516098174441,
+            -103.68636398843955
+          ]
+        },
+        "fea_transfer_per_wheel_n": 11.700040379701477,
+        "hand_transfer_per_wheel_n": 87.12226266432098,
+        "note": "the FEA fixes the four bearing bores: the horizontal inertia force is reacted at axle height (not at the ground) and each clamped bore also carries moments, so the vertical split and the load transfer differ from the per-wheel hand loads (ground contact on four tyres); the totals agree. The hand per-wheel loads remain the design loads for wheel, shaft, bearing and gearmotor"
+      },
+      "LC2": {
+        "model_mass_kg": 32.11142178498827,
+        "unsprung_per_corner_kg": 2.113682556542246,
+        "fea_seat_fz_n": {
+          "FL": 316.7947520391899,
+          "FR": 272.93348065041937,
+          "RL": 439.02412693553197,
+          "RR": 289.86284922649065
+        },
+        "fea_seat_fz_sum_n": 1318.615208851632,
+        "fea_plus_unsprung_n": {
+          "FL": 403.59047178038054,
+          "FR": 359.72920039161,
+          "RL": 525.8198466767226,
+          "RR": 376.6585689676813
+        },
+        "hand_wheel_load_n": {
+          "FL": 439.20370068228976,
+          "FR": 330.30087235188853,
+          "RL": 502.59817155630856,
+          "RR": 393.6953432259073
+        },
+        "ratio": {
+          "FL": 0.9189140964737201,
+          "FR": 1.0890955201849113,
+          "RL": 1.0462032622373207,
+          "RR": 0.9567259949822415
+        },
+        "fea_seat_horizontal_n": {
+          "FL": [
+            36.47033148967603,
+            75.95421465863183
+          ],
+          "FR": [
+            6.224518541966972,
+            -151.19661083086612
+          ],
+          "RL": [
+            -40.70875066705048,
+            70.86389710016374
+          ],
+          "RR": [
+            -1.8587484508861962,
+            -153.10364926654438
+          ]
+        },
+        "fea_transfer_per_wheel_n": 48.255637274452965,
+        "hand_transfer_per_wheel_n": 54.451414165200624,
+        "note": "the FEA fixes the four bearing bores: the horizontal inertia force is reacted at axle height (not at the ground) and each clamped bore also carries moments, so the vertical split and the load transfer differ from the per-wheel hand loads (ground contact on four tyres); the totals agree. The hand per-wheel loads remain the design loads for wheel, shaft, bearing and gearmotor"
+      }
+    },
+    "convergence": {
+      "controls_mm": [
+        {},
+        {
+          "mast_base": 3.0,
+          "hatch": 3.0,
+          "lid": 3.0
+        },
+        {
+          "mast_base": 2.0,
+          "hatch": 2.0,
+          "lid": 2.0
+        }
+      ],
+      "nodes": [
+        756001,
+        833693,
+        878108
+      ],
+      "values": {
+        "mast_section_vm_mpa": [
+          4.965966,
+          4.9674525,
+          4.9672205
+        ],
+        "hot_spot_sy_mpa": [
+          6.62887094,
+          12.164672809999999,
+          16.80837249
+        ],
+        "hs04_sy_mpa": [
+          9.156324,
+          12.636391,
+          15.20282
+        ],
+        "tub_seam_mpa": [
+          26.988332,
+          26.995648,
+          29.403094
+        ],
+        "lid_peak_mpa": [
+          21.361746,
+          21.828244,
+          20.644084
+        ],
+        "tub_peak_mpa": [
+          45.23802,
+          47.802908,
+          46.194432
+        ],
+        "mast_flange_peak_mpa": [
+          23.400646,
+          24.767794,
+          30.931512
+        ],
+        "mast_weld_peak_mpa": [
+          15.601678,
+          17.489238,
+          18.911184
+        ],
+        "mast_doubler_peak_mpa": [
+          17.063406,
+          24.127908,
+          25.000584
+        ],
+        "mast_top_rel_rotation_pitch_deg": [
+          0.23347,
+          0.23391,
+          0.23442
+        ]
+      },
+      "change_last_step": {
+        "mast_section_vm_mpa": {
+          "change": 4.670401981709016e-05,
+          "converged": true,
+          "trend": "stable"
+        },
+        "hot_spot_sy_mpa": {
+          "change": 0.3817365047568428,
+          "converged": false,
+          "trend": "growing"
+        },
+        "hs04_sy_mpa": {
+          "change": 0.20309825803902393,
+          "converged": false,
+          "trend": "growing"
+        },
+        "tub_seam_mpa": {
+          "change": 0.08917904100690602,
+          "converged": false,
+          "trend": "growing"
+        },
+        "lid_peak_mpa": {
+          "change": 0.05424898127398622,
+          "converged": false,
+          "trend": "stable"
+        },
+        "tub_peak_mpa": {
+          "change": 0.03364807848091591,
+          "converged": true,
+          "trend": "stable"
+        },
+        "mast_flange_peak_mpa": {
+          "change": 0.24886019320089642,
+          "converged": false,
+          "trend": "growing"
+        },
+        "mast_weld_peak_mpa": {
+          "change": 0.08130405681482511,
+          "converged": false,
+          "trend": "growing"
+        },
+        "mast_doubler_peak_mpa": {
+          "change": 0.03616873870706065,
+          "converged": true,
+          "trend": "growing"
+        },
+        "mast_top_rel_rotation_pitch_deg": {
+          "change": 0.0021803257663203057,
+          "converged": true,
+          "trend": "stable"
+        }
+      }
+    }
+  }
+}

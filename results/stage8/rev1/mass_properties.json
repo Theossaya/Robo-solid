@@ -1,0 +1,564 @@
+{
+  "meta": {
+    "params_version": "1.3.0",
+    "solidworks_version": "34.0.0",
+    "timestamp": "2026-11-09T02:09:06+01:00",
+    "git": {
+      "commit": "b0c8e58897aef0715846ba6653ba3db55f4e20a6",
+      "dirty": true
+    },
+    "source": "cad/scripts/build_assembly.py",
+    "frame": "robot/ROS (x fwd, y left, z up), origin on the floor under the wheelbase centre"
+  },
+  "mass_kg": 29.56453991129219,
+  "cg_m": {
+    "x": -0.021934782138016938,
+    "y": 9.379064159430089e-05,
+    "z": 0.239534574843729
+  },
+  "cg_relative_to_base_link_m": {
+    "x": -0.021934782138016938,
+    "y": 9.379064159430089e-05,
+    "z": 0.074534574843729
+  },
+  "inertia_about_cg_kgm2": {
+    "ixx": 2.574062619727154,
+    "iyy": 2.996955847430723,
+    "izz": 1.5459765115692141,
+    "ixy": -0.008264387964317374,
+    "ixz": 0.2849432360015214,
+    "iyz": -0.0029601949866221557,
+    "convention": "tensor (URDF): off-diagonal = -integral(x*y dm), ROS axes"
+  },
+  "principal_moments_kgm2": [
+    1.4722837419212538,
+    2.6475362443701087,
+    2.9971749924357316
+  ],
+  "bbox_m": {
+    "x": [
+      -0.36,
+      0.36
+    ],
+    "y": [
+      -0.27,
+      0.27
+    ],
+    "z": [
+      0.0,
+      1.045
+    ]
+  },
+  "components": [
+    {
+      "name": "chassis_lid-1",
+      "mass_kg": 1.6785,
+      "cg_robot_m": [
+        -0.01364,
+        -5e-05,
+        0.2665
+      ]
+    },
+    {
+      "name": "electronics_box-1",
+      "mass_kg": 2.5,
+      "cg_robot_m": [
+        0.0,
+        -0.0,
+        0.205
+      ]
+    },
+    {
+      "name": "electronics_tray-1",
+      "mass_kg": 0.8352,
+      "cg_robot_m": [
+        0.0,
+        0.0,
+        0.1735
+      ]
+    },
+    {
+      "name": "chassis_tub-1",
+      "mass_kg": 3.9448,
+      "cg_robot_m": [
+        0.0,
+        -0.00571,
+        0.12966
+      ]
+    },
+    {
+      "name": "battery_pack-1",
+      "mass_kg": 2.3273,
+      "cg_robot_m": [
+        0.0,
+        -0.0,
+        0.11
+      ]
+    },
+    {
+      "name": "mast_tube-1",
+      "mass_kg": 0.6098,
+      "cg_robot_m": [
+        -0.12,
+        -0.0,
+        0.5066
+      ]
+    },
+    {
+      "name": "pan_housing-1",
+      "mass_kg": 1.2,
+      "cg_robot_m": [
+        -0.12,
+        0.0,
+        0.8815
+      ]
+    },
+    {
+      "name": "pan_rotor-1",
+      "mass_kg": 0.3,
+      "cg_robot_m": [
+        -0.12,
+        0.0004,
+        0.904
+      ]
+    },
+    {
+      "name": "tilt_yoke-1",
+      "mass_kg": 0.416,
+      "cg_robot_m": [
+        -0.12,
+        -0.00076,
+        0.93661
+      ]
+    },
+    {
+      "name": "sensor_head-1",
+      "mass_kg": 1.2,
+      "cg_robot_m": [
+        -0.12032,
+        -0.00019,
+        1.0
+      ]
+    },
+    {
+      "name": "pt_cable-1",
+      "mass_kg": 0.06,
+      "cg_robot_m": [
+        -0.12,
+        0.09816,
+        0.94408
+      ]
+    },
+    {
+      "name": "lidar-1",
+      "mass_kg": 0.2,
+      "cg_robot_m": [
+        0.24,
+        0.0,
+        0.30758
+      ]
+    },
+    {
+      "name": "imu-1",
+      "mass_kg": 0.02,
+      "cg_robot_m": [
+        0.0,
+        0.135,
+        0.181
+      ]
+    },
+    {
+      "name": "bumpers-1",
+      "mass_kg": 0.4374,
+      "cg_robot_m": [
+        -0.02991,
+        0.0,
+        0.11158
+      ]
+    },
+    {
+      "name": "ultrasonic_array-1",
+      "mass_kg": 0.08,
+      "cg_robot_m": [
+        0.0,
+        0.0,
+        0.145
+      ]
+    },
+    {
+      "name": "battery_hatch_cover-1",
+      "mass_kg": 0.1667,
+      "cg_robot_m": [
+        0.0,
+        0.19179,
+        0.13118
+      ]
+    },
+    {
+      "name": "battery_connector-1",
+      "mass_kg": 0.05,
+      "cg_robot_m": [
+        0.0,
+        0.125,
+        0.1255
+      ]
+    },
+    {
+      "name": "bumper_strips-1",
+      "mass_kg": 0.0752,
+      "cg_robot_m": [
+        0.0,
+        0.0,
+        0.0825
+      ]
+    },
+    {
+      "name": "estop-1",
+      "mass_kg": 0.25,
+      "cg_robot_m": [
+        -0.32263,
+        -0.12,
+        0.215
+      ]
+    },
+    {
+      "name": "status_light-1",
+      "mass_kg": 0.12,
+      "cg_robot_m": [
+        -0.12,
+        -0.0,
+        0.5275
+      ]
+    },
+    {
+      "name": "handles-1",
+      "mass_kg": 0.1503,
+      "cg_robot_m": [
+        -0.0356,
+        0.03331,
+        0.22
+      ]
+    },
+    {
+      "name": "antenna_mount-1",
+      "mass_kg": 0.08,
+      "cg_robot_m": [
+        -0.14373,
+        0.0,
+        0.72333
+      ]
+    },
+    {
+      "name": "charging_contacts-1",
+      "mass_kg": 0.1,
+      "cg_robot_m": [
+        -0.343,
+        0.0,
+        0.14
+      ]
+    },
+    {
+      "name": "lidar_guard-1",
+      "mass_kg": 0.0617,
+      "cg_robot_m": [
+        0.2301,
+        -0.0,
+        0.33807
+      ]
+    },
+    {
+      "name": "cable_gland-1",
+      "mass_kg": 0.03,
+      "cg_robot_m": [
+        -0.12,
+        0.0,
+        0.255
+      ]
+    },
+    {
+      "name": "access_panel-1",
+      "mass_kg": 0.5616,
+      "cg_robot_m": [
+        0.05599,
+        0.0,
+        0.27035
+      ]
+    },
+    {
+      "name": "lid_doubler-1",
+      "mass_kg": 0.1232,
+      "cg_robot_m": [
+        0.05598,
+        0.0,
+        0.2635
+      ]
+    },
+    {
+      "name": "lidar_bulkhead-1",
+      "mass_kg": 0.08,
+      "cg_robot_m": [
+        0.205,
+        0.05,
+        0.27443
+      ]
+    },
+    {
+      "name": "mast_doubler-1",
+      "mass_kg": 0.7322,
+      "cg_robot_m": [
+        -0.17066,
+        0.0,
+        0.263
+      ]
+    },
+    {
+      "name": "drive_module-1",
+      "mass_kg": 2.7936,
+      "cg_robot_m": [
+        0.21,
+        0.16787,
+        0.09988
+      ]
+    },
+    {
+      "name": "drive_module-3",
+      "mass_kg": 2.7936,
+      "cg_robot_m": [
+        0.21,
+        -0.16787,
+        0.09988
+      ]
+    },
+    {
+      "name": "drive_module-4",
+      "mass_kg": 2.7936,
+      "cg_robot_m": [
+        -0.21,
+        -0.16787,
+        0.09988
+      ]
+    },
+    {
+      "name": "drive_module-2",
+      "mass_kg": 2.7936,
+      "cg_robot_m": [
+        -0.21,
+        0.16787,
+        0.09988
+      ]
+    }
+  ],
+  "frames_csys": {
+    "CSYS_BASE_LINK": {
+      "xyz": [
+        0.0,
+        -0.0,
+        0.165
+      ],
+      "axes_ok": true
+    },
+    "CSYS_WHEEL_LEFT_FRONT": {
+      "xyz": [
+        0.21,
+        0.24,
+        0.1
+      ],
+      "axes_ok": true
+    },
+    "CSYS_WHEEL_LEFT_REAR": {
+      "xyz": [
+        -0.21,
+        0.24,
+        0.1
+      ],
+      "axes_ok": true
+    },
+    "CSYS_WHEEL_RIGHT_FRONT": {
+      "xyz": [
+        0.21,
+        -0.24,
+        0.1
+      ],
+      "axes_ok": true
+    },
+    "CSYS_WHEEL_RIGHT_REAR": {
+      "xyz": [
+        -0.21,
+        -0.24,
+        0.1
+      ],
+      "axes_ok": true
+    },
+    "CSYS_LIDAR": {
+      "xyz": [
+        0.24,
+        -0.0,
+        0.315
+      ],
+      "axes_ok": true
+    },
+    "CSYS_IMU": {
+      "xyz": [
+        0.0,
+        0.135,
+        0.181
+      ],
+      "axes_ok": true
+    },
+    "CSYS_PAN": {
+      "xyz": [
+        -0.12,
+        -0.0,
+        0.865
+      ],
+      "axes_ok": true
+    },
+    "CSYS_TILT": {
+      "xyz": [
+        -0.12,
+        -0.0,
+        1.0
+      ],
+      "axes_ok": true
+    },
+    "CSYS_CAMERA": {
+      "xyz": [
+        -0.06,
+        -0.0,
+        1.0
+      ],
+      "axes_ok": true
+    }
+  },
+  "frames_design": {
+    "CSYS_BASE_LINK": [
+      0.0,
+      0.0,
+      0.165
+    ],
+    "CSYS_WHEEL_LEFT_FRONT": [
+      0.21,
+      0.24,
+      0.1
+    ],
+    "CSYS_WHEEL_LEFT_REAR": [
+      -0.21,
+      0.24,
+      0.1
+    ],
+    "CSYS_WHEEL_RIGHT_FRONT": [
+      0.21,
+      -0.24,
+      0.1
+    ],
+    "CSYS_WHEEL_RIGHT_REAR": [
+      -0.21,
+      -0.24,
+      0.1
+    ],
+    "CSYS_LIDAR": [
+      0.24,
+      0.0,
+      0.315
+    ],
+    "CSYS_IMU": [
+      0.0,
+      0.135,
+      0.181
+    ],
+    "CSYS_PAN": [
+      -0.12,
+      0.0,
+      0.865
+    ],
+    "CSYS_TILT": [
+      -0.12,
+      0.0,
+      1.0
+    ],
+    "CSYS_CAMERA": [
+      -0.06,
+      0.0,
+      1.0
+    ]
+  },
+  "measured_geometry": {
+    "wheels": {
+      "LEFT_FRONT": {
+        "centre": [
+          0.21,
+          0.24,
+          0.1
+        ],
+        "diameter": 0.2,
+        "width": 0.060000000000000026
+      },
+      "RIGHT_FRONT": {
+        "centre": [
+          0.21,
+          -0.24,
+          0.1
+        ],
+        "diameter": 0.2,
+        "width": 0.06000000000000005
+      },
+      "RIGHT_REAR": {
+        "centre": [
+          -0.21,
+          -0.24,
+          0.1
+        ],
+        "diameter": 0.2,
+        "width": 0.06000000000000005
+      },
+      "LEFT_REAR": {
+        "centre": [
+          -0.21,
+          0.24,
+          0.1
+        ],
+        "diameter": 0.2,
+        "width": 0.060000000000000026
+      }
+    },
+    "ground_clearance": 0.065,
+    "base_link": [
+      0.0,
+      2.7755575615628914e-17,
+      0.165
+    ],
+    "lidar": [
+      0.24,
+      0.0,
+      0.31499999999999995
+    ],
+    "imu": [
+      0.0,
+      0.135,
+      0.181
+    ],
+    "pan": [
+      -0.12,
+      0.0,
+      0.8649999999999999
+    ],
+    "tilt": [
+      -0.12,
+      0.0,
+      1.0
+    ],
+    "camera": [
+      -0.06,
+      0.0,
+      1.0
+    ]
+  },
+  "interferences": [],
+  "screenshots": [
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\rover_isometric.png",
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\rover_front.png",
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\rover_top.png",
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\rover_right.png",
+    "C:\\Users\\Blue\\Robo-solid\\cad\\exports\\screenshots\\rover_trimetric.png"
+  ]
+}

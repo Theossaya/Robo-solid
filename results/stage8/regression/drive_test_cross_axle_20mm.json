@@ -1,0 +1,29 @@
+{
+  "label": "cross_axle_20mm",
+  "terrain": {
+    "gt": {
+      "dist": 2.4876221357158275,
+      "dyaw_deg": 0.2557783184633162
+    },
+    "ekf": {
+      "dist": 2.5054589313831492,
+      "dyaw_deg": 0.21697093033836581
+    },
+    "wheel": {
+      "dist": 2.5048508317977767,
+      "dyaw_deg": -6.2181810711760905e-09
+    },
+    "target_m": 2.5,
+    "gt_error_pct": -0.4951145713669014,
+    "pass": true,
+    "gt_max_abs_roll_deg": 2.436891126649126,
+    "gt_max_abs_pitch_deg": 2.906721049813476,
+    "gt_horizontal_along_m": 2.4876221286346336,
+    "gt_lateral_drift_m": -0.00018769834844434286,
+    "gt_yaw_drift_deg": 0.2557783184633162,
+    "gt_z_gain_m": 7.698574530842747e-07,
+    "wheel_vs_gt_dist_err_pct": 0.692576892390112
+  },
+  "gate_pass": true,
+  "rtf_estimate": 0.09692308555693394
+}

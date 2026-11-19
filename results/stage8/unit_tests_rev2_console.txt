@@ -1,0 +1,28 @@
+Starting >>> rover_control
+Starting >>> rover_description
+Starting >>> rover_gazebo
+Starting >>> rover_localization
+Starting >>> rover_interfaces
+Finished <<< rover_localization [2.49s]
+Finished <<< rover_control [2.71s]
+Finished <<< rover_gazebo [3.01s]
+Finished <<< rover_description [9.24s]
+Starting >>> rover_bringup
+Finished <<< rover_bringup [1.53s]
+Starting >>> rover_navigation
+Finished <<< rover_interfaces [11.1s]
+Starting >>> rover_perception
+Finished <<< rover_perception [1.93s]
+Finished <<< rover_navigation [2.91s]
+Starting >>> rover_mission
+Finished <<< rover_mission [2.28s]
+
+Summary: 9 packages finished [17.7s]
+build/rover_description/Testing/20261116-0014/Test.xml: 2 tests, 0 errors, 0 failures, 0 skipped
+build/rover_description/test_results/rover_description/test_cad_consistency.xunit.xml: 25 tests, 0 errors, 0 failures, 0 skipped
+build/rover_description/test_results/rover_description/test_urdf.xunit.xml: 6 tests, 0 errors, 0 failures, 0 skipped
+build/rover_mission/Testing/20261116-0014/Test.xml: 1 test, 0 errors, 0 failures, 0 skipped
+build/rover_mission/test_results/rover_mission/test_mission_core.xunit.xml: 10 tests, 0 errors, 0 failures, 0 skipped
+
+Summary: 44 tests, 0 errors, 0 failures, 0 skipped
+{"what": "colcon test (pytest JUnit XML) on the ROS workspace", "packages": {"rover_description": {"tests": 31, "failures": 0, "errors": 0, "skipped": 0, "failed": [], "pass": true}, "rover_mission": {"tests": 10, "failures": 0, "errors": 0, "skipped": 0, "failed": [], "pass": true}}, "pass": true}

@@ -1,0 +1,9 @@
+"ground_clearance" = 65.000mm
+"chassis_height" = 200.000mm
+"mast_x" = -120.000mm
+"mast_doubler_x_min" = -275.000mm
+"mast_doubler_x_max" = -65.000mm
+"mast_doubler_half_width" = 165.000mm
+"mast_doubler_thickness" = 4.000mm
+"mast_doubler_corner_radius" = 10.000mm
+"mast_doubler_hole_diameter" = 34.000mm

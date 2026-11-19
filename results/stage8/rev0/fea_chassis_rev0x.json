@@ -1,0 +1,3142 @@
+{
+  "date": "2026-11-09",
+  "load_source": "calculations/structures.py (results/stage8/hand_calcs.json)",
+  "n_z": 4.185934355584903,
+  "model": "cad\\fea\\chassis_fea.SLDPRT",
+  "bodies": [
+    "housing_FL",
+    "housing_FR",
+    "housing_RL",
+    "housing_RR",
+    "lid",
+    "mast_flange",
+    "mast_tube",
+    "mast_upper",
+    "tub"
+  ],
+  "remote_masses": {
+    "head": {
+      "mass_kg": 3.376,
+      "cg_robot_m": [
+        -0.12,
+        0.0,
+        0.939
+      ],
+      "seat": "mast_top",
+      "rigid": true
+    },
+    "payload": {
+      "mass_kg": 12.0565,
+      "cg_robot_m": [
+        0.0,
+        0.0,
+        0.325
+      ],
+      "seat": "deck",
+      "rigid": false
+    },
+    "interior": {
+      "mass_kg": 6.992100000000001,
+      "cg_robot_m": [
+        0.0,
+        0.0,
+        0.15125
+      ],
+      "seat": "floor",
+      "rigid": false
+    },
+    "motor_FL": {
+      "mass_kg": 0.6,
+      "cg_robot_m": [
+        0.21,
+        0.03,
+        0.1
+      ],
+      "seat": "floor",
+      "rigid": false
+    },
+    "motor_FR": {
+      "mass_kg": 0.6,
+      "cg_robot_m": [
+        0.21,
+        -0.03,
+        0.1
+      ],
+      "seat": "floor",
+      "rigid": false
+    },
+    "motor_RL": {
+      "mass_kg": 0.6,
+      "cg_robot_m": [
+        -0.21,
+        0.03,
+        0.1
+      ],
+      "seat": "floor",
+      "rigid": false
+    },
+    "motor_RR": {
+      "mass_kg": 0.6,
+      "cg_robot_m": [
+        -0.21,
+        -0.03,
+        0.1
+      ],
+      "seat": "floor",
+      "rigid": false
+    }
+  },
+  "remote_mass_total_kg": 24.8246,
+  "mass_assumptions": {
+    "head": "pan stage, rotor, yoke, sensor head, cable, status light and antenna lumped on the tube top",
+    "payload": "spare payload capacity + LiDAR, guard, bulkhead, gland, access panel and doubler, CG at cg_estimate spare_capacity height, spread over the deck",
+    "interior": "battery, electronics box and tray + tub fittings (bumpers, handles, e-stop, hatch cover, sensors), CG mid-way between floor and electronics top, spread over the floor",
+    "motor_tail": "half of each gearmotor through its tail bracket to the floor; the other half and the wheel, hub and shaft reach the ground through the bearing seat (the fixture)"
+  },
+  "probe_points_robot_m": {
+    "top+x": [
+      -0.096,
+      0.0,
+      0.865
+    ],
+    "top-x": [
+      -0.144,
+      0.0,
+      0.865
+    ],
+    "top+y": [
+      -0.12,
+      0.024,
+      0.865
+    ],
+    "top-y": [
+      -0.12,
+      -0.024,
+      0.865
+    ],
+    "base+x": [
+      -0.07999999999999999,
+      0.0,
+      0.274
+    ],
+    "base-x": [
+      -0.16,
+      0.0,
+      0.274
+    ],
+    "base+y": [
+      -0.12,
+      0.04,
+      0.274
+    ],
+    "base-y": [
+      -0.12,
+      -0.04,
+      0.274
+    ],
+    "rim+y": [
+      -0.12,
+      0.18875,
+      0.265
+    ],
+    "rim-y": [
+      -0.12,
+      -0.18875,
+      0.265
+    ],
+    "rim_front": [
+      0.29875,
+      0.0,
+      0.265
+    ],
+    "rim_rear": [
+      -0.29875,
+      0.0,
+      0.265
+    ]
+  },
+  "control_region_faces": {},
+  "runs": [
+    {
+      "case": "LC1",
+      "load": {
+        "accel": [
+          6.867,
+          -41.0640160282879,
+          0.0
+        ]
+      },
+      "mesh": {
+        "element_size_mm": 4.5,
+        "nodes": 647320,
+        "elements": 323896
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "mast_tube": "5052-H32 (part material; not readable through the API)",
+        "housing_FR": "5052-H32 (part material; not readable through the API)",
+        "tub": "5052-H32 (part material; not readable through the API)",
+        "mast_upper": "5052-H32 (part material; not readable through the API)",
+        "lid": "5052-H32 (part material; not readable through the API)",
+        "housing_RL": "5052-H32 (part material; not readable through the API)",
+        "housing_RR": "5052-H32 (part material; not readable through the API)",
+        "mast_flange": "5052-H32 (part material; not readable through the API)",
+        "housing_FL": "5052-H32 (part material; not readable through the API)"
+      },
+      "study_log": [
+        "fixture bearing seats",
+        "gravity LC1",
+        "remote load head",
+        "remote load payload",
+        "remote load interior",
+        "remote load motor_FL",
+        "remote load motor_FR",
+        "remote load motor_RL",
+        "remote load motor_RR"
+      ],
+      "tub_seam_max_pa": 31873308.0,
+      "tub_seam_edges": 17,
+      "fos_tub_seam_welded": 2.0393239383875685,
+      "mast_section": {
+        "von_mises_max_pa": 5082577.0,
+        "sy_max_pa": 3917943.75,
+        "sy_min_pa": -4828483.0,
+        "bending_pa": 4373213.375,
+        "axial_pa": -455269.625,
+        "nodes": 198
+      },
+      "peak": {
+        "max_pa": 70410848.0,
+        "max_node": 580121
+      },
+      "max_displacement_m": 0.009759734384715557,
+      "kinematics": {
+        "points_mm": {
+          "top+x": [
+            9.5034,
+            0.1657,
+            -2.1837
+          ],
+          "top-x": [
+            9.5034,
+            0.1657,
+            -1.4388
+          ],
+          "top+y": [
+            9.5034,
+            0.1657,
+            -1.8179
+          ],
+          "top-y": [
+            9.5034,
+            0.1657,
+            -1.8046
+          ],
+          "base+x": [
+            0.1154,
+            0.0024,
+            -2.4089
+          ],
+          "base-x": [
+            0.1108,
+            0.0022,
+            -1.2206
+          ],
+          "base+y": [
+            0.1139,
+            -0.0037,
+            -1.8005
+          ],
+          "base-y": [
+            0.1137,
+            0.0083,
+            -1.7791
+          ],
+          "rim+y": [
+            0.0009,
+            0.0206,
+            -0.002
+          ],
+          "rim-y": [
+            0.0008,
+            -0.0187,
+            -0.0018
+          ],
+          "rim_front": [
+            0.0055,
+            0.0001,
+            -0.0011
+          ],
+          "rim_rear": [
+            -0.0031,
+            0.0002,
+            0.0004
+          ]
+        },
+        "top_translation_mm": [
+          9.5034,
+          0.1657,
+          -1.8112
+        ],
+        "base_translation_mm": [
+          0.1135,
+          0.0023,
+          -1.8023
+        ],
+        "tub_ref_translation_mm": [
+          0.0008,
+          0.001,
+          -0.0019
+        ],
+        "top_rotation_deg": {
+          "roll": -0.01585,
+          "pitch": 0.88912
+        },
+        "base_rotation_deg": {
+          "roll": -0.01531,
+          "pitch": 0.85102
+        },
+        "tub_rotation_deg": {
+          "roll": -2e-05,
+          "pitch": 0.00014
+        },
+        "top_rel_tub_translation_mm": [
+          9.5011,
+          0.1645,
+          -1.8093
+        ],
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.01582,
+          "pitch": 0.88898
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.01529,
+          "pitch": 0.85088
+        },
+        "tube_bending_rotation_deg": {
+          "roll": -0.00053,
+          "pitch": 0.0381
+        }
+      },
+      "reaction_sum_sw_n": [
+        -215.39543147782388,
+        1288.3660377369797,
+        0.006264995136007201
+      ],
+      "seat_reactions_robot_n": {
+        "FL": [
+          -56.768390648067,
+          97.00985299731838,
+          329.0762905353149
+        ],
+        "FR": [
+          -72.35139643355069,
+          -96.75688696438738,
+          359.1167284548701
+        ],
+        "RL": [
+          -50.33301418830524,
+          70.97519542607915,
+          310.96941332019924
+        ],
+        "RR": [
+          -35.94263020790095,
+          -71.23442645414616,
+          289.20360542659546
+        ]
+      },
+      "bodies": {
+        "housing_FL": {
+          "max_von_mises_pa": 7981347.0,
+          "nodes": 2888,
+          "top_faces": [
+            {
+              "max_pa": 7981347.0,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.19,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 7981347.0,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 2939990.25,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "mast_flange": {
+          "max_von_mises_pa": 56464684.0,
+          "nodes": 4568,
+          "top_faces": [
+            {
+              "max_pa": 56464684.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.268,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 56464684.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 23582122.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.274,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            }
+          ]
+        },
+        "housing_RR": {
+          "max_von_mises_pa": 8939577.0,
+          "nodes": 2888,
+          "top_faces": [
+            {
+              "max_pa": 8939577.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 8939577.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 2404512.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.196,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "housing_RL": {
+          "max_von_mises_pa": 11628790.0,
+          "nodes": 2888,
+          "top_faces": [
+            {
+              "max_pa": 11628790.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.19,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 11628790.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 2687100.5,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "lid": {
+          "max_von_mises_pa": 70410848.0,
+          "nodes": 100264,
+          "top_faces": [
+            {
+              "max_pa": 70410848.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.268,
+                -0.205,
+                0.315,
+                0.268,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 62111424.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.2647,
+                -0.205,
+                0.315,
+                0.2653,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 60828616.0,
+              "bbox_sw_m": [
+                -0.04,
+                0.265,
+                0.12,
+                0.16,
+                0.268,
+                0.12
+              ]
+            }
+          ]
+        },
+        "mast_upper": {
+          "max_von_mises_pa": 5068915.0,
+          "nodes": 33636,
+          "top_faces": [
+            {
+              "max_pa": 5068915.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.865,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 5052746.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 4207072.0,
+              "bbox_sw_m": [
+                -0.143,
+                0.374,
+                -0.023,
+                -0.097,
+                0.865,
+                0.023
+              ]
+            }
+          ]
+        },
+        "tub": {
+          "max_von_mises_pa": 57625564.0,
+          "nodes": 269560,
+          "top_faces": [
+            {
+              "max_pa": 57625564.0,
+              "bbox_sw_m": [
+                -0.2975,
+                0.0675,
+                -0.1875,
+                0.2975,
+                0.265,
+                -0.1875
+              ]
+            },
+            {
+              "max_pa": 57625564.0,
+              "bbox_sw_m": [
+                0.085,
+                0.0675,
+                -0.19,
+                0.085,
+                0.1725,
+                -0.1875
+              ]
+            },
+            {
+              "max_pa": 54472992.0,
+              "bbox_sw_m": [
+                -0.085,
+                0.0675,
+                -0.19,
+                -0.085,
+                0.1725,
+                -0.1875
+              ]
+            }
+          ]
+        },
+        "housing_FR": {
+          "max_von_mises_pa": 7547940.0,
+          "nodes": 2888,
+          "top_faces": [
+            {
+              "max_pa": 7547940.0,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 7547940.0,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 2708001.25,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.196,
+                0.245,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "mast_tube": {
+          "max_von_mises_pa": 22432962.0,
+          "nodes": 7408,
+          "top_faces": [
+            {
+              "max_pa": 22432962.0,
+              "bbox_sw_m": [
+                -0.143,
+                0.268,
+                -0.023,
+                -0.097,
+                0.374,
+                0.023
+              ]
+            },
+            {
+              "max_pa": 22099080.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.268,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 21536764.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "housing_FL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 34.455336924957656,
+          "intended": "6061-T6",
+          "fos_intended": 34.455336924957656
+        },
+        "mast_flange": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 4.870300876916269,
+          "intended": "6061-T6 welded",
+          "fos_intended": 1.8241490557177298
+        },
+        "housing_RR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 30.762081919536016,
+          "intended": "6061-T6",
+          "fos_intended": 30.762081919536016
+        },
+        "housing_RL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 23.64820415537644,
+          "intended": "6061-T6",
+          "fos_intended": 23.64820415537644
+        },
+        "lid": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 2.7694596150865842,
+          "intended": "5052-H32",
+          "fos_intended": 2.7694596150865842
+        },
+        "mast_upper": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 54.252241357371354,
+          "intended": "6061-T6",
+          "fos_intended": 54.252241357371354
+        },
+        "tub": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 3.3839148194714417,
+          "intended": "5052-H32",
+          "fos_intended": 3.3839148194714417
+        },
+        "housing_FR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 36.433781932553785,
+          "intended": "6061-T6",
+          "fos_intended": 36.433781932553785
+        },
+        "mast_tube": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 12.258746749537577,
+          "intended": "6061-T6 welded",
+          "fos_intended": 4.591457873463166
+        }
+      },
+      "wall_s": 2255.5
+    },
+    {
+      "case": "LC2",
+      "load": {
+        "accel": [
+          0.0,
+          -41.0640160282879,
+          -4.905
+        ]
+      },
+      "mesh": {
+        "element_size_mm": 4.5,
+        "nodes": 647320,
+        "elements": 323896
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "mast_tube": "5052-H32 (part material; not readable through the API)",
+        "housing_FR": "5052-H32 (part material; not readable through the API)",
+        "tub": "5052-H32 (part material; not readable through the API)",
+        "mast_upper": "5052-H32 (part material; not readable through the API)",
+        "lid": "5052-H32 (part material; not readable through the API)",
+        "housing_RL": "5052-H32 (part material; not readable through the API)",
+        "housing_RR": "5052-H32 (part material; not readable through the API)",
+        "mast_flange": "5052-H32 (part material; not readable through the API)",
+        "housing_FL": "5052-H32 (part material; not readable through the API)"
+      },
+      "study_log": [
+        "fixture bearing seats",
+        "gravity LC2",
+        "remote load head",
+        "remote load payload",
+        "remote load interior",
+        "remote load motor_FL",
+        "remote load motor_FR",
+        "remote load motor_RL",
+        "remote load motor_RR"
+      ],
+      "tub_seam_max_pa": 33006440.0,
+      "tub_seam_edges": 17,
+      "fos_tub_seam_welded": 1.9693126553484714,
+      "mast_section": {
+        "von_mises_max_pa": 3461030.75,
+        "sy_max_pa": 2475992.0,
+        "sy_min_pa": -3616744.5,
+        "bending_pa": 3046368.25,
+        "axial_pa": -570376.25,
+        "nodes": 198
+      },
+      "peak": {
+        "max_pa": 63644428.0,
+        "max_node": 613515
+      },
+      "max_displacement_m": 0.005022733006626368,
+      "kinematics": {
+        "points_mm": {
+          "top+x": [
+            3.9276,
+            2.6721,
+            -1.5808
+          ],
+          "top-x": [
+            3.9276,
+            2.6721,
+            -1.279
+          ],
+          "top+y": [
+            3.9276,
+            2.6721,
+            -1.5424
+          ],
+          "top-y": [
+            3.9276,
+            2.6721,
+            -1.3174
+          ],
+          "base+x": [
+            0.0509,
+            0.0312,
+            -1.6858
+          ],
+          "base-x": [
+            0.0502,
+            0.0302,
+            -1.1696
+          ],
+          "base+y": [
+            0.0502,
+            0.0248,
+            -1.5658
+          ],
+          "base-y": [
+            0.0494,
+            0.0333,
+            -1.2619
+          ],
+          "rim+y": [
+            0.0,
+            0.0211,
+            -0.0019
+          ],
+          "rim-y": [
+            0.0002,
+            -0.0098,
+            -0.0014
+          ],
+          "rim_front": [
+            0.0042,
+            0.0012,
+            -0.0008
+          ],
+          "rim_rear": [
+            -0.0082,
+            0.0016,
+            0.0004
+          ]
+        },
+        "top_translation_mm": [
+          3.9276,
+          2.6721,
+          -1.4299
+        ],
+        "base_translation_mm": [
+          0.0502,
+          0.0299,
+          -1.4208
+        ],
+        "tub_ref_translation_mm": [
+          0.0001,
+          0.0057,
+          -0.0016
+        ],
+        "top_rotation_deg": {
+          "roll": -0.2686,
+          "pitch": 0.36024
+        },
+        "base_rotation_deg": {
+          "roll": -0.21766,
+          "pitch": 0.36965
+        },
+        "tub_rotation_deg": {
+          "roll": -8e-05,
+          "pitch": 0.00012
+        },
+        "top_rel_tub_translation_mm": [
+          3.9262,
+          2.6656,
+          -1.4283
+        ],
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.26852,
+          "pitch": 0.36012
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.21758,
+          "pitch": 0.36954
+        },
+        "tube_bending_rotation_deg": {
+          "roll": -0.05094,
+          "pitch": -0.00941
+        }
+      },
+      "reaction_sum_sw_n": [
+        -0.0176534988640924,
+        1288.3623788787809,
+        153.90151420107577
+      ],
+      "seat_reactions_robot_n": {
+        "FL": [
+          18.822359770769253,
+          66.8802708035364,
+          320.3490933358553
+        ],
+        "FR": [
+          0.8234854697948322,
+          -135.05716789330472,
+          274.5555358759884
+        ],
+        "RL": [
+          -16.449623046100896,
+          40.344034047884634,
+          414.45298000748153
+        ],
+        "RR": [
+          -3.2138756933272816,
+          -126.06865115919209,
+          279.00476965945563
+        ]
+      },
+      "bodies": {
+        "housing_FL": {
+          "max_von_mises_pa": 8676530.0,
+          "nodes": 2888,
+          "top_faces": [
+            {
+              "max_pa": 8676530.0,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.19,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 8676530.0,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 2935751.5,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "mast_flange": {
+          "max_von_mises_pa": 45490444.0,
+          "nodes": 4568,
+          "top_faces": [
+            {
+              "max_pa": 45490444.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.268,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 45490444.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 20819662.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.274,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            }
+          ]
+        },
+        "housing_RR": {
+          "max_von_mises_pa": 6465133.0,
+          "nodes": 2888,
+          "top_faces": [
+            {
+              "max_pa": 6465133.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 6465133.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 2641687.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.196,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "housing_RL": {
+          "max_von_mises_pa": 11723581.0,
+          "nodes": 2888,
+          "top_faces": [
+            {
+              "max_pa": 11723581.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.19,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 11723581.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 2858801.5,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "lid": {
+          "max_von_mises_pa": 63644428.0,
+          "nodes": 100264,
+          "top_faces": [
+            {
+              "max_pa": 63644428.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.268,
+                -0.205,
+                0.315,
+                0.268,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 58171776.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.2647,
+                -0.205,
+                0.315,
+                0.2653,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 34522792.0,
+              "bbox_sw_m": [
+                -0.04,
+                0.265,
+                -0.12,
+                -0.04,
+                0.268,
+                0.12
+              ]
+            }
+          ]
+        },
+        "mast_upper": {
+          "max_von_mises_pa": 3443855.75,
+          "nodes": 33636,
+          "top_faces": [
+            {
+              "max_pa": 3443855.75,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 3443855.75,
+              "bbox_sw_m": [
+                -0.143,
+                0.374,
+                -0.023,
+                -0.097,
+                0.865,
+                0.023
+              ]
+            },
+            {
+              "max_pa": 3239305.25,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.865,
+                0.025
+              ]
+            }
+          ]
+        },
+        "tub": {
+          "max_von_mises_pa": 58892992.0,
+          "nodes": 269560,
+          "top_faces": [
+            {
+              "max_pa": 58892992.0,
+              "bbox_sw_m": [
+                -0.2975,
+                0.0675,
+                -0.1875,
+                0.2975,
+                0.265,
+                -0.1875
+              ]
+            },
+            {
+              "max_pa": 58892992.0,
+              "bbox_sw_m": [
+                0.085,
+                0.0675,
+                -0.19,
+                0.085,
+                0.1725,
+                -0.1875
+              ]
+            },
+            {
+              "max_pa": 56334928.0,
+              "bbox_sw_m": [
+                -0.085,
+                0.0675,
+                -0.19,
+                -0.085,
+                0.1725,
+                -0.1875
+              ]
+            }
+          ]
+        },
+        "housing_FR": {
+          "max_von_mises_pa": 6866096.5,
+          "nodes": 2888,
+          "top_faces": [
+            {
+              "max_pa": 6866096.5,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 6866096.5,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 2720028.75,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.196,
+                0.245,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "mast_tube": {
+          "max_von_mises_pa": 21698636.0,
+          "nodes": 7408,
+          "top_faces": [
+            {
+              "max_pa": 21698636.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 16772656.0,
+              "bbox_sw_m": [
+                -0.143,
+                0.268,
+                -0.023,
+                -0.097,
+                0.374,
+                0.023
+              ]
+            },
+            {
+              "max_pa": 14776850.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.268,
+                0.025
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "housing_FL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 31.69469822613418,
+          "intended": "6061-T6",
+          "fos_intended": 31.69469822613418
+        },
+        "mast_flange": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 6.045225674209731,
+          "intended": "6061-T6 welded",
+          "fos_intended": 2.2642117979767353
+        },
+        "housing_RR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 42.53586121120787,
+          "intended": "6061-T6",
+          "fos_intended": 42.53586121120787
+        },
+        "housing_RL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 23.456996629272233,
+          "intended": "6061-T6",
+          "fos_intended": 23.456996629272233
+        },
+        "lid": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 3.0638974396941707,
+          "intended": "5052-H32",
+          "fos_intended": 3.0638974396941707
+        },
+        "mast_upper": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 79.8523573468488,
+          "intended": "6061-T6",
+          "fos_intended": 79.8523573468488
+        },
+        "tub": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 3.3110900529557066,
+          "intended": "5052-H32",
+          "fos_intended": 3.3110900529557066
+        },
+        "housing_FR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 40.05186935546274,
+          "intended": "6061-T6",
+          "fos_intended": 40.05186935546274
+        },
+        "mast_tube": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 12.67360768667671,
+          "intended": "6061-T6 welded",
+          "fos_intended": 4.746842151737096
+        }
+      },
+      "wall_s": 2015.4
+    },
+    {
+      "case": "G1",
+      "load": {
+        "accel": [
+          0.0,
+          -9.81,
+          0.0
+        ]
+      },
+      "mesh": {
+        "element_size_mm": 6.0,
+        "nodes": 366015,
+        "elements": 181606
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "mast_tube": "5052-H32 (part material; not readable through the API)",
+        "housing_FR": "5052-H32 (part material; not readable through the API)",
+        "tub": "5052-H32 (part material; not readable through the API)",
+        "mast_upper": "5052-H32 (part material; not readable through the API)",
+        "lid": "5052-H32 (part material; not readable through the API)",
+        "housing_RL": "5052-H32 (part material; not readable through the API)",
+        "housing_RR": "5052-H32 (part material; not readable through the API)",
+        "mast_flange": "5052-H32 (part material; not readable through the API)",
+        "housing_FL": "5052-H32 (part material; not readable through the API)"
+      },
+      "study_log": [
+        "fixture bearing seats",
+        "gravity G1",
+        "remote load head",
+        "remote load payload",
+        "remote load interior",
+        "remote load motor_FL",
+        "remote load motor_FR",
+        "remote load motor_RL",
+        "remote load motor_RR"
+      ],
+      "tub_seam_max_pa": 7266019.0,
+      "tub_seam_edges": 17,
+      "fos_tub_seam_welded": 8.945751449314955,
+      "mast_section": {
+        "von_mises_max_pa": 302377.65625,
+        "sy_max_pa": -28118.25390625,
+        "sy_min_pa": -214653.75,
+        "bending_pa": 93267.748046875,
+        "axial_pa": -121386.001953125,
+        "nodes": 150
+      },
+      "peak": {
+        "max_pa": 11352699.0,
+        "max_node": 184352
+      },
+      "max_displacement_m": 0.0009959181770682335,
+      "kinematics": {
+        "points_mm": {
+          "top+x": [
+            0.9218,
+            0.0313,
+            -0.3725
+          ],
+          "top-x": [
+            0.9218,
+            0.0313,
+            -0.3017
+          ],
+          "top+y": [
+            0.9218,
+            0.0313,
+            -0.3383
+          ],
+          "top-y": [
+            0.9219,
+            0.0313,
+            -0.3358
+          ],
+          "base+x": [
+            0.0119,
+            0.0005,
+            -0.3964
+          ],
+          "base-x": [
+            0.0118,
+            0.0004,
+            -0.2767
+          ],
+          "base+y": [
+            0.0117,
+            -0.0005,
+            -0.3375
+          ],
+          "base-y": [
+            0.0117,
+            0.0015,
+            -0.3313
+          ],
+          "rim+y": [
+            0.0,
+            0.0039,
+            0.0011
+          ],
+          "rim-y": [
+            0.0,
+            -0.0034,
+            0.0009
+          ],
+          "rim_front": [
+            0.001,
+            0.0,
+            -0.0002
+          ],
+          "rim_rear": [
+            -0.002,
+            0.0001,
+            0.0001
+          ]
+        },
+        "top_translation_mm": [
+          0.9218,
+          0.0313,
+          -0.3371
+        ],
+        "base_translation_mm": [
+          0.0118,
+          0.0005,
+          -0.3355
+        ],
+        "tub_ref_translation_mm": [
+          0.0,
+          0.0002,
+          0.001
+        ],
+        "top_rotation_deg": {
+          "roll": -0.00299,
+          "pitch": 0.08455
+        },
+        "base_rotation_deg": {
+          "roll": -0.00442,
+          "pitch": 0.08569
+        },
+        "tub_rotation_deg": {
+          "roll": 4e-05,
+          "pitch": 3e-05
+        },
+        "top_rel_tub_translation_mm": [
+          0.9215,
+          0.0315,
+          -0.3381
+        ],
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.00303,
+          "pitch": 0.08452
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.00446,
+          "pitch": 0.08566
+        },
+        "tube_bending_rotation_deg": {
+          "roll": 0.00143,
+          "pitch": -0.00114
+        }
+      },
+      "reaction_sum_sw_n": [
+        0.011396171608794248,
+        307.7472442240396,
+        0.006433238813770004
+      ],
+      "seat_reactions_robot_n": {
+        "FL": [
+          4.394917513767723,
+          24.046819579671137,
+          69.24230103915761
+        ],
+        "FR": [
+          0.47953397565652267,
+          -23.856518250249792,
+          73.06423047983117
+        ],
+        "RL": [
+          -4.1967927953082835,
+          19.63402974352357,
+          83.74705627153162
+        ],
+        "RR": [
+          -0.6662625225071679,
+          -19.830764311758685,
+          81.69365643351921
+        ]
+      },
+      "bodies": {
+        "housing_FL": {
+          "max_von_mises_pa": 869386.5625,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 869386.5625,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.19,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 869386.5625,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 689853.0625,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "mast_flange": {
+          "max_von_mises_pa": 6643707.0,
+          "nodes": 2456,
+          "top_faces": [
+            {
+              "max_pa": 6643707.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.268,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 6643707.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 2183738.25,
+              "bbox_sw_m": [
+                -0.175,
+                0.274,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            }
+          ]
+        },
+        "housing_RR": {
+          "max_von_mises_pa": 1078720.75,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 1078720.75,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 1078720.75,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 604943.375,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.196,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "housing_RL": {
+          "max_von_mises_pa": 1159237.375,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 1159237.375,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.19,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 1159237.375,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 656012.25,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "lid": {
+          "max_von_mises_pa": 10848869.0,
+          "nodes": 59320,
+          "top_faces": [
+            {
+              "max_pa": 10848869.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.268,
+                -0.205,
+                0.315,
+                0.268,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 9708126.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.2647,
+                -0.205,
+                0.315,
+                0.2653,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 7017714.0,
+              "bbox_sw_m": [
+                -0.04,
+                0.265,
+                0.12,
+                0.16,
+                0.268,
+                0.12
+              ]
+            }
+          ]
+        },
+        "mast_upper": {
+          "max_von_mises_pa": 294848.375,
+          "nodes": 19060,
+          "top_faces": [
+            {
+              "max_pa": 294848.375,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 294848.375,
+              "bbox_sw_m": [
+                -0.143,
+                0.374,
+                -0.023,
+                -0.097,
+                0.865,
+                0.023
+              ]
+            },
+            {
+              "max_pa": 262080.859375,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.865,
+                0.025
+              ]
+            }
+          ]
+        },
+        "tub": {
+          "max_von_mises_pa": 11352699.0,
+          "nodes": 153180,
+          "top_faces": [
+            {
+              "max_pa": 11352699.0,
+              "bbox_sw_m": [
+                -0.2975,
+                0.0675,
+                -0.1875,
+                0.2975,
+                0.265,
+                -0.1875
+              ]
+            },
+            {
+              "max_pa": 11352699.0,
+              "bbox_sw_m": [
+                -0.085,
+                0.0675,
+                -0.19,
+                -0.085,
+                0.1725,
+                -0.1875
+              ]
+            },
+            {
+              "max_pa": 10841990.0,
+              "bbox_sw_m": [
+                0.085,
+                0.0675,
+                -0.19,
+                0.085,
+                0.1725,
+                -0.1875
+              ]
+            }
+          ]
+        },
+        "housing_FR": {
+          "max_von_mises_pa": 1207228.75,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 1207228.75,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 1207228.75,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 597043.9375,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.196,
+                0.245,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "mast_tube": {
+          "max_von_mises_pa": 2571337.75,
+          "nodes": 4200,
+          "top_faces": [
+            {
+              "max_pa": 2571337.75,
+              "bbox_sw_m": [
+                -0.143,
+                0.268,
+                -0.023,
+                -0.097,
+                0.374,
+                0.023
+              ]
+            },
+            {
+              "max_pa": 2370442.25,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 1981834.75,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.268,
+                0.025
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "housing_FL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 316.31498790274895,
+          "intended": "6061-T6",
+          "fos_intended": 316.31498790274895
+        },
+        "mast_flange": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 41.392553885955536,
+          "intended": "6061-T6 welded",
+          "fos_intended": 15.503392910012437
+        },
+        "housing_RR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 254.93159374193922,
+          "intended": "6061-T6",
+          "fos_intended": 254.93159374193922
+        },
+        "housing_RL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 237.22492556798386,
+          "intended": "6061-T6",
+          "fos_intended": 237.22492556798386
+        },
+        "lid": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 17.974223856883146,
+          "intended": "5052-H32",
+          "fos_intended": 17.974223856883146
+        },
+        "mast_upper": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 932.6827729676312,
+          "intended": "6061-T6",
+          "fos_intended": 932.6827729676312
+        },
+        "tub": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 17.176532206130013,
+          "intended": "5052-H32",
+          "fos_intended": 17.176532206130013
+        },
+        "housing_FR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 227.7944424368621,
+          "intended": "6061-T6",
+          "fos_intended": 227.7944424368621
+        },
+        "mast_tube": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 106.94822179622261,
+          "intended": "6061-T6 welded",
+          "fos_intended": 40.056970345494285
+        }
+      },
+      "wall_s": 733.4
+    },
+    {
+      "case": "KX",
+      "load": {
+        "head_force": [
+          100.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mesh": {
+        "element_size_mm": 6.0,
+        "nodes": 366015,
+        "elements": 181606
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "mast_tube": "5052-H32 (part material; not readable through the API)",
+        "housing_FR": "5052-H32 (part material; not readable through the API)",
+        "tub": "5052-H32 (part material; not readable through the API)",
+        "mast_upper": "5052-H32 (part material; not readable through the API)",
+        "lid": "5052-H32 (part material; not readable through the API)",
+        "housing_RL": "5052-H32 (part material; not readable through the API)",
+        "housing_RR": "5052-H32 (part material; not readable through the API)",
+        "mast_flange": "5052-H32 (part material; not readable through the API)",
+        "housing_FL": "5052-H32 (part material; not readable through the API)"
+      },
+      "study_log": [
+        "fixture bearing seats",
+        "remote load stiffness probe"
+      ],
+      "tub_seam_max_pa": 8209818.0,
+      "tub_seam_edges": 17,
+      "fos_tub_seam_welded": 7.9173496903341825,
+      "mast_section": {
+        "von_mises_max_pa": 17079760.0,
+        "sy_max_pa": 17010376.0,
+        "sy_min_pa": -16206661.0,
+        "bending_pa": 16608518.5,
+        "axial_pa": 401857.5,
+        "nodes": 150
+      },
+      "peak": {
+        "max_pa": 137202592.0,
+        "max_node": 338193
+      },
+      "max_displacement_m": 0.022718943655490875,
+      "kinematics": {
+        "points_mm": {
+          "top+x": [
+            22.5715,
+            0.1496,
+            -2.5019
+          ],
+          "top-x": [
+            22.5715,
+            0.1496,
+            -0.7058
+          ],
+          "top+y": [
+            22.5715,
+            0.1496,
+            -1.6098
+          ],
+          "top-y": [
+            22.5715,
+            0.1496,
+            -1.5978
+          ],
+          "base+x": [
+            0.2586,
+            0.0018,
+            -2.9698
+          ],
+          "base-x": [
+            0.2433,
+            0.0017,
+            -0.2826
+          ],
+          "base+y": [
+            0.2567,
+            -0.0057,
+            -1.6403
+          ],
+          "base-y": [
+            0.2564,
+            0.0088,
+            -1.5726
+          ],
+          "rim+y": [
+            0.0011,
+            0.0187,
+            0.0059
+          ],
+          "rim-y": [
+            0.0008,
+            -0.0176,
+            0.0052
+          ],
+          "rim_front": [
+            0.0019,
+            -0.0001,
+            0.0002
+          ],
+          "rim_rear": [
+            0.0178,
+            0.0,
+            -0.0014
+          ]
+        },
+        "top_translation_mm": [
+          22.5715,
+          0.1496,
+          -1.6038
+        ],
+        "base_translation_mm": [
+          0.2537,
+          0.0017,
+          -1.6163
+        ],
+        "tub_ref_translation_mm": [
+          0.001,
+          0.0005,
+          0.0055
+        ],
+        "top_rotation_deg": {
+          "roll": -0.01433,
+          "pitch": 2.1439
+        },
+        "base_rotation_deg": {
+          "roll": -0.04846,
+          "pitch": 1.92454
+        },
+        "tub_rotation_deg": {
+          "roll": 0.0001,
+          "pitch": -0.00016
+        },
+        "top_rel_tub_translation_mm": [
+          22.5721,
+          0.1501,
+          -1.6094
+        ],
+        "top_rel_tub_rotation_deg": {
+          "roll": -0.01443,
+          "pitch": 2.14406
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -0.04857,
+          "pitch": 1.9247
+        },
+        "tube_bending_rotation_deg": {
+          "roll": 0.03414,
+          "pitch": 0.21936
+        }
+      },
+      "reaction_sum_sw_n": [
+        -99.99065795275965,
+        -0.009455348343180958,
+        -0.0087611447670497
+      ],
+      "seat_reactions_robot_n": {
+        "FL": [
+          -109.89203968865331,
+          -32.66420663706958,
+          71.74285207117646
+        ],
+        "FR": [
+          -107.30335391833796,
+          31.899560508769355,
+          99.87812014619703
+        ],
+        "RL": [
+          58.996560811647214,
+          -33.79094668015023,
+          -73.67414811480558
+        ],
+        "RR": [
+          58.20817484258441,
+          34.564353953217505,
+          -97.9562794509111
+        ]
+      },
+      "bodies": {
+        "housing_FL": {
+          "max_von_mises_pa": 4120410.5,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 4120410.5,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.19,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 4120410.5,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 1793778.75,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "mast_flange": {
+          "max_von_mises_pa": 63333100.0,
+          "nodes": 2456,
+          "top_faces": [
+            {
+              "max_pa": 63333100.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.268,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 63333100.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 36230500.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.274,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            }
+          ]
+        },
+        "housing_RR": {
+          "max_von_mises_pa": 4347980.0,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 4347980.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 4347980.0,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 2011923.125,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.196,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "housing_RL": {
+          "max_von_mises_pa": 6305315.5,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 6305315.5,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.19,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 6305315.5,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 2576821.25,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "lid": {
+          "max_von_mises_pa": 137202592.0,
+          "nodes": 59320,
+          "top_faces": [
+            {
+              "max_pa": 137202592.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.268,
+                -0.205,
+                0.315,
+                0.268,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 123137272.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.2647,
+                -0.205,
+                0.315,
+                0.2653,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 104772096.0,
+              "bbox_sw_m": [
+                -0.04,
+                0.265,
+                -0.12,
+                -0.04,
+                0.268,
+                0.12
+              ]
+            }
+          ]
+        },
+        "mast_upper": {
+          "max_von_mises_pa": 17047376.0,
+          "nodes": 19060,
+          "top_faces": [
+            {
+              "max_pa": 17047376.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 17047376.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.865,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 15829927.0,
+              "bbox_sw_m": [
+                -0.143,
+                0.374,
+                -0.023,
+                -0.097,
+                0.865,
+                0.023
+              ]
+            }
+          ]
+        },
+        "tub": {
+          "max_von_mises_pa": 35717508.0,
+          "nodes": 153180,
+          "top_faces": [
+            {
+              "max_pa": 35717508.0,
+              "bbox_sw_m": [
+                -0.3,
+                0.265,
+                -0.19,
+                0.3,
+                0.265,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 35717508.0,
+              "bbox_sw_m": [
+                -0.3,
+                0.065,
+                0.19,
+                0.3,
+                0.265,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 35300132.0,
+              "bbox_sw_m": [
+                -0.2975,
+                0.0675,
+                0.1875,
+                0.2975,
+                0.265,
+                0.1875
+              ]
+            }
+          ]
+        },
+        "housing_FR": {
+          "max_von_mises_pa": 3822155.25,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 3822155.25,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 3822155.25,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 1290651.0,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.196,
+                0.245,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "mast_tube": {
+          "max_von_mises_pa": 60445972.0,
+          "nodes": 4200,
+          "top_faces": [
+            {
+              "max_pa": 60445972.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.268,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 60445972.0,
+              "bbox_sw_m": [
+                -0.143,
+                0.268,
+                -0.023,
+                -0.097,
+                0.374,
+                0.023
+              ]
+            },
+            {
+              "max_pa": 57767312.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "housing_FL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 66.74092302211152,
+          "intended": "6061-T6",
+          "fos_intended": 66.74092302211152
+        },
+        "mast_flange": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 4.342121260446749,
+          "intended": "6061-T6 welded",
+          "fos_intended": 1.6263217811855097
+        },
+        "housing_RR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 63.247761029259564,
+          "intended": "6061-T6",
+          "fos_intended": 63.247761029259564
+        },
+        "housing_RL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 43.61399520769421,
+          "intended": "6061-T6",
+          "fos_intended": 43.61399520769421
+        },
+        "lid": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 1.4212559482841256,
+          "intended": "5052-H32",
+          "fos_intended": 1.4212559482841256
+        },
+        "mast_upper": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 16.13151490293873,
+          "intended": "6061-T6",
+          "fos_intended": 16.13151490293873
+        },
+        "tub": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 5.459507421402411,
+          "intended": "5052-H32",
+          "fos_intended": 5.459507421402411
+        },
+        "housing_FR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 71.9489350936229,
+          "intended": "6061-T6",
+          "fos_intended": 71.9489350936229
+        },
+        "mast_tube": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 4.5495173772704,
+          "intended": "6061-T6 welded",
+          "fos_intended": 1.704001054032186
+        }
+      },
+      "wall_s": 609.3
+    },
+    {
+      "case": "KY",
+      "load": {
+        "head_force": [
+          0.0,
+          0.0,
+          -100.0
+        ]
+      },
+      "mesh": {
+        "element_size_mm": 6.0,
+        "nodes": 366015,
+        "elements": 181606
+      },
+      "mesh_controls_mm": {},
+      "materials": {
+        "mast_tube": "5052-H32 (part material; not readable through the API)",
+        "housing_FR": "5052-H32 (part material; not readable through the API)",
+        "tub": "5052-H32 (part material; not readable through the API)",
+        "mast_upper": "5052-H32 (part material; not readable through the API)",
+        "lid": "5052-H32 (part material; not readable through the API)",
+        "housing_RL": "5052-H32 (part material; not readable through the API)",
+        "housing_RR": "5052-H32 (part material; not readable through the API)",
+        "mast_flange": "5052-H32 (part material; not readable through the API)",
+        "housing_FL": "5052-H32 (part material; not readable through the API)"
+      },
+      "study_log": [
+        "fixture bearing seats",
+        "remote load stiffness probe"
+      ],
+      "tub_seam_max_pa": 6384533.5,
+      "tub_seam_edges": 17,
+      "fos_tub_seam_welded": 10.180853464078464,
+      "mast_section": {
+        "von_mises_max_pa": 16306985.0,
+        "sy_max_pa": 16264768.0,
+        "sy_min_pa": -16247244.0,
+        "bending_pa": 16256006.0,
+        "axial_pa": 8762.0,
+        "nodes": 150
+      },
+      "peak": {
+        "max_pa": 109964296.0,
+        "max_node": 328506
+      },
+      "max_displacement_m": 0.014097904786467552,
+      "kinematics": {
+        "points_mm": {
+          "top+x": [
+            0.1496,
+            14.0819,
+            -0.0368
+          ],
+          "top-x": [
+            0.1496,
+            14.0821,
+            -0.0253
+          ],
+          "top+y": [
+            0.1498,
+            14.082,
+            -0.6278
+          ],
+          "top-y": [
+            0.1495,
+            14.082,
+            0.5657
+          ],
+          "base+x": [
+            0.0021,
+            0.1511,
+            -0.0408
+          ],
+          "base-x": [
+            0.002,
+            0.1475,
+            -0.0217
+          ],
+          "base+y": [
+            0.0038,
+            0.1403,
+            -0.832
+          ],
+          "base-y": [
+            0.0001,
+            0.1403,
+            0.7605
+          ],
+          "rim+y": [
+            0.0006,
+            0.0169,
+            0.0059
+          ],
+          "rim-y": [
+            -0.0002,
+            0.0158,
+            -0.0052
+          ],
+          "rim_front": [
+            0.0003,
+            -0.0003,
+            -0.0001
+          ],
+          "rim_rear": [
+            0.0001,
+            0.0001,
+            0.0001
+          ]
+        },
+        "top_translation_mm": [
+          0.1496,
+          14.082,
+          -0.0311
+        ],
+        "base_translation_mm": [
+          0.002,
+          0.1448,
+          -0.0335
+        ],
+        "tub_ref_translation_mm": [
+          0.0002,
+          0.0163,
+          0.0004
+        ],
+        "top_rotation_deg": {
+          "roll": -1.42464,
+          "pitch": 0.0137
+        },
+        "base_rotation_deg": {
+          "roll": -1.14053,
+          "pitch": 0.01367
+        },
+        "tub_rotation_deg": {
+          "roll": 0.00167,
+          "pitch": 2e-05
+        },
+        "top_rel_tub_translation_mm": [
+          0.1492,
+          14.0832,
+          -0.0314
+        ],
+        "top_rel_tub_rotation_deg": {
+          "roll": -1.42631,
+          "pitch": 0.01368
+        },
+        "base_rel_tub_rotation_deg": {
+          "roll": -1.1422,
+          "pitch": 0.01366
+        },
+        "tube_bending_rotation_deg": {
+          "roll": -0.28411,
+          "pitch": 2e-05
+        }
+      },
+      "reaction_sum_sw_n": [
+        0.010617034750794119,
+        0.0117771244404139,
+        99.98631789288629
+      ],
+      "seat_reactions_robot_n": {
+        "FL": [
+          -56.21068079118231,
+          -7.6367786138289375,
+          26.255160393353435
+        ],
+        "FR": [
+          53.47023819206515,
+          -5.683989129152906,
+          -32.83589793698047
+        ],
+        "RL": [
+          59.0798227679179,
+          -44.62807124444225,
+          181.60703939848463
+        ],
+        "RR": [
+          -56.32876313404995,
+          -42.037478905462194,
+          -175.01452473041718
+        ]
+      },
+      "bodies": {
+        "housing_FL": {
+          "max_von_mises_pa": 1928127.875,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 1928127.875,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.19,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 1928127.875,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 820635.0,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                -0.196,
+                0.245,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "mast_flange": {
+          "max_von_mises_pa": 57182156.0,
+          "nodes": 2456,
+          "top_faces": [
+            {
+              "max_pa": 57182156.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.268,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 57182156.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.268,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            },
+            {
+              "max_pa": 28021236.0,
+              "bbox_sw_m": [
+                -0.175,
+                0.274,
+                -0.055,
+                -0.065,
+                0.274,
+                0.055
+              ]
+            }
+          ]
+        },
+        "housing_RR": {
+          "max_von_mises_pa": 5833777.5,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 5833777.5,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 5833777.5,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.19,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 2351278.25,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                0.196,
+                -0.175,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "housing_RL": {
+          "max_von_mises_pa": 7090959.5,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 7090959.5,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.19,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 7090959.5,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 2745940.25,
+              "bbox_sw_m": [
+                -0.245,
+                0.065,
+                -0.196,
+                -0.175,
+                0.135,
+                -0.196
+              ]
+            }
+          ]
+        },
+        "lid": {
+          "max_von_mises_pa": 109964296.0,
+          "nodes": 59320,
+          "top_faces": [
+            {
+              "max_pa": 109964296.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.268,
+                -0.205,
+                0.315,
+                0.268,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 99216056.0,
+              "bbox_sw_m": [
+                -0.315,
+                0.2647,
+                -0.205,
+                0.315,
+                0.2653,
+                0.205
+              ]
+            },
+            {
+              "max_pa": 48509344.0,
+              "bbox_sw_m": [
+                -0.04,
+                0.265,
+                -0.12,
+                -0.04,
+                0.268,
+                0.12
+              ]
+            }
+          ]
+        },
+        "mast_upper": {
+          "max_von_mises_pa": 16298292.0,
+          "nodes": 19060,
+          "top_faces": [
+            {
+              "max_pa": 16298292.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 16298292.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.374,
+                -0.025,
+                -0.095,
+                0.865,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 14924041.0,
+              "bbox_sw_m": [
+                -0.143,
+                0.374,
+                -0.023,
+                -0.097,
+                0.865,
+                0.023
+              ]
+            }
+          ]
+        },
+        "tub": {
+          "max_von_mises_pa": 25242108.0,
+          "nodes": 153180,
+          "top_faces": [
+            {
+              "max_pa": 25242108.0,
+              "bbox_sw_m": [
+                -0.3,
+                0.265,
+                -0.19,
+                0.3,
+                0.265,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 25242108.0,
+              "bbox_sw_m": [
+                -0.3,
+                0.065,
+                -0.19,
+                0.3,
+                0.265,
+                -0.19
+              ]
+            },
+            {
+              "max_pa": 25203158.0,
+              "bbox_sw_m": [
+                -0.2975,
+                0.0675,
+                -0.1875,
+                0.2975,
+                0.265,
+                -0.1875
+              ]
+            }
+          ]
+        },
+        "housing_FR": {
+          "max_von_mises_pa": 1610800.375,
+          "nodes": 1632,
+          "top_faces": [
+            {
+              "max_pa": 1610800.375,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.19
+              ]
+            },
+            {
+              "max_pa": 1610800.375,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.19,
+                0.245,
+                0.135,
+                0.196
+              ]
+            },
+            {
+              "max_pa": 567867.625,
+              "bbox_sw_m": [
+                0.175,
+                0.065,
+                0.196,
+                0.245,
+                0.135,
+                0.196
+              ]
+            }
+          ]
+        },
+        "mast_tube": {
+          "max_von_mises_pa": 50609412.0,
+          "nodes": 4200,
+          "top_faces": [
+            {
+              "max_pa": 50609412.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.268,
+                0.025
+              ]
+            },
+            {
+              "max_pa": 50609412.0,
+              "bbox_sw_m": [
+                -0.143,
+                0.268,
+                -0.023,
+                -0.097,
+                0.374,
+                0.023
+              ]
+            },
+            {
+              "max_pa": 48832052.0,
+              "bbox_sw_m": [
+                -0.145,
+                0.268,
+                -0.025,
+                -0.095,
+                0.374,
+                0.025
+              ]
+            }
+          ]
+        }
+      },
+      "factors_of_safety": {
+        "housing_FL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 142.62539511286303,
+          "intended": "6061-T6",
+          "fos_intended": 142.62539511286303
+        },
+        "mast_flange": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 4.809192573991089,
+          "intended": "6061-T6 welded",
+          "fos_intended": 1.801261218622117
+        },
+        "housing_RR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 47.13926782432138,
+          "intended": "6061-T6",
+          "fos_intended": 47.13926782432138
+        },
+        "housing_RL": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 38.78177558340306,
+          "intended": "6061-T6",
+          "fos_intended": 38.78177558340306
+        },
+        "lid": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 1.773302854592003,
+          "intended": "5052-H32",
+          "fos_intended": 1.773302854592003
+        },
+        "mast_upper": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 16.872933679185525,
+          "intended": "6061-T6",
+          "fos_intended": 16.872933679185525
+        },
+        "tub": {
+          "cad_material": "5052-H32",
+          "fos_cad_material": 7.725186818787084,
+          "intended": "5052-H32",
+          "fos_intended": 7.725186818787084
+        },
+        "housing_FR": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 170.7225825546508,
+          "intended": "6061-T6",
+          "fos_intended": 170.7225825546508
+        },
+        "mast_tube": {
+          "cad_material": "6061-T6 (SS)",
+          "fos_cad_material": 5.433771884170478,
+          "intended": "6061-T6 welded",
+          "fos_intended": 2.035194560252943
+        }
+      },
+      "wall_s": 608.1
+    }
+  ]
+}

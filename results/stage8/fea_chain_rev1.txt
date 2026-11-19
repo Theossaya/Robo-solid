@@ -1,0 +1,9 @@
+﻿=== 2026-11-09T23:40:47 fea_studies.py housing LC3@3 LC3@2 LC3@1.4 LC3@1
+LC3 3.0 mm: {'wall_patch': 20.19, 'housing': 17.37}
+LC3 2.0 mm: {'wall_patch': 23.71, 'housing': 25.41}
+LC3 1.4 mm: {'wall_patch': 28.19, 'housing': 30.28}
+LC3 1.0 mm: {'wall_patch': 31.98, 'housing': 32.99}
+written C:\Users\Blue\Robo-solid\results\stage8\fea_housing.json
+=== 2026-11-10T00:34:07 fea_studies.py chassis LC1@4.5 LC2@4.5 G1@6 KX@6 KY@6 tag=rev1
+=== 2026-11-10T02:33:44 chain controller and watchdog stopped by the agent (timeouts too short for the rev1 model); fea_studies chassis rev1 left running
+=== 2026-11-10T02:01 LC1 saved; the study then produced no further case (no watchdog; probable modal dialog). PC rebooted 2026-11-11 09:50. LC1 kept as fea_chassis_rev1_lc1.json

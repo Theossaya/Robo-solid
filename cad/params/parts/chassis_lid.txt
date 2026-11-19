@@ -7,6 +7,7 @@
 "lid_lip" = 15.000mm
 "lid_corner_radius" = 15.000mm
 "access_panel_screw_hole" = 5.500mm
+"access_panel_opening_corner_radius" = 10.000mm
 "lidar_bulkhead_x" = 205.000mm
 "lidar_bulkhead_y" = 50.000mm
 "lidar_bulkhead_hole" = 16.200mm

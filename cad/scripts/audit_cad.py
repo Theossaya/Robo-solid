@@ -255,6 +255,42 @@ def main():
         check("C bulkhead plug top below LiDAR scan plane", mm(zscan - top), ">= 10.0", mm(zscan - top - 0.010),
               zscan - top >= 0.010)
 
+    # ---- Stage 8 F3 / F4 (D-113, D-114) ----------------------------------------------------------------------
+    if "mast_doubler-1" in boxes:
+        db = boxes["mast_doubler-1"]
+        frame_x0 = L("access_panel_opening_x_min") - L("access_panel_doubler_width")
+        check("F4 doubler to A1 doubler frame (x gap)", mm(frame_x0 - db["x"][1]), ">= 3.0",
+              mm(frame_x0 - db["x"][1] - 0.003), frame_x0 - db["x"][1] >= 0.003)
+        wall_in = L("chassis_width") / 2 - L("chassis_wall_thickness")
+        check("F4 doubler to tub side wall", mm(wall_in - db["y"][1]), ">= 5.0", mm(wall_in - db["y"][1] - 0.005),
+              wall_in - db["y"][1] >= 0.005)
+        end_in = L("chassis_length") / 2 - L("chassis_wall_thickness")
+        check("F4 doubler to tub rear wall", mm(db["x"][0] + end_in), ">= 5.0", mm(db["x"][0] + end_in - 0.005),
+              db["x"][0] + end_in >= 0.005)
+        bolt_y, bolt_r = L("chassis_width") / 2 - 0.012, 0.00275          # lid edge M5 clearance holes (build_chassis.lid)
+        check("F4 doubler to lid edge bolt holes", mm(bolt_y - bolt_r - db["y"][1]), ">= 3.0",
+              mm(bolt_y - bolt_r - db["y"][1] - 0.003), bolt_y - bolt_r - db["y"][1] >= 0.003)
+        gland_gap = L("mast_doubler_hole_diameter") / 2 - L("cable_gland_diameter") / 2
+        check("F4 doubler hole to harness gland (radial)", mm(gland_gap), ">= 2.0", mm(gland_gap - 0.002),
+              gland_gap >= 0.002)
+        eb = boxes["electronics_box-1"]
+        check("F4 doubler to electronics box (vertical)", mm(db["z"][0] - eb["z"][1]), ">= 10.0",
+              mm(db["z"][0] - eb["z"][1] - 0.010), db["z"][0] - eb["z"][1] >= 0.010)
+    rc, clr = L("battery_hatch_corner_radius"), L("battery_hatch_clearance")
+    corner = rc - 2 ** 0.5 * max(0.0, rc - clr) if rc >= clr else clr       # battery corner to the hatch corner arc
+    check("F3 hatch corner radius: battery clearance at the corners", mm(min(corner, clr)), ">= 5.0",
+          mm(min(corner, clr) - 0.005), min(corner, clr) >= 0.005)
+    fit = L("bearing_bore_chamfer") - L("bearing_housing_boss_fillet_radius")
+    check("F3 bore chamfer clears the housing boss fillet", mm(fit), ">= 0.0", mm(fit), fit >= 0.0)
+    # ---- Stage 8 D-116: 6202 moved outboard (support span), A1 opening corner radius ------------------------------
+    land = L("bearing_seat_offset") + L("bearing_housing_flange_thickness")      # housing bore outboard of the bearing
+    check("D-116 housing bore outboard of the 6202 (retaining-ring land)", mm(land), ">= 2.0", mm(land - 0.002),
+          land >= 0.002)
+    inb = L("bearing_housing_boss_length") - L("bearing_seat_offset") - L("bearing_width")
+    check("D-116 6202 inside the housing: inboard face to boss end", mm(inb), ">= 0.0", mm(inb), inb >= 0.0)
+    ra, ov = L("access_panel_opening_corner_radius"), L("access_panel_overlap_post_side")
+    check("D-116 A1 opening corner radius within the panel overlap", mm(ra), f"<= {mm(ov)}", mm(ov - ra), ra <= ov)
+
     # ---- service access (report only) ----------------------------------------------------------------
     lid_top = L("ground_clearance") + L("chassis_height") + L("lid_thickness")
     on_lid = sorted(n for n, b in boxes.items() if abs(b["z"][0] - lid_top) < 0.002 and "/" not in n)

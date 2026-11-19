@@ -1,0 +1,153 @@
+﻿=== close_scratch_docs.py
+=== build_layout.py
+  File "C:\Users\Blue\Robo-solid\cad\scripts\build_layout.py", line 75, in <module>
+    main()
+  File "C:\Users\Blue\Robo-solid\cad\scripts\build_layout.py", line 60, in main
+    mp = p.save()
+         ^^^^^^^^
+  File "C:\Users\Blue\Robo-solid\cad\scripts\swlib.py", line 409, in save
+    raise RuntimeError(f"save failed ({err}) {self.path}")
+RuntimeError: save failed (64) C:\Users\Blue\Robo-solid\cad\parts\rover_layout.SLDPRT
+=== build_chassis.py
+chassis_tub {'mass_kg': 3.945, 'driven_dims': 8}
+chassis_lid {'mass_kg': 1.678, 'driven_dims': 3}
+electronics_tray {'mass_kg': 0.835, 'driven_dims': 2}
+battery_pack {'mass_kg': 2.327, 'driven_dims': 3}
+electronics_box {'mass_kg': 2.5, 'driven_dims': 3}
+battery_hatch_cover {'mass_kg': 0.167, 'driven_dims': 1}
+battery_connector {'mass_kg': 0.05, 'driven_dims': 0}
+access_panel {'mass_kg': 0.562, 'driven_dims': 0}
+lid_doubler {'mass_kg': 0.123, 'driven_dims': 0}
+=== build_drive.py
+wheel {'mass_kg': 1.067, 'driven_dims': 5}
+wheel_hub {'mass_kg': 0.215, 'driven_dims': 3}
+drive_shaft {'mass_kg': 0.145, 'driven_dims': 1}
+bearing_housing {'mass_kg': 0.081, 'driven_dims': 6}
+bearing_6202 {'mass_kg': 0.067, 'driven_dims': 3}
+gearmotor {'mass_kg': 1.2, 'driven_dims': 2}
+motor_tail_bracket {'mass_kg': 0.02, 'driven_dims': 1}
+drive_module 2.794 kg; interferences: []
+=== build_mast.py mast
+mast_tube {'mass_kg': 0.608, 'driven_dims': 4}
+=== build_mast.py pan_housing
+pan_housing {'mass_kg': 1.2, 'driven_dims': 2}
+=== build_mast.py pan_rotor
+pan_rotor {'mass_kg': 0.3, 'driven_dims': 4}
+=== build_mast.py tilt_yoke
+tilt_yoke {'mass_kg': 0.416, 'driven_dims': 2}
+=== build_mast.py head
+sensor_head {'mass_kg': 1.2, 'driven_dims': 5}
+=== build_mast.py pt_cable
+pt_cable {'mass_kg': 0.06, 'driven_dims': 1}
+=== build_mast.py lidar
+lidar {'mass_kg': 0.2, 'driven_dims': 3}
+=== build_mast.py imu
+imu {'mass_kg': 0.02, 'driven_dims': 2}
+=== build_mast.py bumpers
+bumpers {'mass_kg': 0.437, 'driven_dims': 4}
+=== build_mast.py ultrasonics
+ultrasonic_array {'mass_kg': 0.08, 'driven_dims': 0}
+=== build_fittings.py
+bumper_strips {'mass_kg': 0.075, 'driven_dims': 2, 'globals_linked': 3, 'notes': []}
+estop {'mass_kg': 0.25, 'driven_dims': 1, 'globals_linked': 6, 'notes': []}
+status_light {'mass_kg': 0.12, 'driven_dims': 3, 'globals_linked': 4, 'notes': []}
+handles {'mass_kg': 0.15, 'driven_dims': 0, 'globals_linked': 5, 'notes': []}
+antenna_mount {'mass_kg': 0.08, 'driven_dims': 3, 'globals_linked': 5, 'notes': []}
+charging_contacts {'mass_kg': 0.1, 'driven_dims': 0, 'globals_linked': 5, 'notes': []}
+lidar_guard {'mass_kg': 0.062, 'driven_dims': 3, 'globals_linked': 8, 'notes': []}
+cable_gland {'mass_kg': 0.03, 'driven_dims': 2, 'globals_linked': 2, 'notes': []}
+lidar_bulkhead {'mass_kg': 0.08, 'driven_dims': 2, 'globals_linked': 10, 'notes': []}
+=== build_assembly.py
+{
+ "mass_kg": 28.831,
+ "cg_m": {
+  "x": -0.0182,
+  "y": 0.0001,
+  "z": 0.2389
+ },
+ "frames_ok": true,
+ "interferences": []
+}
+=== export_urdf_links.py
+base_link            m= 19.143 kg com=[-0.0022 -0.0001 -0.0128] tris=10076
+head_link            m=  1.200 kg com=[-0.0003 -0.0002  0.    ] tris=1028
+left_front_wheel     m=  1.426 kg com=[ 0.     -0.0038  0.    ] tris=1532
+left_rear_wheel      m=  1.426 kg com=[ 0.     -0.0038  0.    ] tris=1532
+mast_link            m=  2.008 kg com=[-0.0009 -0.      0.4757] tris=1102
+pan_link             m=  0.776 kg com=[-0.      0.0073  0.0596] tris=576
+right_front_wheel    m=  1.426 kg com=[0.     0.0038 0.    ] tris=1532
+right_rear_wheel     m=  1.426 kg com=[0.     0.0038 0.    ] tris=1532
+total 28.831 kg (assembly 28.831); offdiag sign -1 (err 4.10e-06, other 2.89e-03); diag rel err vs mesh 0.008%; problems: none
+=== check_part.py all
+access_panel: OK | 0 driven dims
+antenna_mount: OK | 3 driven dims
+battery_connector: OK | 0 driven dims
+battery_hatch_cover: OK | 1 driven dims
+battery_pack: OK | 3 driven dims
+bearing_6202: OK | 3 driven dims
+bearing_housing: OK | 6 driven dims
+bumper_strips: OK | 2 driven dims
+bumpers: OK | 4 driven dims
+cable_gland: OK | 2 driven dims
+charging_contacts: OK | 0 driven dims
+chassis_lid: OK | 3 driven dims
+chassis_tub: OK | 8 driven dims
+drive_shaft: OK | 1 driven dims
+electronics_box: OK | 3 driven dims
+electronics_tray: OK | 2 driven dims
+estop: OK | 1 driven dims
+gearmotor: OK | 2 driven dims
+handles: OK | 0 driven dims
+imu: OK | 2 driven dims
+lid_doubler: OK | 0 driven dims
+lidar: OK | 3 driven dims
+lidar_bulkhead: OK | 2 driven dims
+lidar_guard: OK | 3 driven dims
+mast_tube: OK | 4 driven dims
+motor_tail_bracket: OK | 1 driven dims
+pan_housing: OK | 2 driven dims
+pan_rotor: OK | 4 driven dims
+pt_cable: OK | 1 driven dims
+rover_layout: OK | 22 driven dims
+sensor_head: OK | 5 driven dims
+status_light: OK | 3 driven dims
+tilt_yoke: OK | 2 driven dims
+ultrasonic_array: OK | 0 driven dims
+wheel: OK | 5 driven dims
+wheel_hub: OK | 3 driven dims
+36/36 parts rebuild cleanly
+=== audit_cad.py
+PASS  envelope length: 720.0 mm (req <= 800.0, margin 80.0)
+PASS  envelope width: 540.0 mm (req <= 600.0, margin 60.0)
+PASS  envelope height: 1045.0 mm (req info (no requirement), margin -)
+PASS  ground clearance (lowest non-wheel part): 65.0 mm (req >= 60.0, margin 5.0)
+PASS  gearmotor to chassis-floor gap: 4.5 mm (req >= 3.0, margin 1.5)
+PASS  wheel centre position deviation: 0.0 mm (req <= 0.1, margin 0.1)
+PASS  wheel contact (max |bottom z|): 0.0 mm (req <= 0.05, margin 0.05)
+PASS  static interference (count): 0  (req 0, margin 0)
+PASS  left/right gearmotor tip gap: 10.0 mm (req >= 8.0, margin 2.0)
+PASS  mass (CAD empty + 11 kg spare payload): 39.83 kg (req <= 45.70 (budget), margin 5.87)
+PASS  CG lateral offset |y|: 0.1 mm (req <= 10, margin 9.9)
+PASS  CG longitudinal offset |x| (empty): 18.2 mm (req <= 30, margin 11.8)
+PASS  CG height (empty): 238.9 mm (req info (Stage 1 est. 236 with payload), margin -)
+PASS  LiDAR occluded sector (union): 8.0 deg (req <= 15.0, margin 7.0)
+PASS  battery slide-out: hatch side margin: 10.0 mm (req >= 0, margin 10.0)
+PASS  battery slide-out: hatch top margin: 20.0 mm (req >= 0, margin 20.0)
+PASS  battery slide-out: parts in path: 0  (req 0, margin 0)
+PASS  pan/tilt sweep collisions incl. harness (CAD, 18 poses): 0 poses (req 0, margin 0)
+PASS  pan/tilt min swept clearance (analytic, 0.5deg steps): 14.0 mm (req >= 12.0 (target), margin 2.0)
+PASS  harness (route R2) min clearance to moving head: 22.22 mm (req >= 5 (no pinch), margin 17.2)
+PASS  A1 lid ligament: opening to mast flange: 25.0 mm (req >= 25.0, margin 0.0)
+PASS  A1 lid ligament: opening to guard post: 16.0 mm (req >= 12.0, margin 4.0)
+PASS  A1 panel edge to guard post: 4.0 mm (req >= 3.0, margin 1.0)
+PASS  A1 access window coverage of electronics box (plan): 66.7 % (req >= 60, margin 6.7)
+PASS  C bulkhead plug top below LiDAR scan plane: 18.0 mm (req >= 10.0, margin 8.0)
+SVC OK        battery
+SVC OK        battery connector
+SVC OK        battery hatch cover
+SVC OK (A1)   electronics enclosure
+SVC ACCEPTED (B0) gearmotors (x4)
+SVC OK        pan/tilt actuators
+SVC OK (C)    LiDAR
+SVC OK        camera mounts
+REBUILD_ALL_DONE
