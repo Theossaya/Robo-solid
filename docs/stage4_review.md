@@ -1,6 +1,6 @@
 # Stage 4 Review: CAD in the robot model
 
-*params v1.3.0 · commit 58ab7ff · 2026-10-17. Evidence: `cad/exports/{urdf_links,mass_properties}.json`,
+*params v1.3.0 · commit 163c9ca · 2026-10-17. Evidence: `cad/exports/{urdf_links,mass_properties}.json`,
 `results/stage4/{consistency_metrics.json,summary.md,review_*.png}`, `calculations/results/stability_cad.json`.
 Simulation results are not physical performance.*
 

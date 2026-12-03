@@ -22,7 +22,7 @@ not physical performance (project rule 5).*
 | Ground clearance | 65.0 mm (≥ 60; margin 5.0) · gearmotor-to-floor gap 4.5 mm (≥ 3; margin 1.5) |
 | Static interference | 0 |
 | Pan/tilt | CAD sweep incl. harness: 0 collisions (18 poses) · analytic minimum clearance **14.0 mm** (target ≥ 12) · worst case after tolerance stack 12.5 mm · harness 22.2 mm from the moving head |
-| Mass / CG | CAD 28.83 kg empty; +11 kg spare payload = 39.83 kg vs 45.70 kg budget (margin 5.87 kg) · CG y +0.1 mm, x −18.2 mm, z 238.9 mm (empty) **[erratum 2026-10-17: originally quoted as x −20.6 / z 238 from the incomplete pre-panel run; the audit evidence (88b6b1c) always showed −18.2 / 238.9]** |
+| Mass / CG | CAD 28.83 kg empty; +11 kg spare payload = 39.83 kg vs 45.70 kg budget (margin 5.87 kg) · CG y +0.1 mm, x −18.2 mm, z 238.9 mm (empty) **[erratum 2026-10-17: originally quoted as x −20.6 / z 238 from the incomplete pre-panel run; the audit evidence (d79837f) always showed −18.2 / 238.9]** |
 | LiDAR | Occluded sector 8.0° (≤ 15°), rear only (mast + guard post) · bulkhead plug 18 mm below the scan plane |
 | Battery | Slide-out path clear; side 10 mm / top 20 mm hatch margins; connector reachable through the hatch |
 | Service access | Battery, connector, hatch cover, electronics (A1), pan/tilt actuators, LiDAR (C), camera mounts: **OK** · gearmotors: **accepted (B0 procedure)** |
