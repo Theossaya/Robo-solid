@@ -8,7 +8,7 @@ human approval.*
 ## Two different things
 
 - **The functioning autonomous rover (simulation).** The MVP (plan §5: Stages 0–7) passed its gates; Stage 7 was
-  approved by the user on 2026-11-03 (`docs/stage7_gate.md`, commit `b0c8e58`). In Gazebo it patrols the mapped
+  approved by the user on 2026-11-03 (`docs/stage7_gate.md`, commit `13f7937`). In Gazebo it patrols the mapped
   plant, runs five inspection points with corrosion detection, handles the plan's faults and docks, with 9 accepted
   limitations listed in `docs/final_report.md`. Nothing has been built or tested physically.
 - **The full planned project.** Stage 8 (FEA and engineering verification, an extension) was approved on 2026-11-19

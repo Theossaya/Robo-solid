@@ -1,7 +1,7 @@
 # Stage 7 gate: mission, faults, tests, report
 
 **Gate type: HUMAN (final review).** Status: **APPROVED** 2026-11-03 by the user (Eric Favour), reviewed commit
-`c229770`, with every accepted limitation below and in `docs/final_report.md` as documented. Generated verdict (`test_suite.json`):
+`d5a2584`, with every accepted limitation below and in `docs/final_report.md` as documented. Generated verdict (`test_suite.json`):
 **PASS**: no production FAIL, no required item NOT RUN, 9 accepted limitations (listed in the report). All numbers are simulation results recorded in
 `results/` (Gazebo Harmonic, ROS 2 Jazzy, sim time), except the corrosion model's held-out real-photo evaluation.
 The full report, generated from `results/` only, is `docs/final_report.md`; the test suite is
