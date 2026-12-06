@@ -68,27 +68,31 @@ Each value links to the recorded file it comes from.
 One YAML file holds every dimension and mass. The CAD, the robot model and the controller and navigation parameters are
 all generated from it, and tests check that they agree.
 
+**Design pipeline**
+
+```mermaid
+flowchart TB
+    Y["config/robot_params.yaml<br/>single source of truth"] --> G["tools/gen_params.py"]
+    Y --> C["calculations/<br/>sizing and structures"]
+    G --> CAD["SolidWorks CAD<br/>built by script"]
+    G --> P["controller, Nav2 and<br/>xacro parameters"]
+    CAD --> E["STEP, mass properties,<br/>meshes, inertias"]
+    CAD --> F["FEA models<br/>SolidWorks Simulation"]
+    C --> F
+    E --> U["URDF robot model"]
+    P --> U
+```
+
+**Runtime (ROS 2 + Gazebo)**
+
 ```mermaid
 flowchart LR
-    Y["config/robot_params.yaml<br/>(single source of truth)"] --> G[tools/gen_params.py]
-    Y --> C["calculations/<br/>sizing, structures"]
-    G --> CAD["SolidWorks CAD<br/>cad/scripts (pywin32)"]
-    G --> P["controller, Nav2,<br/>xacro parameters"]
-    CAD --> E["STEP, mass properties,<br/>meshes, inertias"]
-    E --> U[URDF]
-    P --> U
-    CAD --> F["FEA models<br/>(SolidWorks Simulation)"]
-    C --> F
-    U --> S
-    subgraph S [Simulation: ROS 2 + Gazebo]
-        direction LR
-        SEN["LiDAR, IMU,<br/>camera, odometry"] --> LOC["EKF + AMCL"]
-        LOC --> NAV["Nav2 + docking"]
-        NAV --> MIS["Mission executive<br/>(state machine)"]
-        MIS --> AIM["Pan/tilt aim"]
-        AIM --> PER["Corrosion<br/>segmentation"]
-        PER --> REC["Inspection records<br/>+ report"]
-    end
+    SEN["LiDAR, IMU,<br/>camera, odometry"] --> LOC["EKF + AMCL"]
+    LOC --> NAV["Nav2 + docking"]
+    NAV --> MIS["Mission<br/>executive"]
+    MIS --> AIM["Pan/tilt aim"]
+    AIM --> PER["Corrosion<br/>segmentation"]
+    PER --> REC["Inspection<br/>records"]
 ```
 
 **Mission executive:** IDLE → NAVIGATE → ALIGN → SCAN → ANALYSE → LOG → NEXT → RETURN_HOME → DOCK, with retries,
