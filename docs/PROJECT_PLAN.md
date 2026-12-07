@@ -155,6 +155,7 @@ Robo-solid/
 5. Never claim physical performance from simulation; reports cite `results/` only.
 6. CAD audits report issues first; fixes need approval.
 7. Commit after each passing gate.
+8. Clearly separate required values from engineering assumptions in requirements and calculations.
 
 ## 8. What stays manual (minimised)
 

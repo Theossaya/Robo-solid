@@ -13,14 +13,6 @@ truth vs. localisation, mission state, battery and inspection overlays; rendered
 > performance figure below is a calculation, an analysis or a simulation result. The design is not rated for hazardous
 > areas (ATEX/IECEx).
 
-## How it was built
-
-The project was built with an AI coding agent working under my direction. I set the scope and the
-requirements, made the design decisions put to me at each stage gate, and reviewed and approved the human gates
-(Stages 1, 3, 7 and 8). The agent wrote the code, the CAD scripts, the calculations and the documents, and ran the
-simulations and analyses. Every decision, including mine, is logged with its reason and the alternatives considered in
-[`docs/decisions.md`](docs/decisions.md) (D-001 – D-117).
-
 ## What's in it
 
 | Stage | What was done | Gate |
@@ -179,6 +171,10 @@ The corrosion model was trained on two datasets from Roboflow Universe, both und
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): *Corrosion Detection in Subsea Pipelines* (v3) and *in pipe
 corrosion* (v1). Crops of their held-out test photos are used as textures in the simulated plant and appear in the
 inspection images. Sources and details: [`perception/DATASETS.md`](perception/DATASETS.md).
+
+## Development
+
+I developed this project with an AI coding assistant working under my direction. I set the requirements and scope, made the design decisions and reviewed and approved each stage gate. Every decision is logged with its reason and the alternatives considered in [`docs/decisions.md`](docs/decisions.md).
 
 ## Licence
 
